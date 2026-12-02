@@ -348,29 +348,30 @@ body.menu-open { overflow: hidden; }
 .chip-pair__text { padding: 8px 14px; font: 400 12px/1.45 var(--mono); color: var(--bone); }
 
 /* Stack graph */
-.constel { position: relative; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(70% 70% at 50% 45%, #140605, #000 75%); }
-.constel__hint { position: absolute; left: 18px; top: 14px; margin: 0; max-width: 46ch; font: 400 13px/1.5 var(--mono); color: var(--muted); pointer-events: none; }
-.constel__hint b { color: var(--bone); font-weight: 500; }
-.constel__hint i { color: var(--red); font-style: normal; }
-.constel__svg { display: block; width: 100%; min-width: 680px; height: auto; }
-.edge { fill: none; stroke: var(--bone); stroke-opacity: .16; stroke-width: 1.2; transition: stroke-opacity .25s var(--ease); }
-.node { cursor: pointer; transition: opacity .25s var(--ease); }
-.node--project .mark { fill: var(--bone); }
-.node--skill .mark { fill: var(--red); }
-.node .label { font: 400 13px var(--mono); fill: var(--muted); pointer-events: none; }
-.node--project .label { font: 500 14px var(--sans); fill: var(--bone); }
-.node:focus { outline: none; }
-.node:focus-visible .mark { stroke: var(--bone); stroke-width: 3; }
-.constel__svg.is-focus .node { opacity: .15; }
-.constel__svg.is-focus .node.is-lit { opacity: 1; }
-.constel__svg.is-focus .edge { stroke-opacity: .04; }
-.constel__svg.is-focus .edge.is-lit { stroke: var(--red); stroke-opacity: .95; stroke-width: 2; }
-.node.is-lit .label { fill: var(--bone); }
-.constel__fallback { margin-top: 18px; }
-.constel__fallback summary { cursor: pointer; font: 400 13px var(--mono); color: var(--muted); }
-.constel__fallback ul { margin: 12px 0 0; padding-left: 1.1em; columns: 2 260px; }
-.constel__fallback li { font-size: 14px; color: var(--muted); }
-.constel__fallback li b { color: var(--bone); font-weight: 500; }
+/* The skill index: every skill named once, sized by how much of the work uses it.
+   Without the script each skill lists its projects underneath; with it, the
+   names wrap as one block and a tap opens their projects on the line below. */
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .15em .5em; }
+.skill { font-size: clamp(22px, 3.2vw, 46px); }
+.skill--m { font-size: clamp(30px, 5vw, 76px); }
+.skill--l { font-size: clamp(42px, 8.4vw, 132px); }
+.skill__name {
+  margin: 0; padding: 0; border: 0; background: none; color: #8c8a85;
+  font: 900 1em/.92 var(--display); text-transform: uppercase; letter-spacing: -.005em;
+  overflow-wrap: anywhere; text-align: left;
+}
+.skill--m .skill__name { color: #c4c1bb; }
+.skill--l .skill__name { color: var(--bone); }
+.skill__name sup { margin-left: .2em; font: 500 max(11px, .2em) var(--mono); color: var(--red); vertical-align: .9em; }
+.skill__work { margin: .3em 0 .6em; font: 400 14px/1.6 var(--sans); }
+.skill__work a { display: inline-block; margin-right: 1.2em; color: var(--bone); text-decoration: none; }
+.skill__work a span { margin-left: .5em; font: 400 12px var(--mono); color: var(--muted); }
+html:not(.js) .skills { display: block; columns: 2 300px; column-gap: 40px; }
+html:not(.js) .skill { break-inside: avoid; }
+.js .skill__work { display: none; }
+.js .skill__name { cursor: pointer; }
+.js .skill__name:hover { color: var(--bone); }
+
 .also { margin: 28px 0 0; font: 400 13px/1.7 var(--mono); color: var(--muted); }
 .toolbelt { margin: 28px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .toolbelt > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }

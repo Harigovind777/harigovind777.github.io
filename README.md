@@ -48,17 +48,19 @@ bottom, with the badge hanging from a plain strap.
 index.html          the page
 styles.css          black, bone (#F1EEE8) and lanyard red (#FF2A1F)
 js/main.js          wires everything together; menu; one-open-at-a-time project rows
+js/skills.js        the skill index: tap a skill, its projects open under its line
 js/lanyard.js       dragging, flipping, drawing the strap and badge
 js/rope.js          the rope physics
 js/gyroid.js        the gyroid rasteriser and its two palettes
 js/code128.js       the barcode encoder
-js/constellation.js the skill graph
-assets/             favicon, link preview, project screenshots, skill graph
+assets/             favicon, link preview, project screenshots, skill data
 ```
 
-The skill graph is generated, not drawn: `assets/build_constellation.py` lays it
-out once and writes both the inline JSON the page draws from and `skills.svg`,
-a self-animating copy for my GitHub profile README, which strips JavaScript.
+The skill index is generated, not hand-written: `assets/build_constellation.py`
+holds which project uses which skill, writes the index into `index.html`
+between the `skills:start` and `skills:end` markers, and draws `skills.svg`, a
+self-animating skill graph for my GitHub profile README, which strips
+JavaScript.
 
 ```bash
 cd assets && python3 build_constellation.py

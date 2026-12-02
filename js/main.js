@@ -5,7 +5,6 @@
 import { createLanyard } from "./lanyard.js";
 import { createGyroidView, BADGE, FIELD, Z_MID, Z_AMP } from "./gyroid.js";
 import { barcodeSVG } from "./code128.js";
-import { initConstellation } from "./constellation.js";
 
 const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -85,6 +84,3 @@ const rows = [...document.querySelectorAll(".row")];
 rows.forEach((row) => row.addEventListener("toggle", () => {
   if (row.open) rows.forEach((other) => { if (other !== row && other.open) other.open = false; });
 }));
-
-/* ── stack graph */
-initConstellation();
