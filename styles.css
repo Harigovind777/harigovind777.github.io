@@ -284,7 +284,7 @@ body.menu-open { overflow: hidden; }
 .row__num { font: 400 13px var(--mono); color: var(--muted); }
 .row__title {
   font: 800 clamp(34px, 5.6vw, 84px)/.95 var(--display); text-transform: uppercase;
-  color: #4a4845; transition: color .25s var(--ease);
+  color: #6e6b66; transition: color .25s var(--ease);
 }
 .row__meta { font: 400 13px var(--mono); color: var(--muted); text-align: right; }
 .row__plus { position: relative; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; }

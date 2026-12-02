@@ -183,6 +183,21 @@ def run_content(browser, engine):
     check(page.is_hidden("#menu"), "Esc closes the menu")
     check(page.evaluate("document.activeElement.classList.contains('menu-btn')"), "focus returns to the Menu button")
 
+    ratio = page.evaluate("""() => {
+        const lum = (c) => { const [r, g, b] = c.match(/\\d+/g).slice(0, 3).map((v) => { v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+        const closed = [...document.querySelectorAll('.row:not([open]) .row__title')].at(-1);
+        return (lum(getComputedStyle(closed).color) + 0.05) / 0.05; }""")
+    check(ratio >= 3, f"closed project names have at least 3:1 contrast ({ratio:.2f}:1)")
+
+    draws = page.evaluate("""() => new Promise((done) => {
+        let n = 0; const orig = CanvasRenderingContext2D.prototype.putImageData;
+        CanvasRenderingContext2D.prototype.putImageData = function (...a) { n++; return orig.apply(this, a); };
+        scrollTo(0, document.scrollingElement.scrollHeight);
+        setTimeout(() => { const before = n; setTimeout(() => done(n - before), 1200); }, 600); })""")
+    check(draws == 0, f"the gyroid stops drawing once the first screen is scrolled away ({draws} draws)")
+    page.evaluate("scrollTo(0, 0)")
+
     counts = page.evaluate("[document.querySelectorAll('.node--project').length, document.querySelectorAll('.node--skill').length]")
     check(counts == [12, 18], f"the graph has 12 projects and 18 skills {counts}")
 
