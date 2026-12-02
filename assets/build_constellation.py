@@ -22,12 +22,12 @@ CX, CY = W / 2, H / 2 + 6
 PR = (236, 180)     # project ring radii (x, y)
 SR = (380, 288)     # skill ring radii
 
-INK = "#120c26"
-PAPER = "#f6f1e8"
-MUTED = "#b3a2bd"
-AMBER = "#f5b96a"
-VERMIL = "#c42e26"
-CYAN = "#98eaee"
+INK = "#000000"      # black
+PAPER = "#f1eee8"    # bone: project nodes and text
+MUTED = "#8c8a85"
+AMBER = "#f1eee8"    # project nodes (bone in the black-and-red design)
+VERMIL = "#ff2a1f"   # skill nodes: lanyard red
+CYAN = "#f1eee8"     # the light that travels each edge
 
 # ── the graph ────────────────────────────────────────────────────────────────
 PROJECTS = [
@@ -40,6 +40,9 @@ PROJECTS = [
     ("voter",     "Voter Lookup",    "project"),
     ("zsi",       "ZSI Field App",   "project"),
     ("resume",    "Resume Analyzer", "project"),
+    ("bhaktiganam", "Bhaktiganam",   "project"),
+    ("pictalog",  "Pictalog",        "project"),
+    ("glasslock", "GlassLock",       "project"),
 ]
 
 SKILLS = {
@@ -48,6 +51,7 @@ SKILLS = {
     "django": "Django", "flask": "Flask", "pytorch": "PyTorch",
     "sklearn": "scikit-learn", "numpy": "NumPy", "scipy": "SciPy",
     "pandas": "pandas", "flutter": "Flutter", "dart": "Dart",
+    "swift": "Swift", "fastapi": "FastAPI", "react": "React",
 }
 
 EDGES = [
@@ -68,6 +72,12 @@ EDGES = [
     ("zsi", s) for s in ("flutter", "dart")
 ] + [
     ("resume", s) for s in ("htmlcss", "javascript")
+] + [
+    ("bhaktiganam", s) for s in ("javascript", "htmlcss", "python")
+] + [
+    ("pictalog", s) for s in ("python", "fastapi", "react", "typescript")
+] + [
+    ("glasslock", s) for s in ("swift",)
 ]
 
 # ── layout ───────────────────────────────────────────────────────────────────
@@ -146,7 +156,7 @@ out = [
     f'viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" '
     f'aria-label="Skill constellation: each skill linked to the projects that use it">',
     '<defs>',
-    f'<radialGradient id="bg"><stop offset="0" stop-color="#1c1140"/>'
+    f'<radialGradient id="bg"><stop offset="0" stop-color="#1a0605"/>'
     f'<stop offset="1" stop-color="{INK}"/></radialGradient>',
     '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%">'
     '<feGaussianBlur stdDeviation="5" result="b"/>'

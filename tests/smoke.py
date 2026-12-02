@@ -150,6 +150,48 @@ def run_page(browser, name, ctx_args, engine):
     ctx.close()
 
 
+def run_content(browser, engine):
+    print(f"[{engine} rows, menu, graph, links]")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+
+    heads = page.locator(".row__head")
+    heads.nth(0).click()
+    page.wait_for_timeout(200)
+    first_open = page.evaluate("document.querySelectorAll('.row')[0].open")
+    body_shown = page.locator(".row").nth(0).locator(".row__body").is_visible()
+    check(first_open and body_shown, "tapping a project opens it")
+    heads.nth(2).click()
+    page.wait_for_timeout(200)
+    states = page.evaluate("[...document.querySelectorAll('.row')].map((r) => r.open)")
+    check(states[2] and not states[0] and sum(states) == 1, f"opening another project closes the first {states}")
+
+    page.click(".menu-btn")
+    page.wait_for_timeout(150)
+    check(page.is_visible("#menu"), "the menu opens")
+    check(page.evaluate("document.activeElement.closest('#menu') !== null"), "focus moves into the menu")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(150)
+    check(page.is_hidden("#menu"), "Esc closes the menu")
+    check(page.evaluate("document.activeElement.classList.contains('menu-btn')"), "focus returns to the Menu button")
+
+    counts = page.evaluate("[document.querySelectorAll('.node--project').length, document.querySelectorAll('.node--skill').length]")
+    check(counts == [12, 18], f"the graph has 12 projects and 18 skills {counts}")
+
+    bad_imgs = page.evaluate("""async () => {
+        const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src))];
+        const res = await Promise.all(srcs.map((s) => fetch(s).then((r) => r.ok ? null : s).catch(() => s)));
+        return res.filter(Boolean); }""")
+    check(not bad_imgs, f"every image exists {bad_imgs}")
+    dead = page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
+        .map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1)))""")
+    check(not dead, f"every in-page link has a target {dead}")
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    ctx.close()
+
+
 def run_reduced(browser, engine):
     print(f"[{engine} reduced motion]")
     ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
@@ -182,6 +224,7 @@ with sync_playwright() as p:
         browser = kind.launch(executable_path=exe) if exe else kind.launch()
         run_page(browser, "phone", phone, engine)
         run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
+        run_content(browser, engine)
         run_reduced(browser, engine)
         run_no_js(browser, engine)
         browser.close()
