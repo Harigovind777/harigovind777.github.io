@@ -356,13 +356,14 @@ body.menu-open { overflow: hidden; }
 .skill--m { font-size: clamp(30px, 5vw, 76px); }
 .skill--l { font-size: clamp(42px, 8.4vw, 132px); }
 .skill__name {
+  display: inline-flex; align-items: flex-start;
   margin: 0; padding: 0; border: 0; background: none; color: #8c8a85;
   font: 900 1em/.92 var(--display); text-transform: uppercase; letter-spacing: -.005em;
   overflow-wrap: anywhere; text-align: left;
 }
 .skill--m .skill__name { color: #c4c1bb; }
 .skill--l .skill__name { color: var(--bone); }
-.skill__name sup { margin-left: .2em; font: 500 max(11px, .2em) var(--mono); color: var(--red); vertical-align: .9em; }
+.skill__name sup { margin: .3em 0 0 .25em; font: 500 max(11px, .2em)/1 var(--mono); color: var(--red); }
 .skill__work { margin: .3em 0 .6em; font: 400 14px/1.6 var(--sans); }
 .skill__work a { display: inline-block; margin-right: 1.2em; color: var(--bone); text-decoration: none; }
 .skill__work a span { margin-left: .5em; font: 400 12px var(--mono); color: var(--muted); }
@@ -370,7 +371,22 @@ html:not(.js) .skills { display: block; columns: 2 300px; column-gap: 40px; }
 html:not(.js) .skill { break-inside: avoid; }
 .js .skill__work { display: none; }
 .js .skill__name { cursor: pointer; }
-.js .skill__name:hover { color: var(--bone); }
+@media (hover: hover) { .js .skill__name:hover { color: var(--bone); } }
+.js .skill__name[aria-expanded="true"] { color: var(--red); }
+.skills.has-open .skill__name:not([aria-expanded="true"]) { opacity: .4; }
+.skill__name:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+.skills__panel {
+  flex: 0 0 100%;
+  display: flex; flex-wrap: wrap; gap: 14px 40px;
+  margin: .35em 0 .6em; padding: 22px 0 24px;
+  border-top: 1px solid var(--red); border-bottom: 1px solid var(--line);
+}
+.skills__panel[hidden] { display: none; }
+/* Project links land below the fixed top bar. */
+.row, .job { scroll-margin-top: 96px; }
+.skills__panel a { color: var(--bone); text-decoration: none; font: 500 clamp(20px, 2.2vw, 30px)/1.15 var(--sans); letter-spacing: -.01em; }
+.skills__panel a span { display: block; margin-top: 4px; font: 400 12px var(--mono); letter-spacing: .02em; color: var(--muted); }
+.skills__panel a:hover, .skills__panel a:focus-visible { color: var(--red); }
 
 .also { margin: 28px 0 0; font: 400 13px/1.7 var(--mono); color: var(--muted); }
 .toolbelt { margin: 28px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }

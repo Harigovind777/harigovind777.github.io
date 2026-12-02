@@ -5,6 +5,7 @@
 import { createLanyard } from "./lanyard.js";
 import { createGyroidView, BADGE, FIELD, Z_MID, Z_AMP } from "./gyroid.js";
 import { barcodeSVG } from "./code128.js";
+import { initSkills } from "./skills.js";
 
 const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -84,3 +85,17 @@ const rows = [...document.querySelectorAll(".row")];
 rows.forEach((row) => row.addEventListener("toggle", () => {
   if (row.open) rows.forEach((other) => { if (other !== row && other.open) other.open = false; });
 }));
+
+// A link to a project (from the skill index, say) opens its row on the way there.
+const openRow = (hash) => {
+  const row = hash.startsWith("#work-") && document.getElementById(hash.slice(1));
+  if (row && row.tagName === "DETAILS") row.open = true;
+};
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#work-"]');
+  if (a) openRow(a.getAttribute("href"));
+});
+openRow(location.hash);
+
+/* ── stack: the skill index */
+initSkills($("#skills"));

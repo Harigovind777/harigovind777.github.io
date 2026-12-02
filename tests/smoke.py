@@ -157,7 +157,7 @@ def run_page(browser, name, ctx_args, engine):
 
 
 def run_content(browser, engine):
-    print(f"[{engine} rows, menu, graph, links]")
+    print(f"[{engine} rows, menu, links]")
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
     page = ctx.new_page()
     errs = watch_errors(page)
@@ -198,8 +198,6 @@ def run_content(browser, engine):
     check(draws == 0, f"the gyroid stops drawing once the first screen is scrolled away ({draws} draws)")
     page.evaluate("scrollTo(0, 0)")
 
-    counts = page.evaluate("[document.querySelectorAll('.node--project').length, document.querySelectorAll('.node--skill').length]")
-    check(counts == [12, 18], f"the graph has 12 projects and 18 skills {counts}")
 
     bad_imgs = page.evaluate("""async () => {
         const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src))];
@@ -209,6 +207,71 @@ def run_content(browser, engine):
     dead = page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
         .map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1)))""")
     check(not dead, f"every in-page link has a target {dead}")
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    ctx.close()
+
+
+# Where the skill panel sits: right after the last word on its skill's line,
+# below that word, holding that skill's links.
+PANEL = """() => {
+    const panel = document.querySelector('.skills__panel');
+    const btn = document.querySelector('.skill__name[aria-expanded="true"]');
+    if (!panel || panel.hidden || !btn) return { open: false };
+    const li = btn.closest('.skill'), r = li.getBoundingClientRect(), p = panel.getBoundingClientRect();
+    const words = [...document.querySelectorAll('.skills > .skill')];
+    const after = words.slice(words.indexOf(li) + 1);
+    const sameLine = after.filter((w) => w.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const nextLine = after.filter((w) => panel.compareDocumentPosition(w) & Node.DOCUMENT_POSITION_FOLLOWING);
+    return { open: true, below: p.top >= r.bottom - 1,
+             sameLineAbove: sameLine.every((w) => w.getBoundingClientRect().bottom <= p.top + 1),
+             nextLineBelow: nextLine.every((w) => w.getBoundingClientRect().top >= p.bottom - 1),
+             links: panel.querySelectorAll('a').length };
+}"""
+
+
+def run_skills(browser, engine, name, viewport):
+    print(f"[{engine} skill index, {name}]")
+    ctx = browser.new_context(viewport=viewport)
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+    py = page.locator(".skill__name", has_text="Python")
+    py.scroll_into_view_if_needed()
+    py.click()
+    page.wait_for_timeout(150)
+    st = page.evaluate(PANEL)
+    check(st.get("open") and st["links"] == 4, f"tapping Python opens its 4 projects {st}")
+    check(st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
+          f"the panel opens on the line under Python {st}")
+    colour = page.evaluate("getComputedStyle(document.querySelector('.skill__name[aria-expanded=\"true\"]')).color")
+    check(colour == "rgb(255, 42, 31)", f"the open skill is red, even under the pointer ({colour})")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(100)
+    closed = not page.evaluate(PANEL)["open"]
+    focus = page.evaluate("document.activeElement.textContent.startsWith('Python')")
+    check(closed and focus, f"Esc closes it and focus stays on Python (closed={closed}, focus={focus})")
+
+    last = page.locator(".skills > .skill").last.locator(".skill__name")
+    last.click()
+    page.wait_for_timeout(150)
+    st = page.evaluate(PANEL)
+    check(st.get("open") and st.get("below"), f"the last skill opens its panel below it {st}")
+    last.click()
+    page.wait_for_timeout(100)
+    check(not page.evaluate(PANEL)["open"], "tapping an open skill again closes it")
+
+    py.click()
+    page.set_viewport_size({"width": max(320, viewport["width"] - 260), "height": viewport["height"]})
+    page.wait_for_timeout(300)
+    st = page.evaluate(PANEL)
+    check(st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
+          f"after a resize the panel moves to sit under Python's new line {st}")
+    page.locator(".skills__panel a", has_text="WildID").click()
+    page.wait_for_function("""() => new Promise((done) => {   // the page scrolls smoothly
+        let y = scrollY; const id = setInterval(() => { if (scrollY === y) { clearInterval(id); done(true); } y = scrollY; }, 120); })""")
+    opened = page.evaluate("document.getElementById('work-wildid').open")
+    top = page.evaluate("document.getElementById('work-wildid').getBoundingClientRect().top")
+    check(opened and 0 <= top < 300, f"a project in the panel opens its row (open={opened}, top={top:.0f})")
     check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
     ctx.close()
 
@@ -261,6 +324,7 @@ def run_no_js(browser, engine):
     page.goto(BASE, wait_until="load")
     for sid in ("work", "experience", "about", "stack", "education"):
         check(page.locator(f"#{sid} h2").first.is_visible(), f"#{sid} heading is visible without JavaScript")
+    check(page.locator("#skill-python a").first.is_visible(), "without JavaScript each skill lists its projects")
     ctx.close()
 
 
@@ -275,6 +339,8 @@ with sync_playwright() as p:
         run_page(browser, "phone", phone, engine)
         run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
         run_content(browser, engine)
+        run_skills(browser, engine, "desktop", {"width": 1440, "height": 900})
+        run_skills(browser, engine, "phone", {"width": 390, "height": 844})
         run_small(browser, engine)
         run_reduced(browser, engine)
         run_no_js(browser, engine)
