@@ -36,10 +36,11 @@ export function encode128B(text) {
   return symbols.flatMap((s) => TABLE[s]);
 }
 
-export function barcodeSVG(text, height = 40) {
+// `quiet` is the blank margin, in modules, a scanner needs at each end (10 by the standard).
+export function barcodeSVG(text, height = 40, quiet = 0) {
   const widths = encode128B(text);
-  const total = widths.reduce((a, b) => a + b, 0);
-  let x = 0;
+  const total = widths.reduce((a, b) => a + b, 0) + 2 * quiet;
+  let x = quiet;
   let rects = "";
   widths.forEach((w, i) => {
     if (i % 2 === 0) rects += `<rect x="${x}" y="0" width="${w}" height="${height}"/>`;

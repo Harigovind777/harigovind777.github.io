@@ -11,8 +11,10 @@ const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* ── the badge */
-$("#barcode").innerHTML = barcodeSVG("github.com/Harigovind777", 40);
+/* ── the badge
+   The barcode encodes my GitHub username. The full URL needs 319 bars, too
+   dense to scan off a badge this size; the username's 198 bars scan fine. */
+$("#barcode").innerHTML = barcodeSVG("Harigovind777", 40, 10);
 
 const badgeView = createGyroidView($("#gyroid-badge"), BADGE);
 const fieldView = createGyroidView($("#gyroid-field"), FIELD);

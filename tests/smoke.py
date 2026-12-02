@@ -14,6 +14,12 @@ import time
 
 from playwright.sync_api import sync_playwright
 
+try:  # optional: decode the badge's barcode off the screen
+    import zxingcpp
+    from PIL import Image
+except ImportError:
+    zxingcpp = None
+
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8099/"
 SHOTS = os.environ.get("SHOTS")
 failures = []
@@ -192,15 +198,44 @@ def run_content(browser, engine):
     ctx.close()
 
 
+def run_small(browser, engine):
+    print(f"[{engine} 320px phone]")
+    ctx = browser.new_context(viewport={"width": 320, "height": 640}, device_scale_factor=2, has_touch=True,
+                              is_mobile=engine == "chromium")
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+    settle(page)
+    if SHOTS:
+        page.screenshot(path=f"{SHOTS}/{engine}-small-hero.png")
+    overflow = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
+    check(overflow <= 0, f"no sideways scroll at 320px (overflow {overflow}px)")
+    wide = page.evaluate("""() => ['.hero__name', '.foot__name', '.badge', '.sec__title']
+        .flatMap((s) => [...document.querySelectorAll(s)])
+        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth + 1)
+        .map((el) => el.className)""")
+    check(not wide, f"name, badge and titles fit at 320px {wide}")
+    og = page.evaluate("""() => new Promise((ok) => { const i = new Image();
+        i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = 'assets/og.jpg'; })""")
+    check(og == [1200, 630], f"the link preview image is 1200x630 {og}")
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    ctx.close()
+
+
 def run_reduced(browser, engine):
     print(f"[{engine} reduced motion]")
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, reduced_motion="reduce")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(600)
     a = transform(page)
     page.wait_for_timeout(500)
     check(a == transform(page), "with reduced motion the badge hangs still")
+    if zxingcpp and SHOTS:   # the badge hangs still here, so its barcode can be photographed
+        shot = f"{SHOTS}/{engine}-barcode.png"
+        page.locator(".badge__barcode").screenshot(path=shot)
+        got = [r.text for r in zxingcpp.read_barcodes(Image.open(shot))]
+        check("Harigovind777" in got, f"a barcode reader reads the badge {got}")
     ctx.close()
 
 
@@ -225,6 +260,7 @@ with sync_playwright() as p:
         run_page(browser, "phone", phone, engine)
         run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
         run_content(browser, engine)
+        run_small(browser, engine)
         run_reduced(browser, engine)
         run_no_js(browser, engine)
         browser.close()

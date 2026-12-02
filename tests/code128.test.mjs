@@ -16,3 +16,10 @@ test("svg has one rect per bar", () => {
   const bars = Math.ceil(encode128B("Hi").length / 2);
   assert.equal((barcodeSVG("Hi").match(/<rect /g) || []).length, bars);
 });
+
+test("quiet zone widens the viewBox by that many modules on each side", () => {
+  const modules = encode128B("Hi").reduce((a, b) => a + b, 0);
+  const vb = barcodeSVG("Hi", 40, 10).match(/viewBox="0 0 (\d+) 40"/);
+  assert.equal(Number(vb[1]), modules + 20);
+  assert.match(barcodeSVG("Hi", 40, 10), /<rect x="10" /);
+});
