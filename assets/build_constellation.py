@@ -40,7 +40,6 @@ PROJECTS = [
     ("voter",     "Voter Lookup",    "project"),
     ("zsi",       "ZSI Field App",   "project"),
     ("resume",    "Resume Analyzer", "project"),
-    ("bhaktiganam", "Bhaktiganam",   "project"),
     ("pictalog",  "Pictalog",        "project"),
     ("glasslock", "GlassLock",       "project"),
 ]
@@ -72,8 +71,6 @@ EDGES = [
     ("zsi", s) for s in ("flutter", "dart")
 ] + [
     ("resume", s) for s in ("htmlcss", "javascript")
-] + [
-    ("bhaktiganam", s) for s in ("javascript", "htmlcss", "python")
 ] + [
     ("pictalog", s) for s in ("python", "fastapi", "react", "typescript")
 ] + [
