@@ -2,356 +2,475 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harigovind R — Web Developer &amp; ML</title>
-<meta name="description" content="Harigovind R — web developer in Trivandrum, Kerala. B.Tech AI &amp; ML, class of 2027. Express and TypeScript on the web, PyTorch and scikit-learn on the model side.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harigovind R: web developer &amp; machine learning</title>
+<meta name="description" content="Harigovind R, web developer in Trivandrum, Kerala. B.Tech AI &amp; ML, class of 2027. I build web systems, and models I try hard to break before anyone else does.">
 <meta name="author" content="Harigovind R">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://harigovind777.github.io/">
-
 <meta property="og:type" content="website">
-<meta property="og:title" content="Harigovind R — Web Developer &amp; ML">
-<meta property="og:description" content="Web developer in Trivandrum, Kerala. B.Tech AI &amp; ML, class of 2027. I build web systems, and models I try hard to break before anyone else does.">
+<meta property="og:title" content="Harigovind R: web developer &amp; machine learning">
+<meta property="og:description" content="B.Tech AI &amp; ML, class of 2027, Trivandrum. I build web systems, and models I try hard to break before anyone else does.">
 <meta property="og:url" content="https://harigovind777.github.io/">
 <meta property="og:image" content="https://harigovind777.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <a class="nav__brand" href="#top"><span class="nav__kanji">骨</span> Harigovind R</a>
-  <nav aria-label="Sections">
-    <ul class="nav__list">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<header class="top" id="top-bar">
+  <a class="mark" href="#top" aria-label="Harigovind R, back to the top">HR</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn__label">Menu</span><span class="menu-btn__icon" aria-hidden="true"></span>
+  </button>
 </header>
+
+<nav class="menu" id="menu" aria-label="Sections" hidden>
+  <ol class="menu__list">
+    <li><a href="#work"><span>01</span>Work</a></li>
+    <li><a href="#experience"><span>02</span>Experience</a></li>
+    <li><a href="#about"><span>03</span>About</a></li>
+    <li><a href="#stack"><span>04</span>Stack</a></li>
+    <li><a href="#education"><span>05</span>Education</a></li>
+    <li><a href="#contact"><span>06</span>Contact</a></li>
+  </ol>
+  <p class="menu__foot">hmk94302@gmail.com · Trivandrum, Kerala</p>
+</nav>
 
 <main id="main">
 
-<!-- ───────────────────────────────────────────── hero -->
-<section class="hero" id="top">
-  <div class="hero__sky" aria-hidden="true">
-    <div class="hero__halftone"></div>
-    <div class="hero__sun"></div>
-    <canvas class="hero__gyroid" id="gyroid" width="300" height="300"></canvas>
-    <div class="hero__ridge hero__ridge--far"></div>
-    <div class="hero__ridge hero__ridge--near"></div>
-    <div class="petals" id="petals"></div>
-  </div>
+<!-- ───────────────────────────────────────── first screen -->
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas class="hero__field" id="gyroid-field" width="360" height="360" aria-hidden="true"></canvas>
+  <span class="hero__probe" aria-hidden="true"></span>
 
-  <div class="hero__inner">
-    <p class="eyebrow">B.Tech AI &amp; ML ’27 · Chinmaya Vishwa Vidyapeeth · Trivandrum, Kerala</p>
-    <h1 class="hero__name">Harigovind&nbsp;R</h1>
-    <p class="hero__role">Web Developer <span class="slash">/</span> Machine Learning</p>
-    <p class="hero__tagline">
-      I build web systems — and models I try hard to break<br>
-      before anyone else gets the chance.
-    </p>
-    <p class="status"><span class="status__dot"></span> Open to internships &amp; junior roles</p>
-    <div class="hero__cta">
-      <a class="btn btn--primary" href="#projects">See the work</a>
-      <a class="btn" href="https://github.com/Harigovind777" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="stage" id="stage">
+    <svg class="strap" id="strap" aria-hidden="true">
+      <defs><path id="strap-path" d=""/></defs>
+      <path class="strap__band" id="strap-band" d=""/>
+      <path class="strap__weave" id="strap-weave" d=""/>
+      <text class="strap__text"><textPath href="#strap-path" startOffset="0">HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND</textPath></text>
+    </svg>
+
+    <div class="badge" id="badge" role="group" aria-label="ID badge: drag it to swing it, tap it to turn it over">
+      <span class="badge__clip" aria-hidden="true"><span></span></span>
+      <div class="badge__card">
+
+        <div class="badge__face badge__front">
+          <div class="badge__row">
+            <span class="badge__kicker">Portfolio</span>
+            <button class="badge__flip" type="button" aria-pressed="false">Contact <span aria-hidden="true">↻</span></button>
+          </div>
+          <div class="badge__window">
+            <canvas id="gyroid-badge" width="240" height="240" aria-hidden="true"></canvas>
+            <span class="badge__live" aria-hidden="true">Live gyroid</span>
+            <span class="badge__depth" id="badge-depth" aria-hidden="true">z = 0.780</span>
+          </div>
+          <p class="badge__chip">Open to internships</p>
+          <p class="badge__name">Harigovind</p>
+          <p class="badge__role">Web developer · Machine learning</p>
+          <div class="badge__foot">
+            <span class="badge__handle">github.com/Harigovind777</span>
+            <span class="badge__barcode" id="barcode"></span>
+          </div>
+        </div>
+
+        <div class="badge__face badge__back">
+          <div class="badge__row">
+            <span class="badge__kicker">Contact</span>
+            <button class="badge__flip" type="button" aria-pressed="false">Back <span aria-hidden="true">↻</span></button>
+          </div>
+          <p class="badge__hello">Let’s talk.</p>
+          <ul class="badge__links">
+            <li><a href="mailto:hmk94302@gmail.com"><span>Email</span>hmk94302@gmail.com</a></li>
+            <li><a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener"><span>LinkedIn</span>hari-govind</a></li>
+            <li><a href="https://github.com/Harigovind777" target="_blank" rel="noopener"><span>GitHub</span>Harigovind777</a></li>
+          </ul>
+          <p class="badge__note">Open to internships and junior roles in web development and applied ML.</p>
+          <p class="badge__where">Trivandrum, Kerala · class of 2027</p>
+        </div>
+
+      </div>
     </div>
   </div>
 
-  <div class="hero__scroll" aria-hidden="true"><span></span></div>
+  <div class="hero__info">
+    <p class="hero__place">
+      <span class="hero__place-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
+      </span>
+      <span class="hero__place-text">Trivandrum, Kerala<br>B.Tech AI &amp; ML, ’27</span>
+    </p>
+    <p class="hero__tagline">I build web systems, and models I try hard to break before anyone else gets the chance.</p>
+  </div>
+
+  <h1 class="hero__name" aria-label="Harigovind R"><span aria-hidden="true">Harigovind</span> <span class="red" aria-hidden="true">R</span></h1>
 </section>
 
-<!-- ───────────────────────────────────────────── experience -->
-<section class="section" id="work">
-  <header class="section__head">
-    <span class="section__kanji">経歴</span>
-    <h2>Where I've worked</h2>
+<!-- ───────────────────────────────────────── (01) work -->
+<section class="sec" id="work">
+  <header class="sec__head">
+    <p class="sec__num">(01) Work</p>
+    <h2 class="sec__title">Built to be used.<br>Tested to be trusted.</h2>
+    <p class="sec__sub">Tap a project to open it. Every number is measured, not estimated.</p>
   </header>
 
-  <ol class="timeline">
-    <li class="tl reveal">
-      <div class="tl__marker" aria-hidden="true"></div>
-      <div class="tl__body">
-        <p class="tl__org">Medlab Enterprises</p>
-        <h3 class="tl__role">Web Developer — Intern</h3>
-        <p class="tl__text">
-          Built and shipped the distributor website for their AOSYS product line — a
-          real business site with real users, not a course exercise. Hand-written
-          HTML, CSS and JavaScript, built to load fast on the phones their customers
-          actually use.
-        </p>
-        <p class="tl__tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></p>
-        <a class="tl__link" href="https://github.com/Harigovind777/medlab-site" target="_blank" rel="noopener">View the code →</a>
+  <div class="rows">
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">01</span>
+        <span class="row__title">WildID</span>
+        <span class="row__meta">Team project · Zoological Survey of India</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">A Flutter app that identifies CITES-protected marine species from a photo, backed by an ensemble of three PyTorch classifiers. Built for field use, so it degrades gracefully: when the network drops it falls back to a bundled on-device model instead of failing.</p>
+          <ul class="metrics">
+            <li><b>66</b><span>CITES-protected species</span></li>
+            <li><b>98.47%</b><span>reported top-1 accuracy</span></li>
+            <li><b>50–400 ms</b><span>per prediction</span></li>
+            <li><b>3</b><span>models in the ensemble</span></li>
+          </ul>
+          <p class="row__note">EfficientNet-B0 is the primary classifier, with ResNet-50 and MobileNet-V3 combined by weighted voting for robustness. Flask serves the models; the app caches for offline use.</p>
+          <p class="tags"><span>Flutter</span><span>Dart</span><span>PyTorch</span><span>Flask</span><span>Python</span></p>
+          <p class="row__links"><a href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">02</span>
+        <span class="row__title">Bone scaffold lab</span>
+        <span class="row__meta">Thesis · prediction and inverse design</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">Predicts how 3D-printed biopolymer bone scaffolds behave, both how strong they are and how they break down in the body, then runs the model backwards to propose a scaffold worth printing. No public dataset covered both, so I built one: my own finite-element simulations, fused with measurements collected from published papers.</p>
+          <ul class="metrics">
+            <li><b>1,864</b><span>simulated specimens</span></li>
+            <li><b>18</b><span>scaffold architectures</span></li>
+            <li><b>63</b><span>measured results from 12 papers</span></li>
+            <li><b>R² 0.83</b><span>with only four trusted measurements</span></li>
+          </ul>
+          <p class="row__note">The finding I trust most is a correction. Random cross-validation scored the simulations at R² 0.977; holding out whole architectures dropped it to 0.548. On published printability data, random splits claimed 0.747 accuracy, but grouped by publication it fell to 0.593, against a 0.555 majority-class baseline. The project reports the grouped numbers.</p>
+          <p class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>Voxel FEM</span><span>Co-kriging</span><span>WebGL</span></p>
+          <p class="row__links"><span class="locked">Private: it’s my thesis. Happy to walk through the code and results.</span></p>
+        </div>
+        <figure class="row__shot"><img src="assets/shots/scaffold.jpg" alt="The Bone Scaffold Lab web app: a 3D gyroid scaffold in the middle, design controls on the left, predicted properties on the right" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">03</span>
+        <span class="row__title">Bhaktiganam</span>
+        <span class="row__meta">Live · for a temple near my home</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">A devotional music site the temple plays during pooja. Pick a god, pick a language, and the songs play on inside the page, one after another, with the screen kept awake; a phone call pauses it. Every god worshipped in Kerala is there, with Tamil and Hindi songs where they exist.</p>
+          <ul class="metrics">
+            <li><b>59</b><span>gods</span></li>
+            <li><b>92</b><span>song lists</span></li>
+            <li><b>9,129</b><span>songs</span></li>
+            <li><b>3</b><span>languages: Malayalam, Tamil, Hindi</span></li>
+          </ul>
+          <p class="row__note">Built for an older, non-technical temple head: big tap targets, no sign-in, and nothing ever jumps out to the YouTube app. A Python script searches YouTube and keeps only songs that match the god and the language.</p>
+          <p class="tags"><span>JavaScript</span><span>HTML/CSS</span><span>Python</span><span>YouTube IFrame API</span></p>
+          <p class="row__links"><a href="https://harigovind777.github.io/bhaktiganam/" target="_blank" rel="noopener">Open the site</a><a href="https://github.com/Harigovind777/bhaktiganam" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+        <figure class="row__shot row__shot--phone"><img src="assets/shots/bhaktiganam.jpg" alt="Bhaktiganam on a phone: god tiles with temple paintings under the title ഭക്തിഗാനം" width="780" height="1688" loading="lazy" decoding="async"></figure>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">04</span>
+        <span class="row__title">Pictalog</span>
+        <span class="row__meta">In progress · AI product catalogs</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">Turns any product list (a spreadsheet, CSV, Word file, PDF, or a photo of a printed price list) into a shareable catalog with a realistic photo for every product and every size or colour.</p>
+          <p class="row__note">A FastAPI server and a React app, with a Mac acting as the “image helper”: it takes jobs from the server and makes the product photos with a local image model (FLUX.2 Klein through Ollama), so there is no per-image bill.</p>
+          <p class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Ollama</span></p>
+          <p class="row__links"><a href="https://github.com/Harigovind777/pictalog" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">05</span>
+        <span class="row__title">GlassLock</span>
+        <span class="row__meta">macOS · lock your Mac from your iPhone</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">Lock a Mac from an iPhone, from anywhere, without stopping anything that is running. The screen turns to frosted glass: you can see it is alive, but nothing is readable and no keys or clicks get through. Only Touch ID or the Mac’s password unlocks it.</p>
+          <p class="row__note">A Swift menu-bar app that starts at login, driven by an iPhone Shortcut that works over mobile data.</p>
+          <p class="tags"><span>Swift</span><span>macOS</span><span>Shortcuts</span></p>
+          <p class="row__links"><a href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">06</span>
+        <span class="row__title">Agent-ready task API</span>
+        <span class="row__meta">Node.js · for humans and AI agents</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">An Express task API built to be driven by AI agents as well as people. It exposes a manifest endpoint for tool discovery and an instruction endpoint that can plan or carry out a task, alongside normal REST CRUD, filtering, comments and stats.</p>
+          <p class="tags"><span>Node.js</span><span>Express</span><span>JavaScript</span></p>
+          <p class="row__links"><a href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">07</span>
+        <span class="row__title">Medlab Enterprises</span>
+        <span class="row__meta">Shipped · internship</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">The distributor website I built during my internship: product pages for the AOSYS line, built without a framework so it stays fast on the phones their customers use and easy for the business to keep running.</p>
+          <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
+          <p class="row__links"><a href="https://github.com/Harigovind777/medlab-site" target="_blank" rel="noopener">Code on GitHub</a></p>
+        </div>
+        <figure class="row__shot"><img src="assets/shots/medlab.jpg" alt="The Medlab Enterprises website" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">08</span>
+        <span class="row__title">Panchayath voter lookup</span>
+        <span class="row__meta">TypeScript · real administrative data</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">A TypeScript web app for looking up residents and booth-level voter counts for Pallichal Panchayat, built around fast search over real administrative data.</p>
+          <p class="tags"><span>TypeScript</span><span>Next.js</span><span>CSS</span></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">09</span>
+        <span class="row__title">AI resume analyzer</span>
+        <span class="row__meta">Browser only · no backend</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">Reads a CV in the browser and returns structured feedback for a job: a score and concrete suggestions rather than a keyword count. Plain HTML, CSS and JavaScript.</p>
+          <p class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
+        </div>
+      </div>
+    </details>
+
+    <details class="row" name="work">
+      <summary class="row__head">
+        <span class="row__num">10</span>
+        <span class="row__title">ZSI field app</span>
+        <span class="row__meta">Flutter · private</span>
+        <span class="row__plus" aria-hidden="true"></span>
+      </summary>
+      <div class="row__body">
+        <div class="row__text">
+          <p class="row__lede">A Flutter app for the Zoological Survey of India’s zoology department: structured field data collection and management on mobile.</p>
+          <p class="tags"><span>Flutter</span><span>Dart</span></p>
+        </div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── (02) experience -->
+<section class="sec" id="experience">
+  <header class="sec__head">
+    <p class="sec__num">(02) Experience</p>
+    <h2 class="sec__title">Where I’ve worked</h2>
+  </header>
+  <ol class="jobs">
+    <li class="job">
+      <div class="job__who">
+        <h3 class="job__role">Web developer, intern</h3>
+        <p class="job__org">Medlab Enterprises</p>
+      </div>
+      <div class="job__what">
+        <p>Built and shipped the distributor website for their AOSYS product line: a real business site with real users, not a course exercise. Hand-written HTML, CSS and JavaScript, built to load fast on the phones their customers use.</p>
+        <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></p>
       </div>
     </li>
-
-    <li class="tl reveal">
-      <div class="tl__marker" aria-hidden="true"></div>
-      <div class="tl__body">
-        <p class="tl__org">NIELIT Kozhikode <span class="tl__when">May 2025</span></p>
-        <h3 class="tl__role">Web Development (Django) — Intern</h3>
-        <p class="tl__text">
-          Django on the web side, and enough time on the model side to compare
-          optimisers rather than accept whatever the default was.
-        </p>
-        <ul class="tl__points">
+    <li class="job">
+      <div class="job__who">
+        <h3 class="job__role">Web development (Django), intern</h3>
+        <p class="job__org">NIELIT Kozhikode · May 2025</p>
+      </div>
+      <div class="job__what">
+        <ul class="job__points">
           <li>Developed and deployed Django web applications, <b>improving response times by 30%</b>.</li>
-          <li>Implemented and compared optimisation algorithms — <b>Adam</b> and <b>SGD</b> — to improve model convergence.</li>
+          <li>Implemented and compared optimisation algorithms, <b>Adam</b> and <b>SGD</b>, to improve model convergence.</li>
           <li>Refactored backend logic for scalability, cutting query overhead.</li>
         </ul>
-        <p class="tl__tags"><span>Python</span><span>Django</span><span>scikit-learn</span><span>pandas</span></p>
+        <p class="tags"><span>Python</span><span>Django</span><span>scikit-learn</span><span>pandas</span></p>
       </div>
     </li>
   </ol>
 </section>
 
-<!-- ───────────────────────────────────────────── projects -->
-<section class="section" id="projects">
-  <header class="section__head">
-    <span class="section__kanji">作品</span>
-    <h2>Selected projects</h2>
-    <p class="section__sub">Numbers below are measured, not estimated.</p>
+<!-- ───────────────────────────────────────── (03) about -->
+<section class="sec" id="about">
+  <header class="sec__head">
+    <p class="sec__num">(03) About</p>
+    <h2 class="sec__title">About</h2>
   </header>
-
-  <!-- featured -->
-  <article class="feat reveal">
-    <div class="feat__tag">Team project · with the Zoological Survey of India · Public</div>
-    <h3 class="feat__title">WildID — endangered species identification</h3>
-    <p class="feat__lede">
-      A Flutter app that identifies CITES-protected marine species from a photo,
-      backed by an ensemble of three PyTorch classifiers. Built for field use, so
-      it degrades gracefully: when the network drops it falls back to a bundled
-      on-device model instead of failing.
-    </p>
-    <ul class="metrics">
-      <li><b>66</b><span>CITES-protected species</span></li>
-      <li><b>98.47%</b><span>reported top-1 accuracy</span></li>
-      <li><b>50–400ms</b><span>inference per prediction</span></li>
-      <li><b>3</b><span>models in the ensemble</span></li>
-    </ul>
-    <p class="feat__note">
-      EfficientNet-B0 as the primary classifier, with ResNet-50 and MobileNet-V3
-      combined by weighted voting for robustness. Flask serves the models; the app
-      caches for offline use.
-    </p>
-    <p class="tl__tags"><span>Flutter</span><span>Dart</span><span>PyTorch</span><span>Flask</span><span>Python</span></p>
-    <a class="btn btn--primary" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">View the code →</a>
-  </article>
-
-  <article class="feat feat--alt reveal">
-    <div class="feat__tag">Thesis · Private repository</div>
-    <h3 class="feat__title">Bone scaffold property prediction &amp; inverse design</h3>
-    <p class="feat__lede">
-      Predicting how biopolymer bone scaffolds behave mechanically, then running the
-      model backwards to propose a scaffold worth printing. A voxel FEM sweep fused
-      with scarce real data by multi-fidelity co-kriging.
-    </p>
-    <ul class="metrics">
-      <li><b>747</b><span>geometries simulated</span></li>
-      <li><b>+0.242</b><span>accuracy inflation I found</span></li>
-      <li><b>266/725</b><span>designs survive constraints</span></li>
-      <li><b>10</b><span>scaffold architectures</span></li>
-    </ul>
-    <p class="feat__note">
-      The finding I'm proudest of is a negative one: random 5-fold validation claimed
-      0.826 accuracy, but grouping the splits by publication dropped it to 0.584 —
-      barely past the 0.555 majority-class baseline. Under a fair
-      leave-one-architecture-out test the classical Gibson–Ashby law (R² = 0.733)
-      beat my own learned surrogate (0.555). So the physics shipped and the surrogate
-      didn't.
-    </p>
-    <p class="tl__tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>Voxel FEM</span><span>Co-kriging</span></p>
-    <p class="locked">Private — it's my thesis. Happy to walk through the code or results on request.</p>
-  </article>
-
-  <!-- grid -->
-  <div class="grid">
-    <article class="card reveal">
-      <h3>Agent-Ready Task API</h3>
-      <p>
-        An Express task API built to be driven by AI agents as well as humans — it
-        exposes a manifest endpoint for tool discovery and an instruction endpoint
-        that can plan or execute a task, alongside normal REST CRUD, filtering,
-        comments and stats.
-      </p>
-      <p class="tl__tags"><span>Node.js</span><span>Express</span><span>JavaScript</span></p>
-      <a href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">View the code →</a>
-    </article>
-
-    <article class="card reveal">
-      <h3>Medlab Enterprises <span class="chip">shipped</span></h3>
-      <p>
-        The distributor site I built during my internship — product pages for the
-        AOSYS line, built without a framework so it stays fast and easy for the
-        business to keep running.
-      </p>
-      <p class="tl__tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-      <a href="https://github.com/Harigovind777/medlab-site" target="_blank" rel="noopener">View the code →</a>
-    </article>
-
-    <article class="card reveal">
-      <h3>Panchayath Voter Lookup <span class="chip chip--lock">private</span></h3>
-      <p>
-        A TypeScript web app for looking up residents and booth-level voter
-        counts for <b>Pallichal Panchayat</b> — built around search over real
-        administrative data.
-      </p>
-      <p class="tl__tags"><span>TypeScript</span><span>CSS</span></p>
-    </article>
-
-    <article class="card reveal">
-      <h3>AI Resume Analyzer</h3>
-      <p>
-        A browser-based resume analyzer that reads a CV and returns structured
-        feedback for job matching — scoring and concrete suggestions rather than
-        a keyword count. Plain HTML, CSS and JavaScript, no backend.
-      </p>
-      <p class="tl__tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
-    </article>
-
-    <article class="card reveal">
-      <h3>ZSI Field App <span class="chip chip--lock">private</span></h3>
-      <p>
-        A Flutter application for the Zoological Survey of India's zoology
-        department — structured field data collection and management on mobile.
-      </p>
-      <p class="tl__tags"><span>Flutter</span><span>Dart</span></p>
-    </article>
+  <div class="about">
+    <p class="about__lede">I build web systems, and models I try hard to break before anyone else gets the chance. I like work that leaves the laptop: a distributor’s website, a temple’s music player, an app for field biologists.</p>
+    <div class="about__side">
+      <p class="chip-pair"><span class="chip-pair__red">2027</span><span class="chip-pair__text">B.Tech AI &amp; ML<br>Chinmaya Vishwa Vidyapeeth</span></p>
+      <p>On the web I write Express and TypeScript, Django and Flask, and plain HTML, CSS and JavaScript when that is all a page needs. On the model side it’s PyTorch and scikit-learn, and the habit of checking a result the fair way before I believe it.</p>
+      <p>Away from the screen: handball, football and throwball, swimming and cycling, and a steady reading habit.</p>
+    </div>
   </div>
 </section>
 
-<!-- ───────────────────────────────────────────── skills -->
-<section class="section" id="skills">
-  <header class="section__head">
-    <span class="section__kanji">技</span>
-    <h2>The stack</h2>
-    <p class="section__sub">Not a list of claims — a graph. Every skill is one link from the work that proves it.</p>
+<!-- ───────────────────────────────────────── (04) stack -->
+<section class="sec" id="stack">
+  <header class="sec__head">
+    <p class="sec__num">(04) Stack</p>
+    <h2 class="sec__title">The stack</h2>
+    <p class="sec__sub">Not a list of claims but a graph: every skill is one link from the work that proves it.</p>
   </header>
-
   <script type="application/json" id="graph-data">{"w":1060,"h":680,"nodes":[{"id":"wildid","label":"WildID","type":"project","kind":"team","x":530.0,"y":166.0,"r":9},{"id":"thesis","label":"Bone Scaffold","type":"project","kind":"thesis","x":681.7,"y":208.1,"r":9},{"id":"nielit","label":"NIELIT","type":"project","kind":"internship","x":762.4,"y":314.7,"r":9},{"id":"agentapi","label":"Agent-Ready API","type":"project","kind":"project","x":734.4,"y":436.0,"r":9},{"id":"medlab","label":"Medlab","type":"project","kind":"internship","x":610.7,"y":515.1,"r":9},{"id":"portfolio","label":"This Site","type":"project","kind":"project","x":449.3,"y":515.1,"r":9},{"id":"voter","label":"Voter Lookup","type":"project","kind":"project","x":325.6,"y":436.0,"r":9},{"id":"zsi","label":"ZSI Field App","type":"project","kind":"project","x":297.6,"y":314.7,"r":9},{"id":"resume","label":"Resume Analyzer","type":"project","kind":"project","x":378.3,"y":208.1,"r":9},{"id":"javascript","label":"JavaScript","type":"skill","count":4,"x":451.0,"y":627.7,"r":21.5},{"id":"typescript","label":"TypeScript","type":"skill","count":1,"x":200.9,"y":490.0,"r":8.0},{"id":"nodejs","label":"Node.js","type":"skill","count":1,"x":753.4,"y":579.0,"r":8.0},{"id":"express","label":"Express","type":"skill","count":1,"x":609.0,"y":627.7,"r":8.0},{"id":"htmlcss","label":"HTML/CSS","type":"skill","count":4,"x":306.6,"y":579.0,"r":21.5},{"id":"python","label":"Python","type":"skill","count":3,"x":530.0,"y":58.0,"r":17.0},{"id":"django","label":"Django","type":"skill","count":1,"x":859.1,"y":490.0,"r":8.0},{"id":"flask","label":"Flask","type":"skill","count":1,"x":247.6,"y":153.3,"r":8.0},{"id":"pytorch","label":"PyTorch","type":"skill","count":1,"x":375.4,"y":82.9,"r":8.0},{"id":"sklearn","label":"scikit-learn","type":"skill","count":2,"x":891.4,"y":257.0,"r":12.5},{"id":"numpy","label":"NumPy","type":"skill","count":1,"x":684.6,"y":82.9,"r":8.0},{"id":"scipy","label":"SciPy","type":"skill","count":1,"x":812.4,"y":153.3,"r":8.0},{"id":"pandas","label":"pandas","type":"skill","count":2,"x":907.9,"y":376.1,"r":12.5},{"id":"flutter","label":"Flutter","type":"skill","count":2,"x":152.1,"y":376.1,"r":12.5},{"id":"dart","label":"Dart","type":"skill","count":2,"x":168.6,"y":257.0,"r":12.5}],"edges":[{"p":"wildid","s":"flutter","d":"M530.0,166.0 Q420.4,302.5 152.1,376.1"},{"p":"wildid","s":"dart","d":"M530.0,166.0 Q425.2,268.0 168.6,257.0"},{"p":"wildid","s":"pytorch","d":"M530.0,166.0 Q485.2,217.5 375.4,82.9"},{"p":"wildid","s":"python","d":"M530.0,166.0 Q530.0,210.3 530.0,58.0"},{"p":"wildid","s":"flask","d":"M530.0,166.0 Q448.1,237.9 247.6,153.3"},{"p":"thesis","s":"python","d":"M681.7,208.1 Q574.0,222.5 530.0,58.0"},{"p":"thesis","s":"numpy","d":"M681.7,208.1 Q618.8,229.7 684.6,82.9"},{"p":"thesis","s":"scipy","d":"M681.7,208.1 Q655.9,250.1 812.4,153.3"},{"p":"thesis","s":"sklearn","d":"M681.7,208.1 Q678.8,280.2 891.4,257.0"},{"p":"thesis","s":"pandas","d":"M681.7,208.1 Q683.6,314.7 907.9,376.1"},{"p":"nielit","s":"python","d":"M762.4,314.7 Q597.4,253.4 530.0,58.0"},{"p":"nielit","s":"django","d":"M762.4,314.7 Q692.8,378.7 859.1,490.0"},{"p":"nielit","s":"sklearn","d":"M762.4,314.7 Q702.2,311.1 891.4,257.0"},{"p":"nielit","s":"pandas","d":"M762.4,314.7 Q707.0,345.7 907.9,376.1"},{"p":"agentapi","s":"nodejs","d":"M734.4,436.0 Q654.1,439.7 753.4,579.0"},{"p":"agentapi","s":"express","d":"M734.4,436.0 Q612.2,453.8 609.0,627.7"},{"p":"agentapi","s":"javascript","d":"M734.4,436.0 Q566.4,453.8 451.0,627.7"},{"p":"medlab","s":"htmlcss","d":"M610.7,515.1 Q488.6,462.6 306.6,579.0"},{"p":"medlab","s":"javascript","d":"M610.7,515.1 Q530.5,476.7 451.0,627.7"},{"p":"portfolio","s":"javascript","d":"M449.3,515.1 Q483.7,476.7 451.0,627.7"},{"p":"portfolio","s":"htmlcss","d":"M449.3,515.1 Q441.8,462.6 306.6,579.0"},{"p":"voter","s":"typescript","d":"M325.6,436.0 Q375.3,413.9 200.9,490.0"},{"p":"voter","s":"htmlcss","d":"M325.6,436.0 Q405.9,439.7 306.6,579.0"},{"p":"zsi","s":"flutter","d":"M297.6,314.7 Q353.0,345.7 152.1,376.1"},{"p":"zsi","s":"dart","d":"M297.6,314.7 Q357.8,311.1 168.6,257.0"},{"p":"resume","s":"htmlcss","d":"M378.3,208.1 Q421.2,373.6 306.6,579.0"},{"p":"resume","s":"javascript","d":"M378.3,208.1 Q463.1,387.7 451.0,627.7"}]}</script>
-
   <div class="constel" id="constel">
-    <div class="constel__hint" id="constel-hint">
-      <b>15 skills, 8 pieces of work.</b> Hover or tap any node — the links show
-      which projects actually back that skill.
-    </div>
-    <svg class="constel__svg" id="constel-svg" viewBox="0 0 920 660"
-         role="img" aria-labelledby="constel-title">
-      <title id="constel-title">Skill constellation: each skill connected to the projects that use it</title>
+    <p class="constel__hint" id="constel-hint">Hover or tap any node: the lines show which projects back that skill.</p>
+    <svg class="constel__svg" id="constel-svg" viewBox="0 0 1060 680" role="img" aria-labelledby="constel-title">
+      <title id="constel-title">Skill graph: each skill connected to the projects that use it</title>
     </svg>
   </div>
-
   <details class="constel__fallback">
     <summary>Read it as a list</summary>
     <ul id="constel-list"></ul>
   </details>
-
-  <p class="skills__also">
-    Also — finite element methods · Gaussian processes · multi-fidelity fusion ·
-    leakage-aware validation · REST API design
-  </p>
-
-  <div class="toolbelt reveal">
-    <h3 class="toolbelt__title">The rest of the toolbelt</h3>
-    <dl class="toolbelt__list">
-      <div><dt>Languages</dt><dd><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>Dart</span><span>HTML5</span><span>CSS</span></dd></div>
-      <div><dt>Frameworks</dt><dd><span>Django</span><span>Flask</span><span>Express</span><span>React.js</span><span>Tailwind CSS</span><span>Flutter</span></dd></div>
-      <div><dt>Databases</dt><dd><span>MySQL</span><span>Firebase</span></dd></div>
-      <div><dt>AI / ML</dt><dd><span>Machine Learning</span><span>Object Detection</span><span>AI Model Integration</span><span>AI-Based Analysis</span><span>PyTorch</span><span>scikit-learn</span></dd></div>
-      <div><dt>Web</dt><dd><span>Front-End Development</span><span>Responsive Web Design</span><span>API Integration</span></dd></div>
-      <div><dt>Tools</dt><dd><span>Git &amp; GitHub</span><span>VS Code</span><span>Android Studio</span><span>Firebase Console</span></dd></div>
-      <div><dt>Core</dt><dd><span>Data Analysis</span><span>Problem Solving</span><span>UI/UX Design</span><span>Debugging</span></dd></div>
-    </dl>
-  </div>
+  <p class="also">Also: finite element methods · Gaussian processes · multi-fidelity fusion · leakage-aware validation · REST API design</p>
+  <dl class="toolbelt">
+    <div><dt>Languages</dt><dd><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>Dart</span><span>Swift</span><span>HTML</span><span>CSS</span></dd></div>
+    <div><dt>Frameworks</dt><dd><span>Django</span><span>Flask</span><span>FastAPI</span><span>Express</span><span>React</span><span>Tailwind CSS</span><span>Flutter</span></dd></div>
+    <div><dt>Data &amp; ML</dt><dd><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Object detection</span></dd></div>
+    <div><dt>Databases</dt><dd><span>MySQL</span><span>SQLite</span><span>Firebase</span></dd></div>
+    <div><dt>Tools</dt><dd><span>Git &amp; GitHub</span><span>VS Code</span><span>Xcode</span><span>Android Studio</span><span>Playwright</span></dd></div>
+  </dl>
 </section>
 
-<!-- ───────────────────────────────────────────── education -->
-<section class="section" id="education">
-  <header class="section__head">
-    <span class="section__kanji">学歴</span>
-    <h2>Education &amp; languages</h2>
+<!-- ───────────────────────────────────────── (05) education -->
+<section class="sec" id="education">
+  <header class="sec__head">
+    <p class="sec__num">(05) Education</p>
+    <h2 class="sec__title">Education</h2>
   </header>
-
   <div class="edu">
     <ol class="edu__list">
-      <li class="reveal">
-        <p class="edu__when">Sept 2023 — present</p>
+      <li>
+        <p class="edu__when">Sept 2023 – present</p>
         <h3>B.Tech, Artificial Intelligence &amp; Machine Learning</h3>
         <p class="edu__where">Chinmaya Vishwa Vidyapeeth, Ernakulam</p>
-        <p class="edu__score">CGPA <b>7.9</b> / 10.0</p>
+        <p class="edu__score">CGPA <b>7.9</b> / 10</p>
       </li>
-      <li class="reveal">
+      <li>
         <p class="edu__when">June 2023</p>
         <h3>HSC</h3>
         <p class="edu__where">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram</p>
         <p class="edu__score"><b>81%</b></p>
       </li>
-      <li class="reveal">
+      <li>
         <p class="edu__when">June 2021</p>
         <h3>SSLC</h3>
         <p class="edu__where">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram</p>
         <p class="edu__score"><b>89%</b></p>
       </li>
     </ol>
-
-    <aside class="langs reveal">
+    <div class="langs">
       <h3 class="langs__title">Languages</h3>
       <table class="langs__table">
-        <caption class="sr-only">Spoken, written and reading ability by language</caption>
-        <thead>
-          <tr><th scope="col">Language</th><th scope="col">Speak</th><th scope="col">Write</th><th scope="col">Read</th></tr>
-        </thead>
+        <caption class="sr-only">Speaking, writing and reading, by language</caption>
+        <thead><tr><th scope="col">Language</th><th scope="col">Speak</th><th scope="col">Write</th><th scope="col">Read</th></tr></thead>
         <tbody>
-          <tr><th scope="row">English</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Malayalam</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Hindi</th><td>✓</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Sanskrit</th><td class="no">—</td><td>✓</td><td>✓</td></tr>
-          <tr><th scope="row">Tamil</th><td>✓</td><td class="no">—</td><td class="no">—</td></tr>
+          <tr><th scope="row">English</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Malayalam</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Hindi</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Sanskrit</th><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Tamil</th><td>Yes</td><td class="no">–</td><td class="no">–</td></tr>
         </tbody>
       </table>
-      <p class="langs__note">
-        Away from the screen — handball, football and throwball, swimming and
-        cycling, and a steady reading habit.
-      </p>
-    </aside>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────── contact -->
-<section class="section section--contact" id="contact">
-  <header class="section__head">
-    <span class="section__kanji">連絡</span>
-    <h2>Get in touch</h2>
-  </header>
-
-  <p class="contact__lede">
-    Open to internships and junior roles in web development and applied ML.
-    Based in Trivandrum, Kerala; graduating 2027.
-    The fastest way to reach me is email.
-  </p>
-
-  <div class="contact__links">
-    <a class="btn btn--primary" href="mailto:hmk94302@gmail.com">hmk94302@gmail.com</a>
-    <a class="btn" href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://github.com/Harigovind777" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot">
-  <p>Built by hand — no framework, no build step. <span class="foot__kanji">骨</span></p>
-  <p class="foot__sub">The shape in the hero is a gyroid, computed live in your browser. It's the scaffold geometry from my thesis.</p>
+<!-- ───────────────────────────────────────── footer -->
+<footer class="foot" id="contact">
+  <div class="foot__cols">
+    <div class="foot__col">
+      <h2 class="foot__h">Pages</h2>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__h">Contact</h2>
+      <ul>
+        <li><a href="mailto:hmk94302@gmail.com">hmk94302@gmail.com</a></li>
+        <li>Trivandrum, Kerala</li>
+        <li>Open to internships and junior roles</li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <h2 class="foot__h">Elsewhere</h2>
+      <ul>
+        <li><a href="https://github.com/Harigovind777" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="foot__name" aria-hidden="true">Harigovind R</p>
+  <div class="foot__line">
+    <span>© 2026 Harigovind R</span>
+    <span>Web developer · Machine learning</span>
+    <span>Built by hand, no framework</span>
+    <span>The gyroid is computed live in your browser</span>
+  </div>
 </footer>
 
-<script src="main.js" defer></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>

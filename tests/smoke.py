@@ -1,0 +1,190 @@
+"""Page checks for the portfolio, in Chromium and WebKit, phone and desktop.
+
+Needs a Python with `playwright` and its browsers. Serve the site, then run:
+
+    python3 -m http.server 8099 &
+    python tests/smoke.py [base_url]
+
+CHROMIUM_EXE / WEBKIT_EXE point at browser binaries if Playwright's own are
+not installed. SHOTS=<dir> saves a screenshot of each page it checks.
+"""
+import os
+import sys
+import time
+
+from playwright.sync_api import sync_playwright
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8099/"
+SHOTS = os.environ.get("SHOTS")
+failures = []
+
+
+def check(ok, what):
+    print(("  ok   " if ok else "  FAIL ") + what)
+    if not ok:
+        failures.append(what)
+
+
+def watch_errors(page):
+    errs = []
+    page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
+    page.on("console", lambda m: m.type == "error" and BASE in (m.location or {}).get("url", BASE)
+            and errs.append(f"console: {m.text}"))
+    return errs
+
+
+def badge_box(page):
+    return page.evaluate("""() => { const r = document.querySelector('.badge__window').getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2, left: r.left, top: r.top, w: r.width, h: r.height }; }""")
+
+
+def flipped(page):
+    return page.get_attribute(".badge__flip", "aria-pressed") == "true"
+
+
+def faces(page):
+    return tuple(page.evaluate("""() => ['.badge__front', '.badge__back'].map(
+        (s) => getComputedStyle(document.querySelector(s)).visibility)"""))
+
+
+def transform(page):
+    return page.evaluate("getComputedStyle(document.querySelector('.badge')).transform")
+
+
+def settle(page, ms=1800):
+    page.wait_for_timeout(ms)
+
+
+def touch_swipe(page, x, y, dy=-300):
+    """A real finger swipe (Chromium only, through the DevTools protocol)."""
+    cdp = page.context.new_cdp_session(page)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+    steps = 12
+    for i in range(1, steps + 1):
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y + dy * i / steps}]})
+        time.sleep(0.016)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    page.wait_for_timeout(600)
+
+
+def finite_geometry(page):
+    return page.evaluate("""() => {
+        const t = document.querySelector('.badge').style.transform + ' ' +
+                  (document.querySelector('#strap-band') || { getAttribute: () => '' }).getAttribute('d');
+        return !/NaN|Infinity/.test(t); }""")
+
+
+def run_page(browser, name, ctx_args, engine):
+    print(f"[{engine} {name}]")
+    ctx = browser.new_context(**ctx_args)
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+    settle(page)
+    if SHOTS:
+        page.screenshot(path=f"{SHOTS}/{engine}-{name}-hero.png")
+        page.screenshot(path=f"{SHOTS}/{engine}-{name}-full.png", full_page=True)
+
+    overflow = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
+    check(overflow <= 0, f"no sideways scroll (overflow {overflow}px)")
+
+    b = badge_box(page)
+    rest = transform(page)
+    page.mouse.move(b["x"], b["y"])
+    page.mouse.down()
+    page.mouse.move(b["x"] + 160, b["y"] + 20, steps=10)
+    held = transform(page)
+    page.mouse.up()
+    check(held != rest, "dragging the badge moves it")
+    settle(page, 2500)
+
+    check(faces(page) == ("visible", "hidden"), f"only the front shows before a tap {faces(page)}")
+    b = badge_box(page)
+    page.mouse.click(b["x"], b["y"])
+    page.wait_for_timeout(900)
+    check(flipped(page), "a tap turns the badge over")
+    check(faces(page) == ("hidden", "visible"), f"only the back shows after a tap {faces(page)}")
+    h = page.evaluate("""() => { const r = document.querySelector('.badge__hello').getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }""")
+    page.mouse.click(h["x"], h["y"])   # a plain part of the back, not one of its links
+    page.wait_for_timeout(700)
+    check(not flipped(page), "a second tap turns it back")
+
+    settle(page, 1500)
+    b = badge_box(page)
+    page.mouse.move(b["x"], b["y"])
+    page.mouse.down()
+    page.mouse.move(b["x"] + 120, b["y"], steps=6)
+    page.mouse.move(b["x"], b["y"], steps=6)
+    page.mouse.up()
+    page.wait_for_timeout(500)
+    check(not flipped(page), "a drag that ends where it began does not turn it over")
+
+    if engine == "chromium" and ctx_args.get("has_touch"):
+        settle(page, 1500)
+        b = badge_box(page)
+        page.evaluate("scrollTo(0, 0)")
+        x_side = max(8, b["left"] - 40)
+        touch_swipe(page, x_side, b["y"])
+        check(page.evaluate("scrollY") > 50, "a swipe beside the badge scrolls the page")
+        page.evaluate("scrollTo(0, 0)")
+        page.wait_for_timeout(300)
+        b = badge_box(page)
+        touch_swipe(page, b["x"], b["y"])
+        check(page.evaluate("scrollY") < 5, "a swipe on the badge does not scroll the page")
+
+    page.evaluate("scrollTo(0, 0)")
+    b = badge_box(page)
+    page.mouse.move(b["x"], b["y"])
+    page.mouse.down()
+    page.mouse.move(b["x"] - 150, b["y"], steps=5)
+    page.mouse.up()
+    vp = page.viewport_size
+    page.set_viewport_size({"width": 800, "height": vp["height"]})
+    page.wait_for_timeout(120)
+    page.set_viewport_size(vp)
+    page.wait_for_timeout(400)
+    check(finite_geometry(page), "resizing mid-swing leaves the badge and strap well formed")
+
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    ctx.close()
+
+
+def run_reduced(browser, engine):
+    print(f"[{engine} reduced motion]")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    page.wait_for_timeout(600)
+    a = transform(page)
+    page.wait_for_timeout(500)
+    check(a == transform(page), "with reduced motion the badge hangs still")
+    ctx.close()
+
+
+def run_no_js(browser, engine):
+    print(f"[{engine} no JavaScript]")
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page = ctx.new_page()
+    page.goto(BASE, wait_until="load")
+    for sid in ("work", "experience", "about", "stack", "education"):
+        check(page.locator(f"#{sid} h2").first.is_visible(), f"#{sid} heading is visible without JavaScript")
+    ctx.close()
+
+
+with sync_playwright() as p:
+    engines = [
+        ("chromium", p.chromium, os.environ.get("CHROMIUM_EXE"),
+         {"viewport": {"width": 390, "height": 844}, "device_scale_factor": 3, "is_mobile": True, "has_touch": True}),
+        ("webkit", p.webkit, os.environ.get("WEBKIT_EXE"), p.devices["iPhone 13"]),
+    ]
+    for engine, kind, exe, phone in engines:
+        browser = kind.launch(executable_path=exe) if exe else kind.launch()
+        run_page(browser, "phone", phone, engine)
+        run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
+        run_reduced(browser, engine)
+        run_no_js(browser, engine)
+        browser.close()
+
+print(f"\n{len(failures)} failed" if failures else "\nall passed")
+sys.exit(1 if failures else 0)
