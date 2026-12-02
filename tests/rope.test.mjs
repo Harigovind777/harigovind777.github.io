@@ -104,3 +104,18 @@ test("letting go keeps the speed of the drag", () => {
   const vx = (r.view()[END].x - x0) / (2 / 60);
   assert.ok(vx > 400, `end moves at ${vx.toFixed(0)} px/s after a 600 px/s drag`);
 });
+
+test("even a hard flick swings the badge up, not round over the top", () => {
+  const r = make();
+  for (let i = 0; i < 60; i++) r.advance(1 / 60);
+  for (let i = 1; i <= 6; i++) { r.pin(END, 100 + 50 * i, 199 - i); r.advance(1 / 60); }   // ~3000 px/s
+  r.unpin();
+  let top = Infinity, wide = 0;
+  for (let i = 0; i < 180; i++) {
+    r.advance(1 / 60);
+    const e = r.view()[END];
+    top = Math.min(top, e.y); wide = Math.max(wide, Math.abs(e.x - 100));
+  }
+  assert.ok(top > -40, `the end rose to ${top.toFixed(0)} px, ${(-top).toFixed(0)} px above the anchor`);
+  assert.ok(wide > 120, `a hard flick only swung it ${wide.toFixed(0)} px out`);
+});

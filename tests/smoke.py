@@ -156,6 +156,54 @@ def run_page(browser, name, ctx_args, engine):
     ctx.close()
 
 
+def hangs_down(page):
+    """The badge has dropped back under its anchor and is hanging straight."""
+    st = page.evaluate("""() => { const b = document.getElementById('badge');
+        const m = b.style.transform.match(/translate3d\\(([-\\d.]+)px,\\s*([-\\d.]+)px.*rotate\\(([-\\d.e]+)rad/);
+        return { cx: +m[1] + b.offsetWidth / 2, rot: +m[3], mid: innerWidth / 2 }; }""")
+    return abs(st["cx"] - st["mid"]) < 20 and abs(st["rot"]) < 0.1, st
+
+
+def run_release(browser, engine):
+    """Every way a drag can end without the badge hearing the release."""
+    print(f"[{engine} badge always lets go]")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
+
+    def grab(page):
+        page.goto(BASE, wait_until="networkidle")
+        page.wait_for_timeout(3500)
+        bx = page.locator("#badge .badge__card").bounding_box()
+        return bx["x"] + bx["width"] / 2, bx["y"] + bx["height"] / 2, bx
+
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    x, y, _ = grab(page)
+    page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 30, y, steps=3); page.mouse.move(x + 400, 60, steps=10)
+    page.evaluate("window.dispatchEvent(new Event('blur'))")
+    page.wait_for_timeout(2500)
+    ok, st = hangs_down(page)
+    check(ok, f"switching away mid-drag lets the badge drop {st}")
+    page.mouse.up()
+
+    x, y, _ = grab(page)
+    # A press the badge saw, whose release it never heard (let go off the page,
+    # say): then the mouse passes over the badge with no button down.
+    page.evaluate("""([x, y]) => document.querySelector('#badge .badge__window').dispatchEvent(new PointerEvent('pointerdown',
+        { bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: 1, clientX: x, clientY: y }))""", [x, y])
+    page.mouse.move(x, y); page.mouse.move(x + 20, y, steps=4); page.mouse.move(x + 400, 40, steps=12)
+    page.wait_for_timeout(2500)
+    ok, st = hangs_down(page)
+    check(ok, f"a mouse passing over the badge with no button pressed doesn't carry it {st}")
+
+    x, y, _ = grab(page)
+    page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 30, y, steps=3); page.mouse.move(x + 500, -60, steps=15); page.mouse.up()
+    page.wait_for_timeout(2500)
+    ok, st = hangs_down(page)
+    check(ok, f"letting go above the page lets the badge drop {st}")
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    ctx.close()
+
+
 def run_content(browser, engine):
     print(f"[{engine} rows, menu, links]")
     ctx = browser.new_context(viewport={"width": 1440, "height": 900})
@@ -338,6 +386,7 @@ with sync_playwright() as p:
         browser = kind.launch(executable_path=exe) if exe else kind.launch()
         run_page(browser, "phone", phone, engine)
         run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
+        run_release(browser, engine)
         run_content(browser, engine)
         run_skills(browser, engine, "desktop", {"width": 1440, "height": 900})
         run_skills(browser, engine, "phone", {"width": 390, "height": 844})

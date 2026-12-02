@@ -63,15 +63,21 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     rope.pin(SEGMENTS, x, Math.max(y, ANCHOR_Y + 10));
   }
 
-  /* ── dragging */
+  /* ── dragging
+     A drag starts on the badge but is followed, and ended, on the window: the
+     pointer can leave the badge before the drag is under way, and the release
+     can happen where the badge never hears it (off the page, or after the
+     window loses focus). A drag that misses its release would hold the badge
+     wherever it was last, so every way a press can end lets go. */
   let drag = null;
   badge.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const p = local(e), q = drawnEnd();
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: p.x - q.x, oy: p.y - q.y, moved: false };
   });
-  badge.addEventListener("pointermove", (e) => {
+  const onMove = (e) => {
     if (!drag || e.pointerId !== drag.id) return;
+    if (e.pointerType !== "touch" && e.buttons === 0) { release(); return; }   // the release was missed
     if (!drag.moved) {
       if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < TAP_SLOP) return;
       drag.moved = true;
@@ -81,19 +87,24 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     const p = local(e);
     holdAt(p.x - drag.ox, p.y - drag.oy);
     wake();
-  });
-  const release = (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+  };
+  function release(e) {
+    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
     if (drag.moved) {
       rope.unpin();
       draggedAt = performance.now();
       badge.classList.remove("is-dragging");
+      if (badge.hasPointerCapture?.(drag.id)) badge.releasePointerCapture(drag.id);
     }
     drag = null;
     wake();
-  };
-  badge.addEventListener("pointerup", release);
-  badge.addEventListener("pointercancel", release);
+  }
+  const letGo = () => release();
+  addEventListener("pointermove", onMove);
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  addEventListener("blur", letGo);
+  badge.addEventListener("lostpointercapture", release);
 
   badge.addEventListener("keydown", (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
@@ -148,7 +159,7 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
 
   const io = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; if (onScreen) wake(); });
   io.observe(stage);
-  const onVisibility = () => { if (!document.hidden) wake(); };
+  const onVisibility = () => { if (document.hidden) release(); else wake(); };
   document.addEventListener("visibilitychange", onVisibility);
 
   const ro = new ResizeObserver(() => {
@@ -178,6 +189,10 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
       io.disconnect();
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
+      removeEventListener("pointermove", onMove);
+      removeEventListener("pointerup", release);
+      removeEventListener("pointercancel", release);
+      removeEventListener("blur", letGo);
     },
   };
 }

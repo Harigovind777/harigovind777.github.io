@@ -15,7 +15,7 @@ const MAX_DT = 1 / 30;
 export const STEP = 1 / 120;
 const MAX_FRAME = 0.1;     // after a long stall, don't try to catch up all at once
 const TRAIL = 0.05;        // a throw's speed is the hold's speed over its last 50 ms
-const MAX_THROW = 2500;    // px/s
+const GRAVITY = 2200;      // px/s²
 
 export function createRope({ anchor, segments, length }) {
   const seg = length / segments;
@@ -65,7 +65,7 @@ export function createRope({ anchor, segments, length }) {
   return {
     points,
 
-    step(dt, gravity = 2200) {
+    step(dt, gravity = GRAVITY) {
       if (!(dt > 0)) return;
       dt = Math.min(dt, MAX_DT);
       lastDt = dt;
@@ -132,13 +132,20 @@ export function createRope({ anchor, segments, length }) {
         const a = trail[0], b = trail[trail.length - 1];
         vx = (b.x - a.x) / (b.t - a.t);
         vy = (b.y - a.y) / (b.t - a.t);
-        const v = Math.hypot(vx, vy);
-        if (v > MAX_THROW) { vx *= MAX_THROW / v; vy *= MAX_THROW / v; }
       }
       p.x = pinAt.x; p.y = pinAt.y;
       p.px = p.x - vx * lastDt; p.py = p.y - vy * lastDt;
       pinned = -1;
       trail = [];
+      // A throw may swing the badge up to its anchor's height but no higher:
+      // past that it would loop over the top of the screen. Cap every point's
+      // speed at what would carry it, from where it is, up to that height.
+      for (let i = 1; i <= segments; i++) {
+        const q = points[i];
+        const ux = (q.x - q.px) / lastDt, uy = (q.y - q.py) / lastDt;
+        const v = Math.hypot(ux, uy), cap = Math.sqrt(2 * GRAVITY * Math.max(q.y - top.y, 0));
+        if (v > cap) { q.px = q.x - ux * (cap / v) * lastDt; q.py = q.y - uy * (cap / v) * lastDt; }
+      }
     },
 
     // Radians of the last link from straight down; positive when the end swings right.
