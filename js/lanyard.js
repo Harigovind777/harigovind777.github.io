@@ -3,7 +3,7 @@
    as it swings. Only the badge takes drags, so the page scrolls everywhere
    else. A tap without a drag turns the badge over. */
 
-import { createRope } from "./rope.js";
+import { createRope, STEP } from "./rope.js";
 
 const SEGMENTS = 14;
 const ANCHOR_Y = -24;      // the strap starts just above the top of the screen
@@ -11,6 +11,8 @@ const TAP_SLOP = 6;        // px a press may wander and still count as a tap
 const KICK = 600;          // px/s sideways nudge from the arrow keys
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+// Ease toward a target by a share k per 60th of a second, whatever the frame rate.
+const ease = (k, dt) => 1 - Math.pow(1 - k, dt * 60);
 
 export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduced = false }) {
   const band = strap.querySelector("#strap-band");
@@ -51,23 +53,21 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
   cardW = badge.offsetWidth;
 
   const end = () => rope.points[SEGMENTS];
+  const drawnEnd = () => rope.view()[SEGMENTS];
   const local = (e) => {
     const r = stage.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
+  // The rope keeps the hold within the strap's reach; this keeps it below the anchor.
   function holdAt(x, y) {
-    const ax = width / 2;
-    let dx = x - ax, dy = Math.max(y - ANCHOR_Y, 10);
-    const d = Math.hypot(dx, dy), max = length * 1.2;
-    if (d > max) { dx *= max / d; dy *= max / d; }
-    rope.pin(SEGMENTS, ax + dx, ANCHOR_Y + dy);
+    rope.pin(SEGMENTS, x, Math.max(y, ANCHOR_Y + 10));
   }
 
   /* ── dragging */
   let drag = null;
   badge.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    const p = local(e), q = end();
+    const p = local(e), q = drawnEnd();
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: p.x - q.x, oy: p.y - q.y, moved: false };
   });
   badge.addEventListener("pointermove", (e) => {
@@ -99,20 +99,20 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     const q = end();
-    q.px = q.x - (e.key === "ArrowRight" ? 1 : -1) * KICK / 60;
+    q.px = q.x - (e.key === "ArrowRight" ? 1 : -1) * KICK * STEP;
     wake();
   });
 
   /* ── drawing */
-  let angle = 0, turn = 0, lastX = end().x;
+  let angle = 0, turn = 0, lastX = drawnEnd().x;
   function render(dt) {
-    const pts = rope.points;
+    const pts = rope.view();
     let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
     for (let i = 1; i < SEGMENTS; i++) {
       const mx = (pts[i].x + pts[i + 1].x) / 2, my = (pts[i].y + pts[i + 1].y) / 2;
       d += ` Q${pts[i].x.toFixed(1)},${pts[i].y.toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
     }
-    const q = end();
+    const q = pts[SEGMENTS], r = pts[SEGMENTS - 1];
     d += ` L${q.x.toFixed(1)},${q.y.toFixed(1)}`;
     band.setAttribute("d", d);
     weave.setAttribute("d", d);
@@ -120,8 +120,8 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
 
     const vx = (q.x - lastX) / dt;
     lastX = q.x;
-    angle += (-rope.angle() - angle) * 0.35;
-    turn += (clamp(vx * 0.04, -35, 35) - turn) * 0.2;
+    angle += (-Math.atan2(q.x - r.x, q.y - r.y) - angle) * ease(0.35, dt);
+    turn += (clamp(vx * 0.04, -35, 35) - turn) * ease(0.2, dt);
     badge.style.transform =
       `translate3d(${(q.x - cardW / 2).toFixed(2)}px,${q.y.toFixed(2)}px,0) ` +
       `rotate(${angle.toFixed(4)}rad) rotateY(${turn.toFixed(2)}deg)`;
@@ -134,8 +134,7 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     raf = 0;
     const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60;
     last = now;
-    const n = Math.max(1, Math.ceil(dt / (1 / 120)));
-    for (let i = 0; i < n; i++) rope.step(dt / n);
+    rope.advance(dt);
     render(dt);
     const resting = !drag && rope.speed() < 2 && Math.abs(rope.angle()) < 0.003;
     still = resting ? still + 1 : 0;
@@ -157,7 +156,7 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     measure();
     if (Math.abs(length - oldLength) > 3) {
       rope = createRope({ anchor: { x: width / 2, y: ANCHOR_Y }, segments: SEGMENTS, length });
-      lastX = end().x;
+      lastX = drawnEnd().x;
     } else {
       rope.setAnchor(width / 2, ANCHOR_Y);
     }
@@ -167,9 +166,9 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
 
   // Arrive with a swing: start held out to one side, then let go.
   holdAt(width / 2 + length * 0.75, ANCHOR_Y + length * 0.62);
-  for (let i = 0; i < 20; i++) rope.step(1 / 60);
+  for (let i = 0; i < 20; i++) rope.advance(1 / 60);
   rope.unpin();
-  lastX = end().x;
+  lastX = drawnEnd().x;
   render(1 / 60);
   wake();
 

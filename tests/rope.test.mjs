@@ -48,3 +48,59 @@ test("angle and speed are zero at rest and non-zero mid-swing", () => {
   assert.ok(Math.abs(r.angle()) > 0.1, `swing angle ${r.angle()}`);
   assert.ok(r.speed() > 20, `swing speed ${r.speed()}`);
 });
+
+/* Smoothness. Frame times on a real 60 Hz screen wander between ~16 and ~17 ms.
+   The badge must still move in proportion to the time that passed, and letting
+   go must neither jerk it backwards nor throw away the speed of the drag. */
+
+const END = 10;
+const heldOut = () => {
+  const r = make();
+  for (let i = 0; i < 30; i++) { r.pin(END, 260, 120); r.advance(1 / 60); }
+  r.unpin();
+  return r;
+};
+
+test("on-screen motion stays proportional to frame time when frames wander", () => {
+  const r = heldOut();
+  const dts = Array.from({ length: 90 }, (_, i) => (i % 2 ? 0.0172 : 0.0161));
+  const xs = [r.view()[END].x];
+  for (const dt of dts) { r.advance(dt); xs.push(r.view()[END].x); }
+  const v = dts.map((dt, i) => (xs[i + 1] - xs[i]) / dt);
+  let worst = 0;
+  for (let i = 1; i < v.length - 1; i++) {
+    const mid = (v[i - 1] + v[i + 1]) / 2;
+    if (Math.abs(mid) > 80) worst = Math.max(worst, Math.abs(v[i] - mid) / Math.abs(mid));
+  }
+  assert.ok(worst < 0.1, `per-frame speed ripple ${(worst * 100).toFixed(1)}%`);
+});
+
+test("a hold can't stretch the strap past its length", () => {
+  const r = make();
+  for (let i = 0; i < 30; i++) { r.pin(END, 500, 50); r.step(1 / 60); }
+  const end = r.points[END];
+  const reach = Math.hypot(end.x - 100, end.y - 0);
+  assert.ok(reach <= 201, `end held ${reach.toFixed(1)} px from the anchor, strap is 200`);
+});
+
+test("letting go at full reach doesn't snap back", () => {
+  const r = make();
+  const far = 240 / Math.SQRT2;                 // 1.2x the strap's length, down-right
+  for (let i = 0; i < 30; i++) { r.pin(END, 100 + far, far); r.advance(1 / 60); }
+  r.unpin();
+  const x0 = r.view()[END].x;
+  for (let i = 0; i < 3; i++) r.advance(1 / 60);
+  const vx = (r.view()[END].x - x0) / (3 / 60);
+  assert.ok(vx > -150, `end recoils at ${vx.toFixed(0)} px/s`);
+});
+
+test("letting go keeps the speed of the drag", () => {
+  const r = make();
+  for (let i = 0; i < 60; i++) r.advance(1 / 60);
+  for (let i = 1; i <= 12; i++) { r.pin(END, 40 + 10 * i, 190); r.advance(1 / 60); }   // 600 px/s rightwards
+  r.unpin();
+  const x0 = r.view()[END].x;
+  for (let i = 0; i < 2; i++) r.advance(1 / 60);
+  const vx = (r.view()[END].x - x0) / (2 / 60);
+  assert.ok(vx > 400, `end moves at ${vx.toFixed(0)} px/s after a 600 px/s drag`);
+});
