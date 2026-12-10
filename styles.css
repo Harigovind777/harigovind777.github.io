@@ -79,20 +79,21 @@ img { max-width: 100%; display: block; }
 
 .menu {
   position: fixed; inset: 0; z-index: 35;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
   padding: 100px var(--pad) 40px;
   background: var(--black);
 }
 .menu[hidden] { display: none; }
-.menu__list { list-style: none; margin: 0; padding: 0; }
+.menu__list { list-style: none; margin: auto 0 0; padding: 0; }
 .menu__list a {
   display: flex; align-items: baseline; gap: 18px;
-  font: 900 clamp(48px, 10vw, 120px)/.92 var(--display); text-transform: uppercase;
+  font: 900 clamp(48px, min(10vw, 11vh), 120px)/.92 var(--display); text-transform: uppercase;
   text-decoration: none; color: var(--bone);
 }
 .menu__list a span { font: 500 14px var(--mono); color: var(--red); }
 .menu__list a:hover, .menu__list a:focus-visible { color: var(--red); outline: none; }
-.menu__foot { margin: 40px 0 0; font: 400 14px var(--mono); color: var(--muted); }
+.menu__foot { margin: 40px 0 auto; font: 400 14px var(--mono); color: var(--muted); }
 body.menu-open { overflow: hidden; }
 
 /* ───────────────────────────────────── first screen */
@@ -318,10 +319,10 @@ body.menu-open { overflow: hidden; }
 .metrics {
   list-style: none; margin: 24px 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1px; background: var(--panel);
   border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
 }
-.metrics li { padding: 14px 16px; border-right: 1px solid var(--line); background: var(--panel); }
-.metrics li:last-child { border-right: 0; }
+.metrics li { padding: 14px 16px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
 .metrics b { display: block; font: 800 clamp(30px, 3vw, 42px)/1 var(--display); color: var(--bone); }
 .metrics span { display: block; margin-top: 6px; font: 400 12px/1.4 var(--mono); color: var(--muted); }
 
@@ -445,7 +446,6 @@ html:not(.js) .skill { break-inside: avoid; }
   .row__meta { grid-column: 2; grid-row: 2; text-align: left; }
   .row__plus { grid-column: 3; grid-row: 1; width: 30px; height: 30px; }
   .row__body { grid-template-columns: 1fr; padding-left: 0; }
-  .metrics li { border-right: 0; border-bottom: 1px solid var(--line); }
   .job, .about, .edu { grid-template-columns: 1fr; }
   .toolbelt > div { grid-template-columns: 1fr; gap: 8px; }
   .foot__cols { grid-template-columns: 1fr; }

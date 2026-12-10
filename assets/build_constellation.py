@@ -17,6 +17,7 @@ import html as _html
 import math
 import os
 import re
+import zlib
 
 W, H = 1060, 680
 CX, CY = W / 2, H / 2 + 6
@@ -200,7 +201,7 @@ for pid, label, kind in PROJECTS:
         f'<g><path d="M{nd["x"]},{nd["y"]-11} L{nd["x"]+11},{nd["y"]} '
         f'L{nd["x"]},{nd["y"]+11} L{nd["x"]-11},{nd["y"]} Z" fill="{AMBER}" '
         f'filter="url(#glow)"><animate attributeName="opacity" values=".75;1;.75" '
-        f'dur="4.4s" begin="{hash(pid)%7*0.4:.1f}s" repeatCount="indefinite"/></path>'
+        f'dur="4.4s" begin="{zlib.crc32(pid.encode())%7*0.4:.1f}s" repeatCount="indefinite"/></path>'
         f'<text x="{nd["x"]+dx}" y="{nd["y"]+dy}" fill="{PAPER}" font-size="14.5" '
         f'font-weight="600" text-anchor="{a}" '
         f'font-family="Helvetica Neue,Helvetica,Arial,sans-serif">{label}</text></g>')
@@ -212,7 +213,7 @@ for sid, label in SKILLS.items():
         f'<g><circle cx="{nd["x"]}" cy="{nd["y"]}" r="{nd["r"]:.1f}" fill="{VERMIL}" '
         f'stroke="{PAPER}" stroke-opacity=".55" stroke-width="1.2">'
         f'<animate attributeName="r" values="{nd["r"]:.1f};{nd["r"]+1.6:.1f};{nd["r"]:.1f}" '
-        f'dur="5s" begin="{(hash(sid)%9)*0.5:.1f}s" repeatCount="indefinite"/></circle>'
+        f'dur="5s" begin="{(zlib.crc32(sid.encode())%9)*0.5:.1f}s" repeatCount="indefinite"/></circle>'
         f'<text x="{nd["x"]+dx}" y="{nd["y"]+dy}" fill="{MUTED}" font-size="13" '
         f'text-anchor="{a}" font-family="Menlo,DejaVu Sans Mono,monospace">{label}</text></g>')
 

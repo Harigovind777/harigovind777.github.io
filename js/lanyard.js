@@ -26,10 +26,12 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
   /* ── turning over: any click on the badge that wasn't a drag or a link */
   let draggedAt = -1e9;
   function setFlipped(on) {
+    const hadFocus = badge.contains(document.activeElement);
     badge.classList.toggle("is-flipped", on);
     flips.forEach((b) => b.setAttribute("aria-pressed", String(on)));
     front.inert = on;
     back.inert = !on;
+    if (hadFocus) (on ? back : front).querySelector(".badge__flip")?.focus({ preventScroll: true });
   }
   setFlipped(false);
   badge.addEventListener("click", (e) => {
@@ -72,6 +74,10 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
   let drag = null;
   badge.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (drag) {
+      if (e.pointerType === "touch") return;
+      release();
+    }
     const p = local(e), q = drawnEnd();
     drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: p.x - q.x, oy: p.y - q.y, moved: false };
   });
@@ -81,7 +87,7 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     if (!drag.moved) {
       if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < TAP_SLOP) return;
       drag.moved = true;
-      badge.setPointerCapture(e.pointerId);
+      try { badge.setPointerCapture(e.pointerId); } catch {}
       badge.classList.add("is-dragging");
     }
     const p = local(e);
@@ -94,7 +100,9 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
       rope.unpin();
       draggedAt = performance.now();
       badge.classList.remove("is-dragging");
-      if (badge.hasPointerCapture?.(drag.id)) badge.releasePointerCapture(drag.id);
+      if (badge.hasPointerCapture?.(drag.id)) {
+        try { badge.releasePointerCapture(drag.id); } catch {}
+      }
     }
     drag = null;
     wake();
@@ -143,6 +151,10 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
   let raf = 0, last = 0, still = 0, onScreen = true;
   function frame(now) {
     raf = 0;
+    if (last && now <= last) {
+      if (onScreen && !document.hidden) raf = requestAnimationFrame(frame);
+      return;
+    }
     const dt = last ? Math.min((now - last) / 1000, 1 / 20) : 1 / 60;
     last = now;
     rope.advance(dt);
@@ -166,6 +178,7 @@ export function createLanyard({ stage, strap, badge, onMotion = () => {}, reduce
     const oldLength = length;
     measure();
     if (Math.abs(length - oldLength) > 3) {
+      release();
       rope = createRope({ anchor: { x: width / 2, y: ANCHOR_Y }, segments: SEGMENTS, length });
       lastX = drawnEnd().x;
     } else {

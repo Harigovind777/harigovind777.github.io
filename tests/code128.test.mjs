@@ -23,3 +23,8 @@ test("quiet zone widens the viewBox by that many modules on each side", () => {
   assert.equal(Number(vb[1]), modules + 20);
   assert.match(barcodeSVG("Hi", 40, 10), /<rect x="10" /);
 });
+
+test("escapes XML characters in aria-label", () => {
+  const svg = barcodeSVG('A"B<C>&D');
+  assert.match(svg, /aria-label="Barcode: A&quot;B&lt;C&gt;&amp;D"/);
+});

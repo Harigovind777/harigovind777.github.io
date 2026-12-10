@@ -110,6 +110,10 @@ export function createRope({ anchor, segments, length }) {
       top.x = x; top.y = y;
       // Carry the whole rope along, so a resize doesn't fling it.
       points.forEach((p) => { p.x += dx; p.y += dy; p.px += dx; p.py += dy; });
+      if (pinned > 0) {
+        pinAt.x += dx; pinAt.y += dy;
+        trail.forEach((t) => { t.x += dx; t.y += dy; });
+      }
     },
 
     // Hold point i at (x, y), or as near as the strap reaches: a strap held past

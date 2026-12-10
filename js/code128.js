@@ -1,5 +1,5 @@
 /* Code 128, character set B: enough for a URL, and readable by the barcode
-   scanner in any phone camera app. The badge prints github.com/Harigovind777. */
+   scanner in any phone camera app. The badge encodes Harigovind777. */
 
 // Bar/space widths for symbol values 0–105, then the stop pattern (106).
 const TABLE = (
@@ -36,6 +36,8 @@ export function encode128B(text) {
   return symbols.flatMap((s) => TABLE[s]);
 }
 
+const esc = (s) => s.replace(/[&"<>]/g, (c) => ({ "&": "&amp;", '"': "&quot;", "<": "&lt;", ">": "&gt;" }[c]));
+
 // `quiet` is the blank margin, in modules, a scanner needs at each end (10 by the standard).
 export function barcodeSVG(text, height = 40, quiet = 0) {
   const widths = encode128B(text);
@@ -48,5 +50,5 @@ export function barcodeSVG(text, height = 40, quiet = 0) {
   });
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${height}" ` +
     `preserveAspectRatio="none" shape-rendering="crispEdges" fill="currentColor" ` +
-    `role="img" aria-label="Barcode: ${text}">${rects}</svg>`;
+    `role="img" aria-label="Barcode: ${esc(text)}">${rects}</svg>`;
 }

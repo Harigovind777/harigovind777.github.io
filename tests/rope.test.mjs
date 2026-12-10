@@ -37,6 +37,16 @@ test("setAnchor moves the first point", () => {
   assert.deepEqual([r.points[0].x, r.points[0].y], [300, 10]);
 });
 
+test("setAnchor carries a pinned end along with the anchor", () => {
+  const r = make();
+  r.pin(END, 220, 120);
+  r.step(1 / 60);
+  r.setAnchor(300, 10);
+  r.step(1 / 60);
+  assert.ok(Math.abs(r.points[END].x - 420) < 1, `end.x ${r.points[END].x}`);
+  assert.ok(Math.abs(r.points[END].y - 130) < 1, `end.y ${r.points[END].y}`);
+});
+
 test("angle and speed are zero at rest and non-zero mid-swing", () => {
   const r = make();
   settle(r);

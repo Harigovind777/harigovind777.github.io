@@ -13,7 +13,7 @@ const ROW_IDS = ["work-wildid", "work-scaffold", "work-pictalog", "work-glassloc
   "work-medlab", "work-voter", "work-resume", "work-zsi"];
 
 test("Bhaktiganam is not on the page", () => {
-  assert.doesNotMatch(html, /bhaktiganam/i);
+  assert.doesNotMatch(html, /bhaktiganam|temple’s music player/i);
 });
 
 test("work rows are numbered 01 to 09 in order", () => {

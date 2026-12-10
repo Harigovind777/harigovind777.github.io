@@ -63,6 +63,8 @@ if (reduced) {
 const bar = $("#top-bar");
 const menuBtn = $(".menu-btn");
 const menu = $("#menu");
+const main = $("#main");
+const foot = $("#contact");
 const onScroll = () => bar.classList.toggle("is-solid", scrollY > 40 && menu.hidden);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
@@ -72,13 +74,20 @@ function setMenu(open, returnFocus) {
   menuBtn.setAttribute("aria-expanded", String(open));
   menuBtn.querySelector(".menu-btn__label").textContent = open ? "Close" : "Menu";
   document.body.classList.toggle("menu-open", open);
+  main.inert = open;
+  foot.inert = open;
   onScroll();
   if (open) menu.querySelector("a").focus();
   else if (returnFocus) menuBtn.focus();
 }
 menuBtn.addEventListener("click", () => setMenu(menu.hidden, true));
 menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false, false); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) setMenu(false, true); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !menu.hidden) {
+    e.stopImmediatePropagation();
+    setMenu(false, true);
+  }
+}, true);
 
 /* ── work rows: one open at a time (native where <details name> is supported) */
 const rows = [...document.querySelectorAll(".row")];
@@ -89,12 +98,16 @@ rows.forEach((row) => row.addEventListener("toggle", () => {
 // A link to a project (from the skill index, say) opens its row on the way there.
 const openRow = (hash) => {
   const row = hash.startsWith("#work-") && document.getElementById(hash.slice(1));
-  if (row && row.tagName === "DETAILS") row.open = true;
+  if (row && row.tagName === "DETAILS") {
+    rows.forEach((other) => { if (other !== row && other.open) other.open = false; });
+    row.open = true;
+  }
 };
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#work-"]');
   if (a) openRow(a.getAttribute("href"));
 });
+addEventListener("hashchange", () => openRow(location.hash));
 openRow(location.hash);
 
 /* ── stack: the skill index */
