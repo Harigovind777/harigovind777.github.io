@@ -26,7 +26,7 @@
   color-scheme: light;
 }
 
-/* Dark only when asked for with the toggle; the page starts light for everyone. */
+/* Dark is the default with the script (set in the page's head) and the toggle's other half. */
 :root[data-theme="dark"] {
   --paper: #111318; --ink: #e8eaf0; --ink-2: #c4c9d4; --muted: #8e95a4;
   --rule: #262a34; --dot: #232833; --chip: #1b1e27; --hover: #171a22;
@@ -117,14 +117,18 @@ button { font: inherit; color: inherit; }
 :root[data-theme="dark"] .ico--sun { display: block; }
 :root[data-theme="dark"] .ico--moon { display: none; }
 
-/* ── the scene: the backwaters at your time of day.
-   Its colours are custom properties that js/scene.js sets from the clock;
-   these defaults are a late afternoon, for when the script hasn't run. */
+/* ── the scene: the backwaters, which go with the theme: dark is midnight,
+   light is noon. Its colours and the places of the sun, the moon and their
+   glint are custom properties; js/scene.js sets them for the time shown.
+   These defaults are those same two moments (from varsAt in js/scene.js), so
+   nothing jumps when the script starts, and the page without it still has
+   its night. */
 .scene {
-  --sky-top: #4a8edd; --sky-bot: #f2dfb9; --sun: #ffe8a6; --hill: #8ea8be; --bank: #436f4e;
-  --water-1: #ced9c7; --water-2: #387e9f; --shine: #fff6dd; --palm: #2b6a44; --trunk: #6e4e34;
-  --hull: #623e29; --thatch: #bf8e51; --window: #3b2a1f; --sil: #2e3941; --scene-ink: #132c4a;
-  --stars: 0; --flies: 0; --birds: 0.9; --glow: 0.55; --lamp: 0; --glint: 0.5;
+  --sky-top: #0b1430; --sky-bot: #1f2e58; --sun: #f1eedf; --hill: #18244a; --bank: #0e1733;
+  --water-1: #1d2c55; --water-2: #0b1430; --shine: #a9bbec; --palm: #09112a; --trunk: #0c142c;
+  --hull: #171c33; --thatch: #20263f; --window: #ffc96e; --sil: #0a1128; --scene-ink: #ffffff;
+  --stars: 1; --flies: 1; --birds: 0; --glow: 0.22; --lamp: 1; --glint: 0.55;
+  --sun-x: -100; --sun-y: 420; --moon-x: 369.9; --moon-y: 26.4; --light-x: 369.9;
   position: relative;
   height: 300px;
   overflow: hidden;
@@ -135,6 +139,17 @@ button { font: inherit; color: inherit; }
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
+:root[data-theme="light"] .scene {
+  --sky-top: #3c8ee7; --sky-bot: #bfe3fc; --sun: #fffbea; --hill: #7eafc8; --bank: #3e7951;
+  --water-1: #8ed0e5; --water-2: #2a84aa; --shine: #ffffff; --palm: #2a7647; --trunk: #755539;
+  --hull: #6a452f; --thatch: #c99f61; --window: #3b2a1f; --sil: #2a3943; --scene-ink: #132c4a;
+  --stars: 0; --flies: 0; --birds: 1; --glow: 0.42; --lamp: 0; --glint: 0.9;
+  --sun-x: 376.5; --sun-y: 26.1; --moon-x: -100; --moon-y: 420; --light-x: 376.5;
+}
+#sun { transform: translate(calc(var(--sun-x) * 1px), calc(var(--sun-y) * 1px)); }
+#moon { transform: translate(calc(var(--moon-x) * 1px), calc(var(--moon-y) * 1px)); }
+#glint { transform: translateX(calc(var(--light-x) * 1px)); }
+.js .scene:not(.is-live) .scene__clock { visibility: hidden; }
 .scene.is-dragging { cursor: grabbing; }
 .scene:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 0; }
 html:not(.js) .scene { cursor: auto; }
@@ -524,9 +539,12 @@ html:not(.js) .skill__name { cursor: auto; }
   .sheet__body { padding: 16px 18px calc(24px + env(safe-area-inset-bottom)); }
 }
 
+.scene__now .short { display: none; }
 @media (max-width: 420px) {
-  /* short forms, so the hint and the clock share the foot of the scene */
-  .scene__hint .long, .scene__where { display: none; }
+  /* short forms, and the hint a line up, so the hint and the clock both fit */
+  .scene__hint .long, .scene__where, .scene__now .long { display: none; }
+  .scene__now .short { display: inline; }
+  .scene__hint { bottom: 46px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

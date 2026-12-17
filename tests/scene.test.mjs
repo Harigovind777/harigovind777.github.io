@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { KEYS, paletteAt, sunAt, moonAt, formatTime, wrap } from "../js/scene.js";
+import { KEYS, paletteAt, sunAt, moonAt, formatTime, wrap, varsAt, NIGHT, NOON } from "../js/scene.js";
 
 const rgb = (s) => s.match(/\d+/g).map(Number);
 const lum = (s) => { const [r, g, b] = rgb(s); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
@@ -32,12 +32,12 @@ test("colours change smoothly, with no jump anywhere in the day", () => {
 });
 
 test("noon is bright and midnight is dark", () => {
-  assert.ok(lum(paletteAt(12.5).skyTop) > lum(paletteAt(0).skyTop) * 3);
-  assert.ok(lum(paletteAt(12.5).water1) > lum(paletteAt(0).water1) * 3);
+  assert.ok(lum(paletteAt(12).skyTop) > lum(paletteAt(0).skyTop) * 3);
+  assert.ok(lum(paletteAt(12).water1) > lum(paletteAt(0).water1) * 3);
 });
 
 test("stars, fireflies and lit windows come out at night; birds by day", () => {
-  const night = paletteAt(0), noon = paletteAt(12.5);
+  const night = paletteAt(0), noon = paletteAt(12);
   assert.equal(night.stars, 1); assert.equal(noon.stars, 0);
   assert.equal(night.lamp, 1); assert.equal(noon.lamp, 0);
   assert.ok(night.flies > 0.9 && noon.flies === 0);
@@ -77,4 +77,20 @@ test("dragging past either end of the day wraps around", () => {
   assert.equal(wrap(-30), 1410);
   assert.equal(wrap(1440), 0);
   assert.equal(wrap(1500), 60);
+});
+
+test("dark mode's midnight has the moon up; light mode's noon has the sun overhead", () => {
+  assert.equal(NIGHT, 0);
+  assert.equal(NOON, 720);
+  const night = varsAt(NIGHT), noon = varsAt(NOON);
+  assert.ok(night["moon-y"] < 40 && night["sun-y"] > 300, "midnight: moon high, sun gone");
+  assert.ok(noon["sun-y"] < 40 && noon["moon-y"] > 300, "noon: sun high, moon gone");
+  assert.equal(night["light-x"], night["moon-x"], "the glint follows the moon at night");
+  assert.equal(noon["light-x"], noon["sun-x"], "and the sun by day");
+  assert.equal(night.stars, 1);
+  assert.equal(noon.stars, 0);
+});
+
+test("noon is a keyframe, so light mode's scene is exactly one the stylesheet can hold", () => {
+  assert.ok(KEYS.some((k) => k.h === 12));
 });

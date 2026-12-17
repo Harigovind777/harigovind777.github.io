@@ -86,7 +86,10 @@ def run_page(browser, name, ctx_args, engine):
     check(overflow <= 0, f"no sideways scroll (overflow {overflow}px)")
     sky = page.evaluate("document.querySelector('#scene').style.getPropertyValue('--sky-top')")
     check(sky.startswith("rgb("), f"the scene takes its colours from the clock (--sky-top {sky!r})")
-    check(clock(page) == now_text(page), f"the scene shows the visitor's time ({clock(page)} vs {now_text(page)})")
+    check(clock(page) == "12:00 am", f"the scene opens at midnight ({clock(page)})")
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark", "in dark mode")
+    check(page.evaluate("document.querySelector('#scene').style.getPropertyValue('--stars')") == "1", "and at night: the stars are out")
+    check(page.is_visible("#scene-now"), "a Switch to your time button is offered")
     local = page.text_content("#local-time")
     check(bool(re.fullmatch(r", where it’s \d{1,2}:\d{2} [ap]m", local)), f"my local time sits beside where I am ({local!r})")
 
@@ -99,16 +102,24 @@ def run_page(browser, name, ctx_args, engine):
     page.wait_for_timeout(200)
     after = clock(page)
     check(after != before, f"dragging across the scene changes the time ({before} → {after})")
-    check(page.is_visible("#scene-now"), "a Back to now button appears once the time is changed")
     page.click("#scene-now")
     page.wait_for_timeout(100)
-    check(clock(page) == now_text(page) and page.is_hidden("#scene-now"), "Back to now returns to the visitor's time")
+    check(clock(page) == now_text(page) and page.is_hidden("#scene-now"), "Switch to your time shows the visitor's own time")
+    if page.viewport_size["width"] > 420:   # narrow screens use the short form
+        check(page.is_visible(".scene__where"), "and says so: “where you are”")
+    page.mouse.move(b["left"] + 60, b["y"])
+    page.mouse.down()
+    page.mouse.move(b["left"] + 60 + b["w"] / 5, b["y"], steps=6)
+    page.mouse.up()
+    check(page.is_visible("#scene-now"), "a drag away from your time offers the button again")
+    page.click("#scene-now")
 
     b = scene_box(page)
+    before = clock(page)
     page.mouse.click(b["x"] - 60, b["top"] + b["h"] * 0.86)   # the water
     page.wait_for_timeout(120)
     check(page.locator("#ripples ellipse").count() >= 1, "a tap on the water leaves a ripple")
-    check(clock(page) == now_text(page), "a tap is not a drag: the time stays put")
+    check(clock(page) == before, "a tap is not a drag: the time stays put")
     page.mouse.click(b["x"] - 60, b["top"] + 20)               # the sky
     page.wait_for_timeout(1900)
     check(page.locator("#ripples ellipse").count() == 0, "ripples fade away, and the sky makes none")
@@ -125,7 +136,6 @@ def run_page(browser, name, ctx_args, engine):
         before = clock(page)
         touch_swipe(page, b["left"] + 30, b["y"], dx=b["w"] * 0.5, dy=0)
         check(clock(page) != before, f"a sideways swipe on the scene changes the time ({before} → {clock(page)})")
-        page.click("#scene-now")
 
     page.evaluate("scrollTo(0, 0)")
     page.focus("#scene")
@@ -133,8 +143,10 @@ def run_page(browser, name, ctx_args, engine):
     page.keyboard.press("ArrowRight")
     v1 = int(page.get_attribute("#scene", "aria-valuenow"))
     check((v1 - v0) % 1440 == 30, f"the right arrow moves half an hour on ({v0} → {v1})")
+    page.keyboard.press("End")
+    check(clock(page) == "11:59 pm", f"End goes to the end of the day ({clock(page)})")
     page.keyboard.press("Home")
-    check(clock(page) == now_text(page), "Home goes back to now")
+    check(clock(page) == "12:00 am", f"Home goes back to midnight ({clock(page)})")
 
     check(running(page) > 3, f"the boat, the palm and the net move ({running(page)} animations)")
     page.evaluate("scrollTo(0, document.scrollingElement.scrollHeight)")
@@ -275,15 +287,32 @@ def run_theme_and_copy(browser, engine):
     page.goto(BASE, wait_until="networkidle")
 
     bg = lambda: page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor")
-    light = bg()
+    theme = lambda: page.evaluate("document.documentElement.dataset.theme")
+    dark = bg()
+    check(theme() == "dark" and clock(page) == "12:00 am", f"it opens dark, at midnight ({theme()}, {clock(page)})")
     page.click("#theme")
-    page.wait_for_timeout(100)
-    check(page.evaluate("document.documentElement.dataset.theme") == "dark" and bg() != light,
-          f"the toggle turns the page dark ({light} → {bg()})")
-    check(page.get_attribute("#theme", "aria-label") == "Switch to light theme", "the toggle says what it will do next")
+    page.wait_for_timeout(500)
+    mid = clock(page)
+    check(mid not in ("12:00 am", "12:00 pm"), f"switching runs the day on, not a jump ({mid} half a second in)")
+    page.wait_for_timeout(1800)
+    check(theme() == "light" and bg() != dark and clock(page) == "12:00 pm",
+          f"light mode is noon ({theme()}, {clock(page)}, {dark} → {bg()})")
+    check(page.get_attribute("#theme", "aria-label") == "Switch to dark theme, and midnight", "the toggle says what it will do next")
     page.reload(wait_until="networkidle")
-    check(page.evaluate("document.documentElement.dataset.theme") == "dark", "the choice survives a reload")
+    first = page.evaluate("getComputedStyle(document.querySelector('#scene')).getPropertyValue('--sky-top').trim()")
+    check(theme() == "light" and clock(page) == "12:00 pm", "the choice survives a reload, scene and all")
+    check(first in ("#3c8ee7", "rgb(60 142 231)"), f"and opens straight onto noon, with no night first ({first})")
     page.click("#theme")
+    page.wait_for_timeout(2600)
+    check(theme() == "dark" and clock(page) == "12:00 am", f"dark mode is midnight again ({theme()}, {clock(page)})")
+    b = scene_box(page)
+    page.mouse.move(b["left"] + 60, b["y"]); page.mouse.down()
+    page.mouse.move(b["left"] + 60 + b["w"] / 6, b["y"], steps=5); page.mouse.up()
+    page.click("#theme")
+    page.wait_for_timeout(2600)
+    check(clock(page) == "12:00 pm", f"after a drag, switching still lands on noon ({clock(page)})")
+    page.click("#theme")
+    page.wait_for_timeout(2600)
 
     if engine == "chromium":
         page.click("#copy-email")
@@ -299,11 +328,11 @@ def run_theme_and_copy(browser, engine):
     no_errors(errs)
     ctx.close()
 
-    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="light")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
-    check(page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor") == "rgb(255, 255, 255)",
-          "the page starts light even on a dark system")
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark" and clock(page) == "12:00 am",
+          "it opens dark at midnight even on a light system")
     at_end = page.evaluate("(() => { const s = document.querySelector('.cal__scroll'); return s.scrollWidth - s.clientWidth - s.scrollLeft; })()")
     check(at_end <= 1, f"on a phone the calendar opens scrolled to today ({at_end}px short)")
     ctx.close()
@@ -357,6 +386,9 @@ def run_reduced(browser, engine):
     page.mouse.move(b["left"] + 40 + b["w"] / 3, b["y"], steps=8)
     page.mouse.up()
     check(clock(page) != before, "dragging still changes the time: that motion is yours")
+    page.click("#theme")
+    page.wait_for_timeout(50)
+    check(clock(page) == "12:00 pm", f"switching theme goes straight to noon, without running the day ({clock(page)})")
     ctx.close()
 
 
@@ -370,7 +402,7 @@ def run_no_js(browser, engine):
     check(page.locator("#work-wildid .proj__more").is_visible(), "without JavaScript each project shows its write-up")
     check(page.locator("#skill-python a").first.is_visible(), "without JavaScript each skill lists its projects")
     sky = page.evaluate("getComputedStyle(document.querySelector('#scene')).getPropertyValue('--sky-top').trim()")
-    check(sky == "#4a8edd", f"without JavaScript the scene shows a late afternoon ({sky!r})")
+    check(sky == "#0b1430", f"without JavaScript the scene is the same night ({sky!r})")
     check(page.locator("#scene .scene__art").is_visible() and page.is_hidden(".scene__clock"),
           "the drawing shows, and the clock (which needs the script) does not")
     ctx.close()

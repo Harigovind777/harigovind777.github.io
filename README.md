@@ -6,33 +6,42 @@ Hand-written HTML, CSS and JavaScript. No framework, no build step, no
 dependencies; the only requests beyond the site itself are the webfonts
 (Geist, Geist Mono, Kalam).
 
-One quiet column on dotted paper, in cool greys with a blue pen, light for
-everyone (dark is one tap away on the toggle). The colour lives in the banner.
+One quiet column on dotted paper, in cool greys with a blue pen. It opens
+dark; the toggle switches to light and remembers. The colour lives in the
+banner.
 
 ## The banner
 
-The first thing on the page is the Kerala backwaters, drawn in SVG, at the
-**visitor's own time of day** (`js/scene.js`): the Western Ghats behind, palms
+The first thing on the page is the Kerala backwaters, drawn in SVG
+(`js/scene.js`), and **its time goes with the theme: dark mode is midnight,
+light mode is noon**. The Western Ghats are behind, palms
 along the far bank, a Kochi fishing net that dips into the water and comes back
 up, a houseboat drifting past with its boatman, and a coconut palm swaying in
 front. By day there are birds and the sun's glint on the water; at night,
 stars, a crescent moon, fireflies and the boat's lit windows.
 
+Switching the theme runs the day on to the other time, so light mode arrives
+as a sunrise and dark mode as a dusk, in about a second and a half. With
+`prefers-reduced-motion` it goes straight there.
+
 - **The day is eight keyframes** (night, before dawn, sunrise, morning, noon,
   afternoon, dusk, blue hour). Every colour in the drawing is a CSS custom
-  property, set from the two keyframes either side of the visitor's clock and
-  blended between them. The sun and moon ride an arc that starts and ends just
+  property, set from the two keyframes either side of the time shown and
+  blended between them. The stylesheet holds midnight and noon exactly, so
+  the page opens on the right scene before the script runs, with nothing to
+  jump. The sun and moon ride an arc that starts and ends just
   under the hills, so dawn and dusk show them low on the horizon.
 - **Drag across it to run the day** forward or back: a full width of drag is a
-  full day, and *Back to now* returns to the visitor's clock. It is a real
-  slider to assistive tech (`role="slider"`): arrows move half an hour, Page
-  Up/Down three hours, Home goes back to now.
+  full day. *Switch to your time* shows the visitor's own clock and follows
+  it. It is a real slider to assistive tech (`role="slider"`): arrows move
+  half an hour, Page Up/Down three hours, Home and End go to the start and end
+  of the day.
 - **Tap the water** and a ripple spreads and fades.
 - **It only claims sideways movement** (`touch-action: pan-y`), so a vertical
   swipe on a phone still scrolls the page.
 - The motion is CSS animation, and it pauses while the banner is off screen.
   With `prefers-reduced-motion` nothing moves on its own; dragging still works.
-- Without JavaScript it is a late afternoon, from the stylesheet's defaults.
+- Without JavaScript it is midnight, from the stylesheet's defaults.
 
 My own time, in Trivandrum, sits beside my location in the intro.
 
@@ -46,7 +55,6 @@ My own time, in Trivandrum, sits beside my location in the intro.
   ramp.
 - The skill index: tap a skill and the work that uses it opens under its line.
   Its links open the project's sheet, or a job's row.
-- The page starts light for everyone; the toggle switches to dark and remembers.
 - The blue pen underlines and circles two words in the headline; with
   `prefers-reduced-motion` they are already drawn.
 

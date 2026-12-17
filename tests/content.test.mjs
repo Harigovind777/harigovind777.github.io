@@ -101,14 +101,31 @@ test("the scene only uses colours the script sets and the stylesheet gives defau
   }
 });
 
-test("the scene is a slider people can operate", () => {
+test("the scene is a slider people can operate, starting at midnight", () => {
   assert.match(html, /<div class="scene" id="scene" role="slider" tabindex="0"/);
-  assert.match(html, /aria-valuemin="0" aria-valuemax="1439"/);
-  assert.match(html, /<button class="scene__now" id="scene-now" type="button" hidden>Back to now<\/button>/);
+  assert.match(html, /aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0" aria-valuetext="12:00 am"/);
+  assert.match(html, /<span id="scene-time">12:00 am<\/span>/);
+  assert.match(html, /<button class="scene__now" id="scene-now" type="button"><span class="long">Switch to your time<\/span>/);
 });
 
-test("the page starts light for everyone; dark is only the toggle's", () => {
+const hexOf = (v) => (typeof v === "string" ? "#" + v.match(/\d+/g).slice(0, 3).map((n) => (+n).toString(16).padStart(2, "0")).join("") : String(v));
+const block = (sel) => (css.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + " \\{([\\s\\S]*?)\\n\\}")) || [])[1] || "";
+
+test("the stylesheet holds midnight and noon exactly, so neither theme jumps when the script runs", async () => {
+  const { varsAt, NIGHT, NOON } = await import("../js/scene.js");
+  for (const [sel, at, name] of [[".scene", NIGHT, "midnight"], [':root[data-theme="light"] .scene', NOON, "noon"]]) {
+    const css = block(sel);
+    assert.ok(css, `no ${sel} block`);
+    for (const [k, v] of Object.entries(varsAt(at))) {
+      const got = (css.match(new RegExp(`--${k}: ([^;]+);`)) || [])[1];
+      assert.equal(String(got).toLowerCase(), hexOf(v), `${name}: --${k}`);
+    }
+  }
+});
+
+test("the page opens dark, at midnight, unless the visitor chose light before", () => {
+  assert.match(html, /d\.dataset\.theme = t === "light" \? "light" : "dark";/);
   assert.doesNotMatch(css, /prefers-color-scheme/);
   assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--paper:/);
-  assert.match(html, /<meta name="color-scheme" content="light">/);
+  assert.match(html, /<meta name="color-scheme" content="dark light">/);
 });

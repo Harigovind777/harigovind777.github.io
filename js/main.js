@@ -2,15 +2,18 @@
    Without this script the page still reads top to bottom: every project shows
    its full write-up, and every skill lists its work under its name. */
 
-import { createScene } from "./scene.js";
+import { createScene, NIGHT, NOON } from "./scene.js";
 import { initSkills } from "./skills.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ── the backwaters, at the visitor's time of day */
-createScene({ root: $("#scene"), clock: $("#scene-time"), nowBtn: $("#scene-now"), reduced });
+/* ── the backwaters: midnight in dark mode, noon in light */
+const root = document.documentElement;
+const current = () => (root.dataset.theme === "light" ? "light" : "dark");
+const timeFor = (theme) => (theme === "dark" ? NIGHT : NOON);
+const scene = createScene({ root: $("#scene"), clock: $("#scene-time"), nowBtn: $("#scene-now"), reduced, start: timeFor(current()) });
 
 /* ── my time, beside where I am */
 const localTime = $("#local-time");
@@ -19,16 +22,18 @@ const showLocal = () => { localTime.textContent = `, where it’s ${ist.format(n
 showLocal();
 setInterval(showLocal, 30000);
 
-/* ── theme: light for everyone until the toggle is used, then remembered */
-const root = document.documentElement;
+/* ── theme: dark until the toggle is used, then remembered. The scene goes
+   with it: switching to light runs the day on to noon, switching back runs
+   it on through dusk to midnight. */
 const themeBtn = $("#theme");
-const current = () => (root.dataset.theme === "dark" ? "dark" : "light");
-const labelTheme = () => themeBtn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
+const labelTheme = () => themeBtn.setAttribute("aria-label",
+  current() === "dark" ? "Switch to light theme, and noon" : "Switch to dark theme, and midnight");
 themeBtn.addEventListener("click", () => {
   const next = current() === "dark" ? "light" : "dark";
   root.dataset.theme = next;
   try { localStorage.setItem("theme", next); } catch { /* private mode: just don't remember */ }
   labelTheme();
+  scene.sweep(timeFor(next));
 });
 labelTheme();
 

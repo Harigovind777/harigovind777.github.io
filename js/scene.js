@@ -11,8 +11,10 @@ const COLOURS = ["skyTop", "skyBot", "sun", "hill", "bank", "water1", "water2", 
   "palm", "trunk", "hull", "thatch", "window", "sil", "ink"];
 const LEVELS = ["stars", "flies", "birds", "glow", "lamp"];
 const CSS_NAME = { skyTop: "sky-top", skyBot: "sky-bot", water1: "water-1", water2: "water-2", ink: "scene-ink" };
-// Every custom property the script sets on the scene.
-export const VARS = [...COLOURS, ...LEVELS].map((k) => CSS_NAME[k] || k).concat("glint");
+// Every custom property the script sets on the scene: its colours and
+// levels, and where the sun, the moon and the glint under them sit.
+export const VARS = [...COLOURS, ...LEVELS].map((k) => CSS_NAME[k] || k)
+  .concat("glint", "sun-x", "sun-y", "moon-x", "moon-y", "light-x");
 
 // Hours into the day, and how the scene looks at that hour.
 export const KEYS = [
@@ -28,7 +30,7 @@ export const KEYS = [
   { h: 8.5, skyTop: "#5ea2e9", skyBot: "#d0e9f8", sun: "#fff3c6", hill: "#8eb4ca", bank: "#4d7e5e", water1: "#a8d6e7", water2: "#3d8eae",
     shine: "#ffffff", palm: "#2e7b4d", trunk: "#77583c", hull: "#6a452f", thatch: "#c39a5b", window: "#3b2a1f", sil: "#2d3a44", ink: "#132c4a",
     stars: 0, flies: 0, birds: 1, glow: 0.5, lamp: 0 },
-  { h: 12.5, skyTop: "#3c8ee7", skyBot: "#bfe3fc", sun: "#fffbea", hill: "#7eafc8", bank: "#3e7951", water1: "#8ed0e5", water2: "#2a84aa",
+  { h: 12, skyTop: "#3c8ee7", skyBot: "#bfe3fc", sun: "#fffbea", hill: "#7eafc8", bank: "#3e7951", water1: "#8ed0e5", water2: "#2a84aa",
     shine: "#ffffff", palm: "#2a7647", trunk: "#755539", hull: "#6a452f", thatch: "#c99f61", window: "#3b2a1f", sil: "#2a3943", ink: "#132c4a",
     stars: 0, flies: 0, birds: 1, glow: 0.42, lamp: 0 },
   { h: 16, skyTop: "#4a8edd", skyBot: "#f2dfb9", sun: "#ffe8a6", hill: "#8ea8be", bank: "#436f4e", water1: "#ced9c7", water2: "#387e9f",
@@ -83,23 +85,31 @@ export function formatTime(minutes) {
   return `${((h + 11) % 12) + 1}:${mm} ${h < 12 ? "am" : "pm"}`;
 }
 
+// The scene goes with the theme: dark is midnight, light is noon. "Switch to
+// your time" follows the visitor's own clock instead.
+export const NIGHT = 0;
+export const NOON = 720;
+
+/* Everything the scene needs for a moment of the day, as custom properties. */
+export function varsAt(minutes) {
+  const h = minutes / 60;
+  const p = paletteAt(h), s = sunAt(h), m = moonAt(h);
+  const light = s.up >= m.up ? s : m;
+  const out = {};
+  for (const k of [...COLOURS, ...LEVELS]) out[CSS_NAME[k] || k] = p[k];
+  out.glint = +(Math.min(1, light.up * 1.6) * (light === s ? 0.9 : 0.55)).toFixed(3);
+  Object.assign(out, { "sun-x": +s.x.toFixed(1), "sun-y": +s.y.toFixed(1), "moon-x": +m.x.toFixed(1), "moon-y": +m.y.toFixed(1), "light-x": +light.x.toFixed(1) });
+  return out;
+}
+
 const nowMinutes = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60; };
-export function createScene({ root, clock, nowBtn, reduced }) {
+export function createScene({ root, clock, nowBtn, reduced, start = NIGHT }) {
   const svg = root.querySelector("svg");
-  const sun = svg.querySelector("#sun"), moon = svg.querySelector("#moon"), glint = svg.querySelector("#glint");
   const ripples = svg.querySelector("#ripples");
-  let minutes = nowMinutes(), live = true;
+  let minutes = start, live = false, sweeping = 0;
 
   function paint() {
-    const h = minutes / 60;
-    const p = paletteAt(h);
-    for (const k of [...COLOURS, ...LEVELS]) root.style.setProperty(`--${CSS_NAME[k] || k}`, p[k]);
-    const s = sunAt(h), m = moonAt(h);
-    sun.setAttribute("transform", `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`);
-    moon.setAttribute("transform", `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`);
-    const light = s.up >= m.up ? s : m;
-    glint.setAttribute("transform", `translate(${light.x.toFixed(1)} 0)`);
-    root.style.setProperty("--glint", (Math.min(1, light.up * 1.6) * (light === s ? 0.9 : 0.55)).toFixed(3));
+    for (const [k, v] of Object.entries(varsAt(minutes))) root.style.setProperty(`--${k}`, v);
     const text = formatTime(minutes);
     clock.textContent = text;
     root.setAttribute("aria-valuenow", String(Math.floor(minutes) % 1440));
@@ -108,27 +118,47 @@ export function createScene({ root, clock, nowBtn, reduced }) {
     nowBtn.hidden = live;
   }
 
-  const set = (m) => { minutes = wrap(m); live = false; root.classList.add("is-touched"); paint(); };
-  const backToNow = () => { minutes = nowMinutes(); live = true; paint(); };
+  const halt = () => { cancelAnimationFrame(sweeping); sweeping = 0; };
+  const set = (m) => { halt(); minutes = wrap(m); live = false; root.classList.add("is-touched"); paint(); };
+  const toNow = () => { halt(); minutes = nowMinutes(); live = true; paint(); };
+
+  /* Runs the day forward to a time, so switching to light is a sunrise and
+     switching to dark is a dusk. With reduced motion it just arrives. */
+  function sweep(target) {
+    halt();
+    live = false;
+    const from = minutes, span = wrap(target - from) || 0;
+    if (reduced || span === 0) { minutes = wrap(target); paint(); return; }
+    const t0 = performance.now(), dur = 900 + span * 0.9;   // 12 hours ≈ 1.5 s
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / dur);
+      const e = u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+      minutes = wrap(from + span * e);
+      paint();
+      sweeping = u < 1 ? requestAnimationFrame(step) : 0;
+      if (u >= 1) { minutes = wrap(target); paint(); }
+    };
+    sweeping = requestAnimationFrame(step);
+  }
 
   // Drag to run the day: a full width of drag is a full day, so there is no
   // jump when a finger first lands.
-  let start = null;
+  let drag = null;
   root.addEventListener("pointerdown", (e) => {
     if (e.button !== 0 || e.target.closest("button")) return;
-    start = { x: e.clientX, y: e.clientY, m: minutes, moved: false, id: e.pointerId };
+    drag = { x: e.clientX, y: e.clientY, m: minutes, moved: false, id: e.pointerId };
   });
   root.addEventListener("pointermove", (e) => {
-    if (!start || e.pointerId !== start.id) return;
-    const dx = e.clientX - start.x;
-    if (!start.moved && Math.abs(dx) < 6) return;
-    if (!start.moved) { start.moved = true; root.setPointerCapture?.(e.pointerId); root.classList.add("is-dragging"); }
-    set(start.m + (dx / root.clientWidth) * 1440);
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 6) return;
+    if (!drag.moved) { drag.moved = true; root.setPointerCapture?.(e.pointerId); root.classList.add("is-dragging"); }
+    set(drag.m + (dx / root.clientWidth) * 1440);
   });
   const end = (e) => {
-    if (!start || e.pointerId !== start.id) return;
-    if (!start.moved && e.type === "pointerup") ripple(e.clientX, e.clientY);
-    start = null;
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.moved && e.type === "pointerup") ripple(e.clientX, e.clientY);
+    drag = null;
     root.classList.remove("is-dragging");
   };
   root.addEventListener("pointerup", end);
@@ -154,15 +184,15 @@ export function createScene({ root, clock, nowBtn, reduced }) {
   }
 
   // Keyboard: it is a slider. Arrows move half an hour, Page Up/Down three
-  // hours, Home goes back to now.
+  // hours, Home and End go to the start and end of the day.
   root.addEventListener("keydown", (e) => {
     const step = { ArrowRight: 30, ArrowUp: 30, ArrowLeft: -30, ArrowDown: -30, PageUp: 180, PageDown: -180 }[e.key];
-    if (e.key === "Home") { e.preventDefault(); backToNow(); return; }
+    if (e.key === "Home" || e.key === "End") { e.preventDefault(); set(e.key === "Home" ? 0 : 1439); return; }
     if (!step) return;
     e.preventDefault();
     set(minutes + step);
   });
-  nowBtn.addEventListener("click", backToNow);
+  nowBtn.addEventListener("click", toNow);
 
   // While it follows the clock, keep up with it.
   setInterval(() => { if (live && !document.hidden) { minutes = nowMinutes(); paint(); } }, 30000);
@@ -174,5 +204,5 @@ export function createScene({ root, clock, nowBtn, reduced }) {
 
   paint();
   root.classList.add("is-live");
-  return { set, backToNow, get minutes() { return minutes; } };
+  return { set, toNow, sweep, get minutes() { return minutes; } };
 }
