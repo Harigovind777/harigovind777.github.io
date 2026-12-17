@@ -1,114 +1,122 @@
 /* Harigovind R: portfolio. No framework, no build step.
-   The badge swings on its lanyard; its motion slices the gyroid shown in the
-   badge's window and in the field behind the name. */
+   Without this script the page still reads top to bottom: every project shows
+   its full write-up, and every skill lists its work under its name. */
 
-import { createLanyard } from "./lanyard.js";
-import { createGyroidView, BADGE, FIELD, Z_MID, Z_AMP } from "./gyroid.js";
-import { barcodeSVG } from "./code128.js";
+import { createBanner } from "./banner.js";
 import { initSkills } from "./skills.js";
 
-const $ = (s) => document.querySelector(s);
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* ── the badge
-   The barcode encodes my GitHub username. The full URL needs 319 bars, too
-   dense to scan off a badge this size; the username's 198 bars scan fine. */
-$("#barcode").innerHTML = barcodeSVG("Harigovind777", 40, 10);
+/* ── the banner */
+createBanner({ root: $("#banner"), canvas: $("#banner-canvas"), readout: $("#banner-depth"), reduced });
 
-const badgeView = createGyroidView($("#gyroid-badge"), BADGE);
-const fieldView = createGyroidView($("#gyroid-field"), FIELD);
-const depthLabel = $("#badge-depth");
-let z = Z_MID, zTarget = Z_MID, drift = 0;
-
-function drawGyroids(now) {
-  badgeView.draw(z, now / 6500 + drift);
-  fieldView.draw(z, now / 9000 + drift * 0.6);
-  depthLabel.textContent = `z = ${z.toFixed(3)}`;
-}
-
-createLanyard({
-  stage: $("#stage"),
-  strap: $("#strap"),
-  badge: $("#badge"),
-  reduced,
-  // Swing to slice: the further the badge swings, the deeper the slice.
-  onMotion(speed, angle) {
-    zTarget = Z_MID + clamp(angle / 0.9, -1, 1) * Z_AMP;
-    drift += speed * 0.000004;
-  },
+/* ── theme: follows the system until the toggle is used, then remembers */
+const root = document.documentElement;
+const themeBtn = $("#theme");
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const current = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+const labelTheme = () => themeBtn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
+themeBtn.addEventListener("click", () => {
+  const next = current() === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch { /* private mode: just don't remember */ }
+  labelTheme();
 });
+systemDark.addEventListener("change", labelTheme);
+labelTheme();
 
-if (reduced) {
-  drawGyroids(0);
-} else {
-  const hero = $(".hero");
-  let onScreen = true, raf = 0, last = 0;
-  const loop = (now) => {
-    raf = requestAnimationFrame(loop);
-    if (now - last < 1000 / 30) return;
-    last = now;
-    z += (zTarget - z) * 0.12;
-    drawGyroids(now);
-  };
-  const run = () => { if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(loop); };
-  const halt = () => { cancelAnimationFrame(raf); raf = 0; };
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; onScreen ? run() : halt(); }).observe(hero);
-  document.addEventListener("visibilitychange", () => (document.hidden ? halt() : run()));
-  drawGyroids(performance.now());
-  run();
-}
-
-/* ── top bar and menu */
-const bar = $("#top-bar");
-const menuBtn = $(".menu-btn");
-const menu = $("#menu");
-const main = $("#main");
-const foot = $("#contact");
-const onScroll = () => bar.classList.toggle("is-solid", scrollY > 40 && menu.hidden);
+/* ── the floating bar gets a surface once the page moves under it */
+const bar = $("#bar");
+const onScroll = () => bar.classList.toggle("is-raised", scrollY > 8);
 addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-function setMenu(open, returnFocus) {
-  menu.hidden = !open;
-  menuBtn.setAttribute("aria-expanded", String(open));
-  menuBtn.querySelector(".menu-btn__label").textContent = open ? "Close" : "Menu";
-  document.body.classList.toggle("menu-open", open);
-  main.inert = open;
-  foot.inert = open;
-  onScroll();
-  if (open) menu.querySelector("a").focus();
-  else if (returnFocus) menuBtn.focus();
+/* ── copy email. Without JS (or without clipboard access) it's a mailto link. */
+const copyBtn = $("#copy-email");
+const copyLabel = $(".btn__label", copyBtn);
+if (navigator.clipboard?.writeText) {
+  copyLabel.textContent = "Copy email";
+  copyBtn.setAttribute("role", "button");
+  let timer = 0;
+  copyBtn.addEventListener("click", async (e) => {
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.email);
+    } catch {
+      location.href = copyBtn.href;   // the copy was refused: fall back to the mail app
+      return;
+    }
+    copyBtn.classList.add("is-done");
+    copyLabel.textContent = "Copied";
+    clearTimeout(timer);
+    timer = setTimeout(() => { copyBtn.classList.remove("is-done"); copyLabel.textContent = "Copy email"; }, 1800);
+  });
 }
-menuBtn.addEventListener("click", () => setMenu(menu.hidden, true));
-menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false, false); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !menu.hidden) {
-    e.stopImmediatePropagation();
-    setMenu(false, true);
-  }
-}, true);
 
-/* ── work rows: one open at a time (native where <details name> is supported) */
-const rows = [...document.querySelectorAll(".row")];
-rows.forEach((row) => row.addEventListener("toggle", () => {
-  if (row.open) rows.forEach((other) => { if (other !== row && other.open) other.open = false; });
-}));
+/* ── projects: a card opens its full write-up in a sheet */
+const sheet = $("#sheet");
+const sheetBody = $("#sheet-body");
+let opener = null;
 
-// A link to a project (from the skill index, say) opens its row on the way there.
-const openRow = (hash) => {
-  const row = hash.startsWith("#work-") && document.getElementById(hash.slice(1));
-  if (row && row.tagName === "DETAILS") {
-    rows.forEach((other) => { if (other !== row && other.open) other.open = false; });
-    row.open = true;
-  }
-};
-document.addEventListener("click", (e) => {
-  const a = e.target.closest('a[href^="#work-"]');
-  if (a) openRow(a.getAttribute("href"));
+function openProject(card, from) {
+  $("#sheet-title").textContent = $(".proj__open", card).textContent;
+  const more = $(".proj__more", card).cloneNode(true);
+  const meta = $(".proj__meta", more);
+  $("#sheet-meta").textContent = meta ? meta.textContent : "";
+  meta?.remove();
+  $("#sheet-tile").replaceChildren($(".tile svg", card).cloneNode(true));
+  sheetBody.replaceChildren(...more.childNodes);
+  sheetBody.scrollTop = 0;
+  opener = from || $(".proj__open", card);
+  if (!sheet.open) sheet.showModal();
+  history.replaceState(null, "", `#${card.id}`);
+}
+
+function closeSheet() { if (sheet.open) sheet.close(); }
+sheet.addEventListener("close", () => {
+  if (location.hash.startsWith("#work-")) history.replaceState(null, "", location.pathname + location.search);
+  opener?.focus({ preventScroll: true });
+  opener = null;
 });
-addEventListener("hashchange", () => openRow(location.hash));
-openRow(location.hash);
+$(".sheet__close", sheet).addEventListener("click", closeSheet);
+// A click on the backdrop lands on the <dialog> itself, outside its box.
+sheet.addEventListener("click", (e) => {
+  if (e.target !== sheet) return;
+  const r = sheet.getBoundingClientRect();
+  const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+  if (!inside) closeSheet();
+});
+
+$$(".proj").forEach((card) => {
+  $(".proj__open", card).addEventListener("click", (e) => openProject(card, e.currentTarget));
+});
+
+/* ── links into the page (from the skill index, say) open what they point at */
+function follow(hash, from) {
+  const el = hash && hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+  if (!el) return false;
+  if (el.classList.contains("proj")) { openProject(el, from); return true; }
+  if (el.tagName === "DETAILS") {
+    el.open = true;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+    $("summary", el).focus({ preventScroll: true });
+    return true;
+  }
+  return false;
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.classList.contains("skip")) return;
+  if (follow(a.getAttribute("href"), a)) e.preventDefault();
+});
+addEventListener("hashchange", () => follow(location.hash));
+if (location.hash) follow(location.hash);
+
+/* ── the heatmap starts scrolled to today on narrow screens */
+const cal = $(".cal__scroll");
+if (cal) cal.scrollLeft = cal.scrollWidth;
 
 /* ── stack: the skill index */
 initSkills($("#skills"));

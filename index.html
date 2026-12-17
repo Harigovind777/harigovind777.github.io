@@ -6,7 +6,9 @@
 <title>Harigovind R: web developer &amp; machine learning</title>
 <meta name="description" content="Harigovind R, web developer in Trivandrum, Kerala. B.Tech AI &amp; ML, class of 2027. I build web systems, and models I try hard to break before anyone else does.">
 <meta name="author" content="Harigovind R">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://harigovind777.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Harigovind R: web developer &amp; machine learning">
@@ -17,331 +19,310 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Kalam&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function () {
+  var d = document.documentElement, t = null;
+  d.classList.add("js");
+  try { t = localStorage.getItem("theme"); } catch (e) {}
+  if (t === "light" || t === "dark") d.dataset.theme = t;
+})();</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top" id="top-bar">
-  <a class="mark" href="#top" aria-label="Harigovind R, back to the top">HR</a>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-    <span class="menu-btn__label">Menu</span><span class="menu-btn__icon" aria-hidden="true"></span>
-  </button>
-</header>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2c-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.03-.7.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.21 5.62.41.35.77 1.04.77 2.1v3.12c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6Z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5v6M12 16.5v-6m0 2.8c0-1.6 1.1-2.8 2.6-2.8s2.4 1.1 2.4 2.8v3.2"/><circle class="solid" cx="8" cy="7.6" r="1.1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11.2v4.3c0 1.5 2.5 2.9 5.5 2.9s5.5-1.4 5.5-2.9v-4.3M21.5 9v5"/></symbol>
+  <symbol id="p-fish" viewBox="0 0 24 24"><path d="M2.5 12c2.4-3.3 5.3-5 8.4-5 3.2 0 5.9 1.8 7.4 5-1.5 3.2-4.2 5-7.4 5-3.1 0-6-1.7-8.4-5Z"/><path d="m18.3 12 3.2-3.6v7.2Z"/><path d="M10.6 7.2c1.2 1.4 1.6 3 1.3 4.6"/><circle class="solid accent" cx="6.6" cy="11.3" r="1"/></symbol>
+  <symbol id="p-scaffold" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.6" cy="8.6" r="2"/><circle cx="15.4" cy="8.6" r="2"/><circle cx="8.6" cy="15.4" r="2"/><circle cx="15.4" cy="15.4" r="2"/><circle class="accent" cx="12" cy="12" r="1"/></symbol>
+  <symbol id="p-catalog" viewBox="0 0 24 24"><rect x="3.5" y="6" width="13.5" height="14" rx="2.2"/><path d="M7 3h11.3a2.2 2.2 0 0 1 2.2 2.2V16.5"/><path d="m3.5 17 4-4.4 3.4 3.4 2.3-2.3L17 17.5"/><circle class="accent" cx="12.8" cy="10" r="1.3"/></symbol>
+  <symbol id="p-glass" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2V15h-15Z"/><path d="M2.5 18.5h19"/><rect class="accent" x="9.8" y="9.4" width="4.4" height="3.4" rx=".7"/><path class="accent" d="M10.8 9.4v-.7a1.2 1.2 0 0 1 2.4 0v.7"/></symbol>
+  <symbol id="p-agent" viewBox="0 0 24 24"><path d="M8 4.5c-2 0-2.6 1.2-2.6 3v1.8c0 1.4-.7 2.7-2.1 2.7 1.4 0 2.1 1.3 2.1 2.7v1.8c0 1.8.6 3 2.6 3M16 4.5c2 0 2.6 1.2 2.6 3v1.8c0 1.4.7 2.7 2.1 2.7-1.4 0-2.1 1.3-2.1 2.7v1.8c0 1.8-.6 3-2.6 3"/><path class="accent" d="M12 8.6v6.8M8.6 12h6.8"/></symbol>
+  <symbol id="p-med" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18"/><path class="accent" d="M12 11v6M9 14h6"/></symbol>
+  <symbol id="p-ballot" viewBox="0 0 24 24"><path d="M4 12.5h16V20H4z"/><path d="M8.5 12.5V4.5h7v8"/><path class="accent" d="m10.4 8.4 1.2 1.2 2-2.3"/></symbol>
+  <symbol id="p-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path class="accent" d="m9 14 2 2 4-4.5"/></symbol>
+  <symbol id="p-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14 .2 8.5-5 14-14 14Z"/><path class="accent" d="M5 19 13.5 10.5"/></symbol>
+</svg>
 
-<nav class="menu" id="menu" aria-label="Sections" hidden>
-  <ol class="menu__list">
-    <li><a href="#work"><span>01</span>Work</a></li>
-    <li><a href="#experience"><span>02</span>Experience</a></li>
-    <li><a href="#about"><span>03</span>About</a></li>
-    <li><a href="#stack"><span>04</span>Stack</a></li>
-    <li><a href="#education"><span>05</span>Education</a></li>
-    <li><a href="#contact"><span>06</span>Contact</a></li>
-  </ol>
-  <p class="menu__foot">hmk94302@gmail.com · Trivandrum, Kerala</p>
-</nav>
+<div class="page">
+
+<header class="bar" id="bar">
+  <a class="bar__btn" href="https://github.com/Harigovind777" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
+  <button class="bar__btn" type="button" id="theme" aria-label="Switch to dark theme"><svg class="ico ico--sun"><use href="#i-sun"/></svg><svg class="ico ico--moon"><use href="#i-moon"/></svg></button>
+  <a class="bar__cta" href="mailto:hmk94302@gmail.com">Email me</a>
+</header>
 
 <main id="main">
 
-<!-- ───────────────────────────────────────── first screen -->
-<section class="hero" id="top" aria-label="Introduction">
-  <canvas class="hero__field" id="gyroid-field" width="360" height="360" aria-hidden="true"></canvas>
-  <span class="hero__probe" aria-hidden="true"></span>
+<!-- ───────────────────────────────────────── the banner -->
+<div class="banner" id="banner" role="slider" tabindex="0"
+     aria-label="Slice depth through a gyroid bone scaffold, drawn live"
+     aria-valuemin="0.61" aria-valuemax="0.95" aria-valuenow="0.78" aria-valuetext="z = 0.780">
+  <canvas class="banner__canvas" id="banner-canvas" aria-hidden="true"></canvas>
+  <p class="banner__hint" aria-hidden="true">slide across to cut through the scaffold
+    <svg viewBox="0 0 60 22" class="banner__arrow"><path d="M2 4c14 13 32 15 52 8"/><path d="m47 7 7.5 5-8 3.5"/></svg>
+  </p>
+  <p class="banner__depth" aria-hidden="true"><span>gyroid</span> <span id="banner-depth">z = 0.780</span></p>
+</div>
 
-  <div class="stage" id="stage">
-    <svg class="strap" id="strap" aria-hidden="true">
-      <defs><path id="strap-path" d=""/></defs>
-      <path class="strap__band" id="strap-band" d=""/>
-      <path class="strap__weave" id="strap-weave" d=""/>
-      <text class="strap__text"><textPath href="#strap-path" startOffset="0">HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND · HARIGOVIND</textPath></text>
-    </svg>
-
-    <div class="badge" id="badge" role="group" aria-label="ID badge: drag it to swing it, tap it to turn it over">
-      <span class="badge__clip" aria-hidden="true"><span></span></span>
-      <div class="badge__card">
-
-        <div class="badge__face badge__front">
-          <div class="badge__row">
-            <span class="badge__kicker">Portfolio</span>
-            <button class="badge__flip" type="button" aria-pressed="false">Contact <span aria-hidden="true">↻</span></button>
-          </div>
-          <div class="badge__window">
-            <canvas id="gyroid-badge" width="240" height="240" aria-hidden="true"></canvas>
-            <span class="badge__live" aria-hidden="true">Live gyroid</span>
-            <span class="badge__depth" id="badge-depth" aria-hidden="true">z = 0.780</span>
-          </div>
-          <p class="badge__chip">Open to internships</p>
-          <p class="badge__name">Harigovind</p>
-          <p class="badge__role">Web developer · Machine learning</p>
-          <div class="badge__foot">
-            <span class="badge__barcode"><span id="barcode"></span><span class="badge__handle"><span class="badge__handle-k">GitHub</span> Harigovind777</span></span>
-          </div>
-        </div>
-
-        <div class="badge__face badge__back">
-          <div class="badge__row">
-            <span class="badge__kicker">Contact</span>
-            <button class="badge__flip" type="button" aria-pressed="false">Back <span aria-hidden="true">↻</span></button>
-          </div>
-          <p class="badge__hello">Let’s talk.</p>
-          <ul class="badge__links">
-            <li><a href="mailto:hmk94302@gmail.com"><span>Email</span>hmk94302@gmail.com</a></li>
-            <li><a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener"><span>LinkedIn</span>hari-govind</a></li>
-            <li><a href="https://github.com/Harigovind777" target="_blank" rel="noopener"><span>GitHub</span>Harigovind777</a></li>
-          </ul>
-          <p class="badge__note">Open to internships and junior roles in web development and applied ML.</p>
-          <p class="badge__where">Trivandrum, Kerala · class of 2027</p>
-        </div>
-
-      </div>
-    </div>
+<!-- ───────────────────────────────────────── intro -->
+<section class="intro" id="top" aria-label="Introduction">
+  <div class="intro__id">
+    <h1 class="name">Harigovind R</h1>
+    <p class="place"><svg class="ico"><use href="#i-pin"/></svg>Trivandrum, Kerala</p>
   </div>
-
-  <div class="hero__info">
-    <p class="hero__place">
-      <span class="hero__place-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>
-      </span>
-      <span class="hero__place-text">Trivandrum, Kerala<br>B.Tech AI &amp; ML, ’27</span>
-    </p>
-    <p class="hero__tagline">I build web systems, and models I try hard to break before anyone else gets the chance.</p>
-  </div>
-
-  <h1 class="hero__name" aria-label="Harigovind R"><span aria-hidden="true">Harigovind</span> <span class="red" aria-hidden="true">R</span></h1>
-</section>
-
-<!-- ───────────────────────────────────────── (01) work -->
-<section class="sec" id="work">
-  <header class="sec__head">
-    <p class="sec__num">(01) Work</p>
-    <h2 class="sec__title">Built to be used.<br>Tested to be trusted.</h2>
-    <p class="sec__sub">Tap a project to open it. Every number is measured, not estimated.</p>
-  </header>
-
-  <div class="rows">
-
-    <details class="row" name="work" id="work-wildid">
-      <summary class="row__head">
-        <span class="row__num">01</span>
-        <span class="row__title">WildID</span>
-        <span class="row__meta">Team project · Zoological Survey of India</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">A Flutter app that identifies CITES-protected marine species from a photo, backed by an ensemble of three PyTorch classifiers. Built for field use, so it degrades gracefully: when the network drops it falls back to a bundled on-device model instead of failing.</p>
-          <ul class="metrics">
-            <li><b>66</b><span>CITES-protected species</span></li>
-            <li><b>98.47%</b><span>reported top-1 accuracy</span></li>
-            <li><b>50–400 ms</b><span>per prediction</span></li>
-            <li><b>3</b><span>models in the ensemble</span></li>
-          </ul>
-          <p class="row__note">EfficientNet-B0 is the primary classifier, with ResNet-50 and MobileNet-V3 combined by weighted voting for robustness. Flask serves the models; the app caches for offline use.</p>
-          <p class="tags"><span>Flutter</span><span>Dart</span><span>PyTorch</span><span>Flask</span><span>Python</span></p>
-          <p class="row__links"><a href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-scaffold">
-      <summary class="row__head">
-        <span class="row__num">02</span>
-        <span class="row__title">Bone scaffold lab</span>
-        <span class="row__meta">Thesis · prediction and inverse design</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">Predicts how 3D-printed biopolymer bone scaffolds behave, both how strong they are and how they break down in the body, then runs the model backwards to propose a scaffold worth printing. No public dataset covered both, so I built one: my own finite-element simulations, fused with measurements collected from published papers.</p>
-          <ul class="metrics">
-            <li><b>1,864</b><span>simulated specimens</span></li>
-            <li><b>18</b><span>scaffold architectures</span></li>
-            <li><b>63</b><span>measured results from 12 papers</span></li>
-            <li><b>R² 0.83</b><span>fusing cheap runs with only four high-fidelity ones</span></li>
-          </ul>
-          <p class="row__note">The finding I trust most is a correction. Random cross-validation scored the simulations at R² 0.977; holding out whole architectures dropped it to 0.548. On published printability data, random splits claimed 0.747 accuracy, but grouped by publication it fell to 0.593, against a 0.555 majority-class baseline. The project reports the grouped numbers.</p>
-          <p class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>Voxel FEM</span><span>Co-kriging</span><span>WebGL</span></p>
-          <p class="row__links"><span class="locked">Private: it’s my thesis. Happy to walk through the code and results.</span></p>
-        </div>
-        <figure class="row__shot"><img src="assets/shots/scaffold.jpg" alt="The Bone Scaffold Lab web app: a 3D gyroid scaffold in the middle, design controls on the left, predicted properties on the right" width="1200" height="750" loading="lazy" decoding="async"></figure>
-      </div>
-    </details>
-
-
-    <details class="row" name="work" id="work-pictalog">
-      <summary class="row__head">
-        <span class="row__num">03</span>
-        <span class="row__title">Pictalog</span>
-        <span class="row__meta">In progress · AI product catalogs</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">Turns any product list (a spreadsheet, CSV, Word file, PDF, or a photo of a printed price list) into a shareable catalog with a realistic photo for every product and every size or colour.</p>
-          <p class="row__note">A FastAPI server and a React app, with a Mac acting as the “image helper”: it takes jobs from the server and makes the product photos with a local image model (FLUX.2 Klein through Ollama), so there is no per-image bill.</p>
-          <p class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Ollama</span></p>
-          <p class="row__links"><a href="https://github.com/Harigovind777/pictalog" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-glasslock">
-      <summary class="row__head">
-        <span class="row__num">04</span>
-        <span class="row__title">GlassLock</span>
-        <span class="row__meta">macOS · lock your Mac from your iPhone</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">Lock a Mac from an iPhone, from anywhere, without stopping anything that is running. The screen turns to frosted glass: you can see it is alive, but nothing is readable and no keys or clicks get through. Only Touch ID or the Mac’s password unlocks it.</p>
-          <p class="row__note">A Swift menu-bar app that starts at login, driven by an iPhone Shortcut that works over mobile data.</p>
-          <p class="tags"><span>Swift</span><span>macOS</span><span>Shortcuts</span></p>
-          <p class="row__links"><a href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-agentapi">
-      <summary class="row__head">
-        <span class="row__num">05</span>
-        <span class="row__title">Agent-ready task API</span>
-        <span class="row__meta">Node.js · for humans and AI agents</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">An Express task API built to be driven by AI agents as well as people. It exposes a manifest endpoint for tool discovery and an instruction endpoint that can plan or carry out a task, alongside normal REST CRUD, filtering, comments and stats.</p>
-          <p class="tags"><span>Node.js</span><span>Express</span><span>JavaScript</span></p>
-          <p class="row__links"><a href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-medlab">
-      <summary class="row__head">
-        <span class="row__num">06</span>
-        <span class="row__title">Medlab Enterprises</span>
-        <span class="row__meta">Shipped · internship</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">The distributor website I built during my internship: product pages for the AOSYS line, built without a framework so it stays fast on the phones their customers use and easy for the business to keep running.</p>
-          <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-          <p class="row__links"><a href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Live site</a><a href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener">Code on GitHub</a></p>
-        </div>
-        <figure class="row__shot"><img src="assets/shots/medlab.jpg" alt="The Medlab Enterprises website" width="1200" height="750" loading="lazy" decoding="async"></figure>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-voter">
-      <summary class="row__head">
-        <span class="row__num">07</span>
-        <span class="row__title">Panchayath voter lookup</span>
-        <span class="row__meta">TypeScript · real administrative data</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">A TypeScript web app for looking up residents and booth-level voter counts for Pallichal Panchayat, built around fast search over real administrative data.</p>
-          <p class="tags"><span>TypeScript</span><span>Next.js</span><span>CSS</span></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-resume">
-      <summary class="row__head">
-        <span class="row__num">08</span>
-        <span class="row__title">AI resume analyzer</span>
-        <span class="row__meta">Browser only · no backend</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">Reads a CV in the browser and returns structured feedback for a job: a score and concrete suggestions rather than a keyword count. Plain HTML, CSS and JavaScript.</p>
-          <p class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
-        </div>
-      </div>
-    </details>
-
-    <details class="row" name="work" id="work-zsi">
-      <summary class="row__head">
-        <span class="row__num">09</span>
-        <span class="row__title">ZSI field app</span>
-        <span class="row__meta">Flutter · private</span>
-        <span class="row__plus" aria-hidden="true"></span>
-      </summary>
-      <div class="row__body">
-        <div class="row__text">
-          <p class="row__lede">A Flutter app for the Zoological Survey of India’s zoology department: structured field data collection and management on mobile.</p>
-          <p class="tags"><span>Flutter</span><span>Dart</span></p>
-        </div>
-      </div>
-    </details>
-
+  <p class="lede">I build <span class="pen pen--under">web systems<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7.5c9-4.5 17 3.5 26 .2s17-5 26-.4 17 4 26 .2 12-3 18-2"/></svg></span>, and models I try hard to <span class="pen pen--ring">break<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 7C40 1 8 6 4.5 23c-3 15 26 22.5 52 21.5S97 36 96 22.5 74 3.5 44 4.5"/></svg></span>.</p>
+  <p class="sub">B.Tech AI &amp; ML student at Chinmaya Vishwa Vidyapeeth, class of 2027. I like work that leaves the laptop: a distributor’s website, a panchayat’s voter lookup, an app for field biologists.</p>
+  <div class="actions">
+    <a class="btn" id="copy-email" href="mailto:hmk94302@gmail.com" data-email="hmk94302@gmail.com">
+      <svg class="ico ico--copy"><use href="#i-copy"/></svg><svg class="ico ico--done"><use href="#i-check"/></svg><span class="btn__label">Email me</span>
+    </a>
+    <p class="status"><i aria-hidden="true"></i>Open to internships and junior roles</p>
   </div>
 </section>
 
-<!-- ───────────────────────────────────────── (02) experience -->
-<section class="sec" id="experience">
-  <header class="sec__head">
-    <p class="sec__num">(02) Experience</p>
-    <h2 class="sec__title">Where I’ve worked</h2>
-  </header>
-  <ol class="jobs">
-    <li class="job">
-      <div class="job__who">
-        <h3 class="job__role">Web developer, intern</h3>
-        <p class="job__org">Medlab Enterprises</p>
-      </div>
-      <div class="job__what">
+<!-- ───────────────────────────────────────── experience -->
+<section class="sec" id="experience" aria-labelledby="h-experience">
+  <h2 class="sec__title" id="h-experience">Experience</h2>
+  <div class="list">
+    <details class="item" name="jobs" id="job-medlab">
+      <summary class="item__head">
+        <span class="tile tile--mono" aria-hidden="true">M</span>
+        <span class="item__what"><span class="item__title">Web developer, intern</span><span class="item__sub">Medlab Enterprises</span></span>
+        <span class="item__when">Internship</span>
+        <svg class="ico item__plus" aria-hidden="true"><use href="#i-plus"/></svg>
+      </summary>
+      <div class="item__body">
         <p>Built and shipped the distributor website for their AOSYS product line: a real business site with real users, not a course exercise. Hand-written HTML, CSS and JavaScript, built to load fast on the phones their customers use.</p>
         <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></p>
+        <p class="links"><a href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Live site<svg class="ico"><use href="#i-arrow"/></svg></a></p>
       </div>
-    </li>
-    <li class="job" id="job-nielit">
-      <div class="job__who">
-        <h3 class="job__role">Web development (Django), intern</h3>
-        <p class="job__org">NIELIT Kozhikode · May 2025</p>
-      </div>
-      <div class="job__what">
-        <ul class="job__points">
+    </details>
+    <details class="item" name="jobs" id="job-nielit">
+      <summary class="item__head">
+        <span class="tile tile--mono" aria-hidden="true">N</span>
+        <span class="item__what"><span class="item__title">Web development (Django), intern</span><span class="item__sub">NIELIT Kozhikode</span></span>
+        <span class="item__when">May 2025</span>
+        <svg class="ico item__plus" aria-hidden="true"><use href="#i-plus"/></svg>
+      </summary>
+      <div class="item__body">
+        <ul class="points">
           <li>Developed and deployed Django web applications, <b>improving response times by 30%</b>.</li>
           <li>Implemented and compared optimisation algorithms, <b>Adam</b> and <b>SGD</b>, to improve model convergence.</li>
           <li>Refactored backend logic for scalability, cutting query overhead.</li>
         </ul>
         <p class="tags"><span>Python</span><span>Django</span><span>scikit-learn</span><span>pandas</span></p>
       </div>
-    </li>
-  </ol>
-</section>
-
-<!-- ───────────────────────────────────────── (03) about -->
-<section class="sec" id="about">
-  <header class="sec__head">
-    <p class="sec__num">(03) About</p>
-    <h2 class="sec__title">About</h2>
-  </header>
-  <div class="about">
-    <p class="about__lede">I build web systems, and models I try hard to break before anyone else gets the chance. I like work that leaves the laptop: a distributor’s website, a panchayat’s voter lookup, an app for field biologists.</p>
-    <div class="about__side">
-      <p class="chip-pair"><span class="chip-pair__red">2027</span><span class="chip-pair__text">B.Tech AI &amp; ML<br>Chinmaya Vishwa Vidyapeeth</span></p>
-      <p>On the web I write Express and TypeScript, Django and Flask, and plain HTML, CSS and JavaScript when that is all a page needs. On the model side it’s PyTorch and scikit-learn, and the habit of checking a result the fair way before I believe it.</p>
-      <p>Away from the screen: handball, football and throwball, swimming and cycling, and a steady reading habit.</p>
-    </div>
+    </details>
   </div>
 </section>
 
-<!-- ───────────────────────────────────────── (04) stack -->
-<section class="sec" id="stack">
-  <header class="sec__head">
-    <p class="sec__num">(04) Stack</p>
-    <h2 class="sec__title">The stack</h2>
-    <p class="sec__sub">Tap a skill to see the work that uses it. Bigger names are used in more of it.</p>
-  </header>
+<!-- ───────────────────────────────────────── projects -->
+<section class="sec" id="work" aria-labelledby="h-work">
+  <div class="sec__head">
+    <h2 class="sec__title" id="h-work">Projects</h2>
+    <a class="more" href="https://github.com/Harigovind777?tab=repositories" target="_blank" rel="noopener">More on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+
+  <h3 class="group">Machine learning</h3>
+  <div class="grid">
+
+    <article class="proj" id="work-wildid">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-fish"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">WildID</button></h4>
+        <p class="proj__desc">Names CITES-protected marine species from a photo, and keeps working when the network drops.</p>
+      </div>
+      <p class="proj__links"><a class="ico-link" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener" aria-label="WildID code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
+      <div class="proj__more">
+        <p class="proj__meta">Team project · Zoological Survey of India</p>
+        <p>A Flutter app that identifies CITES-protected marine species from a photo, backed by an ensemble of three PyTorch classifiers. Built for field use, so it degrades gracefully: when the network drops it falls back to a bundled on-device model instead of failing.</p>
+        <ul class="metrics">
+          <li><b>66</b><span>CITES-protected species</span></li>
+          <li><b>98.47%</b><span>reported top-1 accuracy</span></li>
+          <li><b>50–400 ms</b><span>per prediction</span></li>
+          <li><b>3</b><span>models in the ensemble</span></li>
+        </ul>
+        <p class="note">EfficientNet-B0 is the primary classifier, with ResNet-50 and MobileNet-V3 combined by weighted voting for robustness. Flask serves the models; the app caches for offline use.</p>
+        <p class="tags"><span>Flutter</span><span>Dart</span><span>PyTorch</span><span>Flask</span><span>Python</span></p>
+        <p class="links"><a href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-scaffold">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-scaffold"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Bone scaffold lab</button></h4>
+        <p class="proj__desc">My thesis: predicts how 3D-printed bone scaffolds hold up, then designs new ones backwards from a target.</p>
+      </div>
+      <p class="proj__links"><span class="ico-link is-off" title="Private: it’s my thesis"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only">Private</span></span></p>
+      <div class="proj__more">
+        <p class="proj__meta">Thesis · prediction and inverse design</p>
+        <p>Predicts how 3D-printed biopolymer bone scaffolds behave, both how strong they are and how they break down in the body, then runs the model backwards to propose a scaffold worth printing. No public dataset covered both, so I built one: my own finite-element simulations, fused with measurements collected from published papers.</p>
+        <ul class="metrics">
+          <li><b>1,864</b><span>simulated specimens</span></li>
+          <li><b>18</b><span>scaffold architectures</span></li>
+          <li><b>63</b><span>measured results from 12 papers</span></li>
+          <li><b>R² 0.83</b><span>fusing cheap runs with only four high-fidelity ones</span></li>
+        </ul>
+        <p class="note">The finding I trust most is a correction. Random cross-validation scored the simulations at R² 0.977; holding out whole architectures dropped it to 0.548. On published printability data, random splits claimed 0.747 accuracy, but grouped by publication it fell to 0.593, against a 0.555 majority-class baseline. The project reports the grouped numbers.</p>
+        <p class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>Voxel FEM</span><span>Co-kriging</span><span>WebGL</span></p>
+        <p class="links"><span class="locked">Private: it’s my thesis. Happy to walk through the code and results.</span></p>
+        <figure class="shot"><img src="assets/shots/scaffold.jpg" alt="The Bone Scaffold Lab web app: a 3D gyroid scaffold in the middle, design controls on the left, predicted properties on the right" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+
+  </div>
+
+  <h3 class="group">Web and apps</h3>
+  <div class="grid">
+
+    <article class="proj" id="work-pictalog">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-catalog"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Pictalog</button><span class="flag">In progress</span></h4>
+        <p class="proj__desc">Turns any product list, even a photo of a printed price list, into a catalog with a photo for every item.</p>
+      </div>
+      <p class="proj__links"><a class="ico-link" href="https://github.com/Harigovind777/pictalog" target="_blank" rel="noopener" aria-label="Pictalog code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
+      <div class="proj__more">
+        <p class="proj__meta">In progress · AI product catalogs</p>
+        <p>Turns any product list (a spreadsheet, CSV, Word file, PDF, or a photo of a printed price list) into a shareable catalog with a realistic photo for every product and every size or colour.</p>
+        <p class="note">A FastAPI server and a React app, with a Mac acting as the “image helper”: it takes jobs from the server and makes the product photos with a local image model (FLUX.2 Klein through Ollama), so there is no per-image bill.</p>
+        <p class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>TypeScript</span><span>Ollama</span></p>
+        <p class="links"><a href="https://github.com/Harigovind777/pictalog" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-glasslock">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-glass"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">GlassLock</button></h4>
+        <p class="proj__desc">Locks a Mac from an iPhone, from anywhere, without stopping anything that is running.</p>
+      </div>
+      <p class="proj__links"><a class="ico-link" href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener" aria-label="GlassLock code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
+      <div class="proj__more">
+        <p class="proj__meta">macOS · lock your Mac from your iPhone</p>
+        <p>Lock a Mac from an iPhone, from anywhere, without stopping anything that is running. The screen turns to frosted glass: you can see it is alive, but nothing is readable and no keys or clicks get through. Only Touch ID or the Mac’s password unlocks it.</p>
+        <p class="note">A Swift menu-bar app that starts at login, driven by an iPhone Shortcut that works over mobile data.</p>
+        <p class="tags"><span>Swift</span><span>macOS</span><span>Shortcuts</span></p>
+        <p class="links"><a href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-agentapi">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-agent"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Agent-ready task API</button></h4>
+        <p class="proj__desc">A task API that AI agents can discover and drive, with plain REST alongside for people.</p>
+      </div>
+      <p class="proj__links"><a class="ico-link" href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener" aria-label="Agent-ready task API code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
+      <div class="proj__more">
+        <p class="proj__meta">Node.js · for humans and AI agents</p>
+        <p>An Express task API built to be driven by AI agents as well as people. It exposes a manifest endpoint for tool discovery and an instruction endpoint that can plan or carry out a task, alongside normal REST CRUD, filtering, comments and stats.</p>
+        <p class="tags"><span>Node.js</span><span>Express</span><span>JavaScript</span></p>
+        <p class="links"><a href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-medlab">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-med"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Medlab Enterprises</button></h4>
+        <p class="proj__desc">The distributor website I built and shipped during my internship, with no framework.</p>
+      </div>
+      <p class="proj__links"><a class="ico-link" href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener" aria-label="Medlab Enterprises live site"><svg class="ico"><use href="#i-globe"/></svg></a><a class="ico-link" href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener" aria-label="Medlab Enterprises code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
+      <div class="proj__more">
+        <p class="proj__meta">Shipped · internship</p>
+        <p>The distributor website I built during my internship: product pages for the AOSYS line, built without a framework so it stays fast on the phones their customers use and easy for the business to keep running.</p>
+        <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
+        <p class="links"><a href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Live site<svg class="ico"><use href="#i-arrow"/></svg></a><a href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
+        <figure class="shot"><img src="assets/shots/medlab.jpg" alt="The Medlab Enterprises website" width="1200" height="750" loading="lazy" decoding="async"></figure>
+      </div>
+    </article>
+
+    <article class="proj" id="work-voter">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-ballot"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Panchayath voter lookup</button></h4>
+        <p class="proj__desc">Fast search over residents and booth-level voter counts for Pallichal Panchayat.</p>
+      </div>
+      <p class="proj__links"></p>
+      <div class="proj__more">
+        <p class="proj__meta">TypeScript · real administrative data</p>
+        <p>A TypeScript web app for looking up residents and booth-level voter counts for Pallichal Panchayat, built around fast search over real administrative data.</p>
+        <p class="tags"><span>TypeScript</span><span>Next.js</span><span>CSS</span></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-resume">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-doc"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">AI resume analyzer</button></h4>
+        <p class="proj__desc">Reads a CV in the browser and scores it against a job, with concrete suggestions.</p>
+      </div>
+      <p class="proj__links"></p>
+      <div class="proj__more">
+        <p class="proj__meta">Browser only · no backend</p>
+        <p>Reads a CV in the browser and returns structured feedback for a job: a score and concrete suggestions rather than a keyword count. Plain HTML, CSS and JavaScript.</p>
+        <p class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
+      </div>
+    </article>
+
+    <article class="proj" id="work-zsi">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-leaf"/></svg></span>
+      <div class="proj__main">
+        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">ZSI field app</button></h4>
+        <p class="proj__desc">Field data collection on mobile for the Zoological Survey of India’s zoology department.</p>
+      </div>
+      <p class="proj__links"><span class="ico-link is-off" title="Private"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only">Private</span></span></p>
+      <div class="proj__more">
+        <p class="proj__meta">Flutter · private</p>
+        <p>A Flutter app for the Zoological Survey of India’s zoology department: structured field data collection and management on mobile.</p>
+        <p class="tags"><span>Flutter</span><span>Dart</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ───────────────────────────────────────── github -->
+<section class="sec" id="github" aria-labelledby="h-github">
+  <div class="sec__head">
+    <h2 class="sec__title" id="h-github">On GitHub</h2>
+    <a class="more more--mono" href="https://github.com/Harigovind777" target="_blank" rel="noopener">@Harigovind777<svg class="ico"><use href="#i-arrow"/></svg></a>
+  </div>
+  <!-- contributions:start (generated by assets/build_contributions.py) -->
+  <p class="cal__total"><b>283</b> contributions in the last year</p>
+  <div class="cal" role="img" aria-label="Contribution calendar: 283 contributions from 14 Dec 2025 to 17 Dec 2026">
+    <div class="cal__scroll">
+      <div class="cal__grid" style="--weeks:53">
+        <div class="cal__months" aria-hidden="true"><span style="grid-column:1">Dec</span><span style="grid-column:4">Jan</span><span style="grid-column:8">Feb</span><span style="grid-column:12">Mar</span><span style="grid-column:17">Apr</span><span style="grid-column:21">May</span><span style="grid-column:26">Jun</span><span style="grid-column:30">Jul</span><span style="grid-column:34">Aug</span><span style="grid-column:39">Sep</span><span style="grid-column:43">Oct</span><span style="grid-column:47">Nov</span><span style="grid-column:52">Dec</span></div>
+        <div class="cal__days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+        <div class="cal__cells"><i class="c c0" title="No contributions on Sun 14 Dec 2025"></i><i class="c c0" title="No contributions on Mon 15 Dec 2025"></i><i class="c c0" title="No contributions on Tue 16 Dec 2025"></i><i class="c c0" title="No contributions on Wed 17 Dec 2025"></i><i class="c c0" title="No contributions on Thu 18 Dec 2025"></i><i class="c c0" title="No contributions on Fri 19 Dec 2025"></i><i class="c c0" title="No contributions on Sat 20 Dec 2025"></i><i class="c c0" title="No contributions on Sun 21 Dec 2025"></i><i class="c c0" title="No contributions on Mon 22 Dec 2025"></i><i class="c c0" title="No contributions on Tue 23 Dec 2025"></i><i class="c c0" title="No contributions on Wed 24 Dec 2025"></i><i class="c c0" title="No contributions on Thu 25 Dec 2025"></i><i class="c c0" title="No contributions on Fri 26 Dec 2025"></i><i class="c c0" title="No contributions on Sat 27 Dec 2025"></i><i class="c c0" title="No contributions on Sun 28 Dec 2025"></i><i class="c c0" title="No contributions on Mon 29 Dec 2025"></i><i class="c c0" title="No contributions on Tue 30 Dec 2025"></i><i class="c c0" title="No contributions on Wed 31 Dec 2025"></i><i class="c c0" title="No contributions on Thu 1 Jan 2026"></i><i class="c c0" title="No contributions on Fri 2 Jan 2026"></i><i class="c c0" title="No contributions on Sat 3 Jan 2026"></i><i class="c c0" title="No contributions on Sun 4 Jan 2026"></i><i class="c c0" title="No contributions on Mon 5 Jan 2026"></i><i class="c c0" title="No contributions on Tue 6 Jan 2026"></i><i class="c c0" title="No contributions on Wed 7 Jan 2026"></i><i class="c c0" title="No contributions on Thu 8 Jan 2026"></i><i class="c c0" title="No contributions on Fri 9 Jan 2026"></i><i class="c c0" title="No contributions on Sat 10 Jan 2026"></i><i class="c c0" title="No contributions on Sun 11 Jan 2026"></i><i class="c c0" title="No contributions on Mon 12 Jan 2026"></i><i class="c c0" title="No contributions on Tue 13 Jan 2026"></i><i class="c c0" title="No contributions on Wed 14 Jan 2026"></i><i class="c c0" title="No contributions on Thu 15 Jan 2026"></i><i class="c c0" title="No contributions on Fri 16 Jan 2026"></i><i class="c c0" title="No contributions on Sat 17 Jan 2026"></i><i class="c c0" title="No contributions on Sun 18 Jan 2026"></i><i class="c c0" title="No contributions on Mon 19 Jan 2026"></i><i class="c c0" title="No contributions on Tue 20 Jan 2026"></i><i class="c c0" title="No contributions on Wed 21 Jan 2026"></i><i class="c c0" title="No contributions on Thu 22 Jan 2026"></i><i class="c c0" title="No contributions on Fri 23 Jan 2026"></i><i class="c c0" title="No contributions on Sat 24 Jan 2026"></i><i class="c c0" title="No contributions on Sun 25 Jan 2026"></i><i class="c c0" title="No contributions on Mon 26 Jan 2026"></i><i class="c c0" title="No contributions on Tue 27 Jan 2026"></i><i class="c c0" title="No contributions on Wed 28 Jan 2026"></i><i class="c c0" title="No contributions on Thu 29 Jan 2026"></i><i class="c c0" title="No contributions on Fri 30 Jan 2026"></i><i class="c c0" title="No contributions on Sat 31 Jan 2026"></i><i class="c c0" title="No contributions on Sun 1 Feb 2026"></i><i class="c c0" title="No contributions on Mon 2 Feb 2026"></i><i class="c c0" title="No contributions on Tue 3 Feb 2026"></i><i class="c c0" title="No contributions on Wed 4 Feb 2026"></i><i class="c c0" title="No contributions on Thu 5 Feb 2026"></i><i class="c c0" title="No contributions on Fri 6 Feb 2026"></i><i class="c c0" title="No contributions on Sat 7 Feb 2026"></i><i class="c c0" title="No contributions on Sun 8 Feb 2026"></i><i class="c c0" title="No contributions on Mon 9 Feb 2026"></i><i class="c c0" title="No contributions on Tue 10 Feb 2026"></i><i class="c c0" title="No contributions on Wed 11 Feb 2026"></i><i class="c c0" title="No contributions on Thu 12 Feb 2026"></i><i class="c c0" title="No contributions on Fri 13 Feb 2026"></i><i class="c c0" title="No contributions on Sat 14 Feb 2026"></i><i class="c c0" title="No contributions on Sun 15 Feb 2026"></i><i class="c c0" title="No contributions on Mon 16 Feb 2026"></i><i class="c c0" title="No contributions on Tue 17 Feb 2026"></i><i class="c c0" title="No contributions on Wed 18 Feb 2026"></i><i class="c c0" title="No contributions on Thu 19 Feb 2026"></i><i class="c c0" title="No contributions on Fri 20 Feb 2026"></i><i class="c c0" title="No contributions on Sat 21 Feb 2026"></i><i class="c c0" title="No contributions on Sun 22 Feb 2026"></i><i class="c c0" title="No contributions on Mon 23 Feb 2026"></i><i class="c c0" title="No contributions on Tue 24 Feb 2026"></i><i class="c c0" title="No contributions on Wed 25 Feb 2026"></i><i class="c c0" title="No contributions on Thu 26 Feb 2026"></i><i class="c c0" title="No contributions on Fri 27 Feb 2026"></i><i class="c c0" title="No contributions on Sat 28 Feb 2026"></i><i class="c c0" title="No contributions on Sun 1 Mar 2026"></i><i class="c c0" title="No contributions on Mon 2 Mar 2026"></i><i class="c c0" title="No contributions on Tue 3 Mar 2026"></i><i class="c c0" title="No contributions on Wed 4 Mar 2026"></i><i class="c c0" title="No contributions on Thu 5 Mar 2026"></i><i class="c c0" title="No contributions on Fri 6 Mar 2026"></i><i class="c c0" title="No contributions on Sat 7 Mar 2026"></i><i class="c c0" title="No contributions on Sun 8 Mar 2026"></i><i class="c c0" title="No contributions on Mon 9 Mar 2026"></i><i class="c c0" title="No contributions on Tue 10 Mar 2026"></i><i class="c c0" title="No contributions on Wed 11 Mar 2026"></i><i class="c c0" title="No contributions on Thu 12 Mar 2026"></i><i class="c c0" title="No contributions on Fri 13 Mar 2026"></i><i class="c c0" title="No contributions on Sat 14 Mar 2026"></i><i class="c c0" title="No contributions on Sun 15 Mar 2026"></i><i class="c c0" title="No contributions on Mon 16 Mar 2026"></i><i class="c c0" title="No contributions on Tue 17 Mar 2026"></i><i class="c c0" title="No contributions on Wed 18 Mar 2026"></i><i class="c c0" title="No contributions on Thu 19 Mar 2026"></i><i class="c c0" title="No contributions on Fri 20 Mar 2026"></i><i class="c c0" title="No contributions on Sat 21 Mar 2026"></i><i class="c c0" title="No contributions on Sun 22 Mar 2026"></i><i class="c c0" title="No contributions on Mon 23 Mar 2026"></i><i class="c c0" title="No contributions on Tue 24 Mar 2026"></i><i class="c c1" title="1 contribution on Wed 25 Mar 2026"></i><i class="c c0" title="No contributions on Thu 26 Mar 2026"></i><i class="c c0" title="No contributions on Fri 27 Mar 2026"></i><i class="c c0" title="No contributions on Sat 28 Mar 2026"></i><i class="c c2" title="9 contributions on Sun 29 Mar 2026"></i><i class="c c0" title="No contributions on Mon 30 Mar 2026"></i><i class="c c0" title="No contributions on Tue 31 Mar 2026"></i><i class="c c0" title="No contributions on Wed 1 Apr 2026"></i><i class="c c0" title="No contributions on Thu 2 Apr 2026"></i><i class="c c0" title="No contributions on Fri 3 Apr 2026"></i><i class="c c0" title="No contributions on Sat 4 Apr 2026"></i><i class="c c0" title="No contributions on Sun 5 Apr 2026"></i><i class="c c0" title="No contributions on Mon 6 Apr 2026"></i><i class="c c0" title="No contributions on Tue 7 Apr 2026"></i><i class="c c0" title="No contributions on Wed 8 Apr 2026"></i><i class="c c0" title="No contributions on Thu 9 Apr 2026"></i><i class="c c0" title="No contributions on Fri 10 Apr 2026"></i><i class="c c0" title="No contributions on Sat 11 Apr 2026"></i><i class="c c0" title="No contributions on Sun 12 Apr 2026"></i><i class="c c0" title="No contributions on Mon 13 Apr 2026"></i><i class="c c0" title="No contributions on Tue 14 Apr 2026"></i><i class="c c0" title="No contributions on Wed 15 Apr 2026"></i><i class="c c0" title="No contributions on Thu 16 Apr 2026"></i><i class="c c0" title="No contributions on Fri 17 Apr 2026"></i><i class="c c0" title="No contributions on Sat 18 Apr 2026"></i><i class="c c0" title="No contributions on Sun 19 Apr 2026"></i><i class="c c0" title="No contributions on Mon 20 Apr 2026"></i><i class="c c0" title="No contributions on Tue 21 Apr 2026"></i><i class="c c0" title="No contributions on Wed 22 Apr 2026"></i><i class="c c0" title="No contributions on Thu 23 Apr 2026"></i><i class="c c0" title="No contributions on Fri 24 Apr 2026"></i><i class="c c0" title="No contributions on Sat 25 Apr 2026"></i><i class="c c0" title="No contributions on Sun 26 Apr 2026"></i><i class="c c0" title="No contributions on Mon 27 Apr 2026"></i><i class="c c0" title="No contributions on Tue 28 Apr 2026"></i><i class="c c0" title="No contributions on Wed 29 Apr 2026"></i><i class="c c0" title="No contributions on Thu 30 Apr 2026"></i><i class="c c0" title="No contributions on Fri 1 May 2026"></i><i class="c c0" title="No contributions on Sat 2 May 2026"></i><i class="c c0" title="No contributions on Sun 3 May 2026"></i><i class="c c0" title="No contributions on Mon 4 May 2026"></i><i class="c c0" title="No contributions on Tue 5 May 2026"></i><i class="c c0" title="No contributions on Wed 6 May 2026"></i><i class="c c0" title="No contributions on Thu 7 May 2026"></i><i class="c c0" title="No contributions on Fri 8 May 2026"></i><i class="c c0" title="No contributions on Sat 9 May 2026"></i><i class="c c0" title="No contributions on Sun 10 May 2026"></i><i class="c c0" title="No contributions on Mon 11 May 2026"></i><i class="c c0" title="No contributions on Tue 12 May 2026"></i><i class="c c0" title="No contributions on Wed 13 May 2026"></i><i class="c c0" title="No contributions on Thu 14 May 2026"></i><i class="c c0" title="No contributions on Fri 15 May 2026"></i><i class="c c0" title="No contributions on Sat 16 May 2026"></i><i class="c c0" title="No contributions on Sun 17 May 2026"></i><i class="c c0" title="No contributions on Mon 18 May 2026"></i><i class="c c0" title="No contributions on Tue 19 May 2026"></i><i class="c c0" title="No contributions on Wed 20 May 2026"></i><i class="c c0" title="No contributions on Thu 21 May 2026"></i><i class="c c0" title="No contributions on Fri 22 May 2026"></i><i class="c c0" title="No contributions on Sat 23 May 2026"></i><i class="c c0" title="No contributions on Sun 24 May 2026"></i><i class="c c0" title="No contributions on Mon 25 May 2026"></i><i class="c c0" title="No contributions on Tue 26 May 2026"></i><i class="c c0" title="No contributions on Wed 27 May 2026"></i><i class="c c0" title="No contributions on Thu 28 May 2026"></i><i class="c c0" title="No contributions on Fri 29 May 2026"></i><i class="c c0" title="No contributions on Sat 30 May 2026"></i><i class="c c0" title="No contributions on Sun 31 May 2026"></i><i class="c c0" title="No contributions on Mon 1 Jun 2026"></i><i class="c c0" title="No contributions on Tue 2 Jun 2026"></i><i class="c c0" title="No contributions on Wed 3 Jun 2026"></i><i class="c c1" title="2 contributions on Thu 4 Jun 2026"></i><i class="c c0" title="No contributions on Fri 5 Jun 2026"></i><i class="c c0" title="No contributions on Sat 6 Jun 2026"></i><i class="c c0" title="No contributions on Sun 7 Jun 2026"></i><i class="c c0" title="No contributions on Mon 8 Jun 2026"></i><i class="c c0" title="No contributions on Tue 9 Jun 2026"></i><i class="c c0" title="No contributions on Wed 10 Jun 2026"></i><i class="c c0" title="No contributions on Thu 11 Jun 2026"></i><i class="c c0" title="No contributions on Fri 12 Jun 2026"></i><i class="c c0" title="No contributions on Sat 13 Jun 2026"></i><i class="c c0" title="No contributions on Sun 14 Jun 2026"></i><i class="c c0" title="No contributions on Mon 15 Jun 2026"></i><i class="c c0" title="No contributions on Tue 16 Jun 2026"></i><i class="c c0" title="No contributions on Wed 17 Jun 2026"></i><i class="c c0" title="No contributions on Thu 18 Jun 2026"></i><i class="c c0" title="No contributions on Fri 19 Jun 2026"></i><i class="c c0" title="No contributions on Sat 20 Jun 2026"></i><i class="c c0" title="No contributions on Sun 21 Jun 2026"></i><i class="c c0" title="No contributions on Mon 22 Jun 2026"></i><i class="c c0" title="No contributions on Tue 23 Jun 2026"></i><i class="c c0" title="No contributions on Wed 24 Jun 2026"></i><i class="c c0" title="No contributions on Thu 25 Jun 2026"></i><i class="c c0" title="No contributions on Fri 26 Jun 2026"></i><i class="c c0" title="No contributions on Sat 27 Jun 2026"></i><i class="c c0" title="No contributions on Sun 28 Jun 2026"></i><i class="c c0" title="No contributions on Mon 29 Jun 2026"></i><i class="c c0" title="No contributions on Tue 30 Jun 2026"></i><i class="c c0" title="No contributions on Wed 1 Jul 2026"></i><i class="c c0" title="No contributions on Thu 2 Jul 2026"></i><i class="c c0" title="No contributions on Fri 3 Jul 2026"></i><i class="c c0" title="No contributions on Sat 4 Jul 2026"></i><i class="c c0" title="No contributions on Sun 5 Jul 2026"></i><i class="c c0" title="No contributions on Mon 6 Jul 2026"></i><i class="c c0" title="No contributions on Tue 7 Jul 2026"></i><i class="c c0" title="No contributions on Wed 8 Jul 2026"></i><i class="c c0" title="No contributions on Thu 9 Jul 2026"></i><i class="c c0" title="No contributions on Fri 10 Jul 2026"></i><i class="c c0" title="No contributions on Sat 11 Jul 2026"></i><i class="c c0" title="No contributions on Sun 12 Jul 2026"></i><i class="c c0" title="No contributions on Mon 13 Jul 2026"></i><i class="c c0" title="No contributions on Tue 14 Jul 2026"></i><i class="c c0" title="No contributions on Wed 15 Jul 2026"></i><i class="c c0" title="No contributions on Thu 16 Jul 2026"></i><i class="c c0" title="No contributions on Fri 17 Jul 2026"></i><i class="c c0" title="No contributions on Sat 18 Jul 2026"></i><i class="c c0" title="No contributions on Sun 19 Jul 2026"></i><i class="c c0" title="No contributions on Mon 20 Jul 2026"></i><i class="c c0" title="No contributions on Tue 21 Jul 2026"></i><i class="c c0" title="No contributions on Wed 22 Jul 2026"></i><i class="c c0" title="No contributions on Thu 23 Jul 2026"></i><i class="c c0" title="No contributions on Fri 24 Jul 2026"></i><i class="c c0" title="No contributions on Sat 25 Jul 2026"></i><i class="c c0" title="No contributions on Sun 26 Jul 2026"></i><i class="c c0" title="No contributions on Mon 27 Jul 2026"></i><i class="c c0" title="No contributions on Tue 28 Jul 2026"></i><i class="c c0" title="No contributions on Wed 29 Jul 2026"></i><i class="c c0" title="No contributions on Thu 30 Jul 2026"></i><i class="c c1" title="2 contributions on Fri 31 Jul 2026"></i><i class="c c0" title="No contributions on Sat 1 Aug 2026"></i><i class="c c0" title="No contributions on Sun 2 Aug 2026"></i><i class="c c0" title="No contributions on Mon 3 Aug 2026"></i><i class="c c0" title="No contributions on Tue 4 Aug 2026"></i><i class="c c0" title="No contributions on Wed 5 Aug 2026"></i><i class="c c0" title="No contributions on Thu 6 Aug 2026"></i><i class="c c0" title="No contributions on Fri 7 Aug 2026"></i><i class="c c0" title="No contributions on Sat 8 Aug 2026"></i><i class="c c0" title="No contributions on Sun 9 Aug 2026"></i><i class="c c0" title="No contributions on Mon 10 Aug 2026"></i><i class="c c0" title="No contributions on Tue 11 Aug 2026"></i><i class="c c0" title="No contributions on Wed 12 Aug 2026"></i><i class="c c0" title="No contributions on Thu 13 Aug 2026"></i><i class="c c0" title="No contributions on Fri 14 Aug 2026"></i><i class="c c1" title="1 contribution on Sat 15 Aug 2026"></i><i class="c c1" title="2 contributions on Sun 16 Aug 2026"></i><i class="c c0" title="No contributions on Mon 17 Aug 2026"></i><i class="c c0" title="No contributions on Tue 18 Aug 2026"></i><i class="c c0" title="No contributions on Wed 19 Aug 2026"></i><i class="c c0" title="No contributions on Thu 20 Aug 2026"></i><i class="c c0" title="No contributions on Fri 21 Aug 2026"></i><i class="c c0" title="No contributions on Sat 22 Aug 2026"></i><i class="c c0" title="No contributions on Sun 23 Aug 2026"></i><i class="c c3" title="12 contributions on Mon 24 Aug 2026"></i><i class="c c0" title="No contributions on Tue 25 Aug 2026"></i><i class="c c0" title="No contributions on Wed 26 Aug 2026"></i><i class="c c1" title="1 contribution on Thu 27 Aug 2026"></i><i class="c c0" title="No contributions on Fri 28 Aug 2026"></i><i class="c c0" title="No contributions on Sat 29 Aug 2026"></i><i class="c c0" title="No contributions on Sun 30 Aug 2026"></i><i class="c c0" title="No contributions on Mon 31 Aug 2026"></i><i class="c c3" title="12 contributions on Tue 1 Sep 2026"></i><i class="c c0" title="No contributions on Wed 2 Sep 2026"></i><i class="c c0" title="No contributions on Thu 3 Sep 2026"></i><i class="c c0" title="No contributions on Fri 4 Sep 2026"></i><i class="c c0" title="No contributions on Sat 5 Sep 2026"></i><i class="c c0" title="No contributions on Sun 6 Sep 2026"></i><i class="c c0" title="No contributions on Mon 7 Sep 2026"></i><i class="c c0" title="No contributions on Tue 8 Sep 2026"></i><i class="c c0" title="No contributions on Wed 9 Sep 2026"></i><i class="c c0" title="No contributions on Thu 10 Sep 2026"></i><i class="c c0" title="No contributions on Fri 11 Sep 2026"></i><i class="c c0" title="No contributions on Sat 12 Sep 2026"></i><i class="c c2" title="7 contributions on Sun 13 Sep 2026"></i><i class="c c0" title="No contributions on Mon 14 Sep 2026"></i><i class="c c1" title="3 contributions on Tue 15 Sep 2026"></i><i class="c c0" title="No contributions on Wed 16 Sep 2026"></i><i class="c c0" title="No contributions on Thu 17 Sep 2026"></i><i class="c c0" title="No contributions on Fri 18 Sep 2026"></i><i class="c c0" title="No contributions on Sat 19 Sep 2026"></i><i class="c c0" title="No contributions on Sun 20 Sep 2026"></i><i class="c c0" title="No contributions on Mon 21 Sep 2026"></i><i class="c c3" title="13 contributions on Tue 22 Sep 2026"></i><i class="c c1" title="1 contribution on Wed 23 Sep 2026"></i><i class="c c0" title="No contributions on Thu 24 Sep 2026"></i><i class="c c0" title="No contributions on Fri 25 Sep 2026"></i><i class="c c1" title="5 contributions on Sat 26 Sep 2026"></i><i class="c c1" title="2 contributions on Sun 27 Sep 2026"></i><i class="c c1" title="2 contributions on Mon 28 Sep 2026"></i><i class="c c0" title="No contributions on Tue 29 Sep 2026"></i><i class="c c0" title="No contributions on Wed 30 Sep 2026"></i><i class="c c0" title="No contributions on Thu 1 Oct 2026"></i><i class="c c0" title="No contributions on Fri 2 Oct 2026"></i><i class="c c0" title="No contributions on Sat 3 Oct 2026"></i><i class="c c0" title="No contributions on Sun 4 Oct 2026"></i><i class="c c4" title="37 contributions on Mon 5 Oct 2026"></i><i class="c c3" title="14 contributions on Tue 6 Oct 2026"></i><i class="c c0" title="No contributions on Wed 7 Oct 2026"></i><i class="c c0" title="No contributions on Thu 8 Oct 2026"></i><i class="c c0" title="No contributions on Fri 9 Oct 2026"></i><i class="c c0" title="No contributions on Sat 10 Oct 2026"></i><i class="c c0" title="No contributions on Sun 11 Oct 2026"></i><i class="c c0" title="No contributions on Mon 12 Oct 2026"></i><i class="c c0" title="No contributions on Tue 13 Oct 2026"></i><i class="c c1" title="2 contributions on Wed 14 Oct 2026"></i><i class="c c3" title="13 contributions on Thu 15 Oct 2026"></i><i class="c c0" title="No contributions on Fri 16 Oct 2026"></i><i class="c c4" title="23 contributions on Sat 17 Oct 2026"></i><i class="c c2" title="6 contributions on Sun 18 Oct 2026"></i><i class="c c3" title="15 contributions on Mon 19 Oct 2026"></i><i class="c c0" title="No contributions on Tue 20 Oct 2026"></i><i class="c c0" title="No contributions on Wed 21 Oct 2026"></i><i class="c c0" title="No contributions on Thu 22 Oct 2026"></i><i class="c c0" title="No contributions on Fri 23 Oct 2026"></i><i class="c c0" title="No contributions on Sat 24 Oct 2026"></i><i class="c c0" title="No contributions on Sun 25 Oct 2026"></i><i class="c c0" title="No contributions on Mon 26 Oct 2026"></i><i class="c c0" title="No contributions on Tue 27 Oct 2026"></i><i class="c c2" title="6 contributions on Wed 28 Oct 2026"></i><i class="c c0" title="No contributions on Thu 29 Oct 2026"></i><i class="c c0" title="No contributions on Fri 30 Oct 2026"></i><i class="c c0" title="No contributions on Sat 31 Oct 2026"></i><i class="c c0" title="No contributions on Sun 1 Nov 2026"></i><i class="c c0" title="No contributions on Mon 2 Nov 2026"></i><i class="c c0" title="No contributions on Tue 3 Nov 2026"></i><i class="c c1" title="3 contributions on Wed 4 Nov 2026"></i><i class="c c0" title="No contributions on Thu 5 Nov 2026"></i><i class="c c0" title="No contributions on Fri 6 Nov 2026"></i><i class="c c0" title="No contributions on Sat 7 Nov 2026"></i><i class="c c0" title="No contributions on Sun 8 Nov 2026"></i><i class="c c0" title="No contributions on Mon 9 Nov 2026"></i><i class="c c0" title="No contributions on Tue 10 Nov 2026"></i><i class="c c0" title="No contributions on Wed 11 Nov 2026"></i><i class="c c0" title="No contributions on Thu 12 Nov 2026"></i><i class="c c0" title="No contributions on Fri 13 Nov 2026"></i><i class="c c0" title="No contributions on Sat 14 Nov 2026"></i><i class="c c0" title="No contributions on Sun 15 Nov 2026"></i><i class="c c0" title="No contributions on Mon 16 Nov 2026"></i><i class="c c0" title="No contributions on Tue 17 Nov 2026"></i><i class="c c0" title="No contributions on Wed 18 Nov 2026"></i><i class="c c0" title="No contributions on Thu 19 Nov 2026"></i><i class="c c0" title="No contributions on Fri 20 Nov 2026"></i><i class="c c0" title="No contributions on Sat 21 Nov 2026"></i><i class="c c0" title="No contributions on Sun 22 Nov 2026"></i><i class="c c0" title="No contributions on Mon 23 Nov 2026"></i><i class="c c0" title="No contributions on Tue 24 Nov 2026"></i><i class="c c0" title="No contributions on Wed 25 Nov 2026"></i><i class="c c0" title="No contributions on Thu 26 Nov 2026"></i><i class="c c3" title="12 contributions on Fri 27 Nov 2026"></i><i class="c c0" title="No contributions on Sat 28 Nov 2026"></i><i class="c c0" title="No contributions on Sun 29 Nov 2026"></i><i class="c c1" title="2 contributions on Mon 30 Nov 2026"></i><i class="c c1" title="1 contribution on Tue 1 Dec 2026"></i><i class="c c4" title="22 contributions on Wed 2 Dec 2026"></i><i class="c c0" title="No contributions on Thu 3 Dec 2026"></i><i class="c c0" title="No contributions on Fri 4 Dec 2026"></i><i class="c c1" title="5 contributions on Sat 5 Dec 2026"></i><i class="c c0" title="No contributions on Sun 6 Dec 2026"></i><i class="c c4" title="17 contributions on Mon 7 Dec 2026"></i><i class="c c1" title="2 contributions on Tue 8 Dec 2026"></i><i class="c c0" title="No contributions on Wed 9 Dec 2026"></i><i class="c c1" title="2 contributions on Thu 10 Dec 2026"></i><i class="c c1" title="4 contributions on Fri 11 Dec 2026"></i><i class="c c0" title="No contributions on Sat 12 Dec 2026"></i><i class="c c4" title="19 contributions on Sun 13 Dec 2026"></i><i class="c c1" title="1 contribution on Mon 14 Dec 2026"></i><i class="c c1" title="2 contributions on Tue 15 Dec 2026"></i><i class="c c0" title="No contributions on Wed 16 Dec 2026"></i><i class="c c0" title="No contributions on Thu 17 Dec 2026"></i></div>
+      </div>
+    </div>
+    <p class="cal__key" aria-hidden="true">Less <i class="c c0"></i><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i> More</p>
+  </div>
+  <!-- contributions:end -->
+</section>
+
+<!-- ───────────────────────────────────────── stack -->
+<section class="sec" id="stack" aria-labelledby="h-stack">
+  <h2 class="sec__title" id="h-stack">Stack</h2>
+  <p class="sec__sub">Tap a skill to see the work that uses it. The number is how many.</p>
   <!-- skills:start (generated by assets/build_constellation.py) -->
   <ul class="skills" id="skills">
     <li class="skill skill--l" data-n="4"><button class="skill__name" type="button" aria-expanded="false">HTML/CSS<sup>4</sup></button>
@@ -382,99 +363,76 @@
       <p class="skill__work" id="skill-swift"><a href="#work-glasslock">GlassLock<span>project</span></a></p></li>
   </ul>
   <!-- skills:end -->
-  <p class="also">Also: finite element methods · Gaussian processes · multi-fidelity fusion · leakage-aware validation · REST API design</p>
-  <dl class="toolbelt">
-    <div><dt>Languages</dt><dd><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>Java</span><span>Dart</span><span>Swift</span><span>HTML</span><span>CSS</span></dd></div>
-    <div><dt>Frameworks</dt><dd><span>Django</span><span>Flask</span><span>FastAPI</span><span>Express</span><span>React</span><span>Tailwind CSS</span><span>Flutter</span></dd></div>
-    <div><dt>Data &amp; ML</dt><dd><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>Object detection</span></dd></div>
-    <div><dt>Databases</dt><dd><span>MySQL</span><span>SQLite</span><span>Firebase</span></dd></div>
-    <div><dt>Tools</dt><dd><span>Git &amp; GitHub</span><span>VS Code</span><span>Xcode</span><span>Android Studio</span><span>Playwright</span></dd></div>
+  <dl class="belt">
+    <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, Java, Dart, Swift, HTML, CSS</dd></div>
+    <div><dt>Frameworks</dt><dd>Django, Flask, FastAPI, Express, React, Tailwind CSS, Flutter</dd></div>
+    <div><dt>Data and ML</dt><dd>PyTorch, scikit-learn, pandas, NumPy, SciPy, object detection</dd></div>
+    <div><dt>Databases</dt><dd>MySQL, SQLite, Firebase</dd></div>
+    <div><dt>Tools</dt><dd>Git and GitHub, VS Code, Xcode, Android Studio, Playwright</dd></div>
+    <div><dt>Methods</dt><dd>Finite element methods, Gaussian processes, multi-fidelity fusion, leakage-aware validation, REST API design</dd></div>
   </dl>
 </section>
 
-<!-- ───────────────────────────────────────── (05) education -->
-<section class="sec" id="education">
-  <header class="sec__head">
-    <p class="sec__num">(05) Education</p>
-    <h2 class="sec__title">Education</h2>
-  </header>
-  <div class="edu">
-    <ol class="edu__list">
-      <li>
-        <p class="edu__when">Sept 2023 – present</p>
-        <h3>B.Tech, Artificial Intelligence &amp; Machine Learning</h3>
-        <p class="edu__where">Chinmaya Vishwa Vidyapeeth, Ernakulam</p>
-        <p class="edu__score">CGPA <b>7.9</b> / 10</p>
-      </li>
-      <li>
-        <p class="edu__when">June 2023</p>
-        <h3>HSC</h3>
-        <p class="edu__where">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram</p>
-        <p class="edu__score"><b>81%</b></p>
-      </li>
-      <li>
-        <p class="edu__when">June 2021</p>
-        <h3>SSLC</h3>
-        <p class="edu__where">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram</p>
-        <p class="edu__score"><b>89%</b></p>
-      </li>
-    </ol>
-    <div class="langs">
-      <h3 class="langs__title">Languages</h3>
-      <table class="langs__table">
-        <caption class="sr-only">Speaking, writing and reading, by language</caption>
-        <thead><tr><th scope="col">Language</th><th scope="col">Speak</th><th scope="col">Write</th><th scope="col">Read</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">English</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Malayalam</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Hindi</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Sanskrit</th><td class="no">–</td><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Tamil</th><td>Yes</td><td class="no">–</td><td class="no">–</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<!-- ───────────────────────────────────────── education -->
+<section class="sec" id="education" aria-labelledby="h-education">
+  <h2 class="sec__title" id="h-education">Education</h2>
+  <ol class="list">
+    <li class="item item--static">
+      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#i-cap"/></svg></span>
+      <span class="item__what"><span class="item__title">B.Tech, Artificial Intelligence &amp; Machine Learning</span><span class="item__sub">Chinmaya Vishwa Vidyapeeth, Ernakulam · CGPA 7.9 / 10</span></span>
+      <span class="item__when">Sept 2023 – present</span>
+    </li>
+    <li class="item item--static">
+      <span class="tile tile--mono" aria-hidden="true">12</span>
+      <span class="item__what"><span class="item__title">HSC</span><span class="item__sub">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram · 81%</span></span>
+      <span class="item__when">June 2023</span>
+    </li>
+    <li class="item item--static">
+      <span class="tile tile--mono" aria-hidden="true">10</span>
+      <span class="item__what"><span class="item__title">SSLC</span><span class="item__sub">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram · 89%</span></span>
+      <span class="item__when">June 2021</span>
+    </li>
+  </ol>
+
+  <h3 class="group">Languages</h3>
+  <ul class="pills">
+    <li>English<span>speak, read, write</span></li>
+    <li>Malayalam<span>speak, read, write</span></li>
+    <li>Hindi<span>speak, read, write</span></li>
+    <li>Sanskrit<span>read, write</span></li>
+    <li>Tamil<span>speak</span></li>
+  </ul>
+
+  <h3 class="group">Away from the screen</h3>
+  <ul class="pills">
+    <li>Handball</li><li>Football</li><li>Throwball</li><li>Swimming</li><li>Cycling</li><li>Reading</li>
+  </ul>
 </section>
 
 </main>
 
 <!-- ───────────────────────────────────────── footer -->
 <footer class="foot" id="contact">
-  <div class="foot__cols">
-    <div class="foot__col">
-      <h2 class="foot__h">Pages</h2>
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#stack">Stack</a></li>
-        <li><a href="#education">Education</a></li>
-      </ul>
-    </div>
-    <div class="foot__col">
-      <h2 class="foot__h">Contact</h2>
-      <ul>
-        <li><a href="mailto:hmk94302@gmail.com">hmk94302@gmail.com</a></li>
-        <li>Trivandrum, Kerala</li>
-        <li>Open to internships and junior roles</li>
-      </ul>
-    </div>
-    <div class="foot__col">
-      <h2 class="foot__h">Elsewhere</h2>
-      <ul>
-        <li><a href="https://github.com/Harigovind777" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </div>
-  </div>
-  <p class="foot__name" aria-hidden="true">Harigovind R</p>
-  <div class="foot__line">
-    <span>© 2026 Harigovind R</span>
-    <span>Web developer · Machine learning</span>
-    <span>Built by hand, no framework</span>
-    <span>The gyroid is computed live in your browser</span>
-  </div>
+  <p class="foot__note">That’s everything. If any of it is useful to you, write to me.</p>
+  <nav class="dock" aria-label="Contact and profiles">
+    <a href="https://github.com/Harigovind777" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
+    <a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
+    <a href="mailto:hmk94302@gmail.com" aria-label="Email hmk94302@gmail.com"><svg class="ico"><use href="#i-mail"/></svg></a>
+  </nav>
+  <p class="foot__line">© 2026 Harigovind R · Trivandrum, Kerala</p>
+  <p class="foot__small">Hand-written HTML, CSS and JavaScript. The gyroid is computed live in your browser.</p>
 </footer>
+
+</div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet__head">
+    <span class="tile" id="sheet-tile" aria-hidden="true"></span>
+    <div class="sheet__id"><h2 class="sheet__title" id="sheet-title"></h2><p class="sheet__meta" id="sheet-meta"></p></div>
+    <button class="sheet__close" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body" id="sheet-body"></div>
+</dialog>
 
 <script type="module" src="js/main.js"></script>
 </body>

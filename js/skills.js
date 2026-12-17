@@ -53,8 +53,9 @@ export function initSkills(root) {
   });
 
   // On the document: Safari doesn't focus a button when it is clicked.
+  // An Esc inside an open dialog (a project's sheet) belongs to the dialog.
   document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !open) return;
+    if (e.key !== "Escape" || !open || e.target.closest?.("dialog")) return;
     const btn = open.querySelector(".skill__name");
     close();
     btn.focus();

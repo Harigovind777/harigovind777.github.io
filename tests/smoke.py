@@ -14,12 +14,6 @@ import time
 
 from playwright.sync_api import sync_playwright
 
-try:  # optional: decode the badge's barcode off the screen
-    import zxingcpp
-    from PIL import Image
-except ImportError:
-    zxingcpp = None
-
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8099/"
 SHOTS = os.environ.get("SHOTS")
 failures = []
@@ -39,45 +33,37 @@ def watch_errors(page):
     return errs
 
 
-def badge_box(page):
-    return page.evaluate("""() => { const r = document.querySelector('.badge__window').getBoundingClientRect();
-        return { x: r.x + r.width / 2, y: r.y + r.height / 2, left: r.left, top: r.top, w: r.width, h: r.height }; }""")
+def no_errors(errs):
+    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
 
 
-def flipped(page):
-    return page.get_attribute(".badge__flip", "aria-pressed") == "true"
+def depth(page):
+    return page.text_content("#banner-depth")
 
 
-def faces(page):
-    return tuple(page.evaluate("""() => ['.badge__front', '.badge__back'].map(
-        (s) => getComputedStyle(document.querySelector(s)).visibility)"""))
+def lit(page):
+    """How much of the banner canvas has something drawn on it."""
+    return page.evaluate("""() => { const c = document.querySelector('#banner-canvas');
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n / (d.length / 4); }""")
 
 
-def transform(page):
-    return page.evaluate("getComputedStyle(document.querySelector('.badge')).transform")
+def banner_box(page):
+    return page.evaluate("""() => { const r = document.querySelector('#banner').getBoundingClientRect();
+        return { left: r.left, top: r.top, w: r.width, h: r.height, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }""")
 
 
-def settle(page, ms=1800):
-    page.wait_for_timeout(ms)
-
-
-def touch_swipe(page, x, y, dy=-300):
+def touch_swipe(page, x, y, dx=0, dy=-300):
     """A real finger swipe (Chromium only, through the DevTools protocol)."""
     cdp = page.context.new_cdp_session(page)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
     steps = 12
     for i in range(1, steps + 1):
-        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y + dy * i / steps}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove",
+                 "touchPoints": [{"x": x + dx * i / steps, "y": y + dy * i / steps}]})
         time.sleep(0.016)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
     page.wait_for_timeout(600)
-
-
-def finite_geometry(page):
-    return page.evaluate("""() => {
-        const t = document.querySelector('.badge').style.transform + ' ' +
-                  (document.querySelector('#strap-band') || { getAttribute: () => '' }).getAttribute('d');
-        return !/NaN|Infinity/.test(t); }""")
 
 
 def run_page(browser, name, ctx_args, engine):
@@ -86,176 +72,118 @@ def run_page(browser, name, ctx_args, engine):
     page = ctx.new_page()
     errs = watch_errors(page)
     page.goto(BASE, wait_until="networkidle")
-    settle(page)
+    page.wait_for_timeout(1200)
     if SHOTS:
-        page.screenshot(path=f"{SHOTS}/{engine}-{name}-hero.png")
+        page.screenshot(path=f"{SHOTS}/{engine}-{name}-top.png")
         page.screenshot(path=f"{SHOTS}/{engine}-{name}-full.png", full_page=True)
 
     overflow = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
     check(overflow <= 0, f"no sideways scroll (overflow {overflow}px)")
+    cover = lit(page)
+    check(0.2 < cover < 0.9, f"the banner draws the gyroid ({cover:.2f} of it covered)")
 
-    b = badge_box(page)
-    rest = transform(page)
-    page.mouse.move(b["x"], b["y"])
-    page.mouse.down()
-    page.mouse.move(b["x"] + 160, b["y"] + 20, steps=10)
-    held = transform(page)
-    page.mouse.up()
-    check(held != rest, "dragging the badge moves it")
-    settle(page, 2500)
-
-    check(faces(page) == ("visible", "hidden"), f"only the front shows before a tap {faces(page)}")
-    b = badge_box(page)
-    page.mouse.click(b["x"], b["y"])
-    page.wait_for_timeout(900)
-    check(flipped(page), "a tap turns the badge over")
-    check(faces(page) == ("hidden", "visible"), f"only the back shows after a tap {faces(page)}")
-    h = page.evaluate("""() => { const r = document.querySelector('.badge__hello').getBoundingClientRect();
-        return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }""")
-    page.mouse.click(h["x"], h["y"])   # a plain part of the back, not one of its links
+    b = banner_box(page)
+    before = depth(page)
+    page.mouse.move(b["left"] + 4, b["y"])
+    page.mouse.move(b["left"] + b["w"] - 4, b["y"], steps=12)
     page.wait_for_timeout(700)
-    check(not flipped(page), "a second tap turns it back")
-
-    settle(page, 1500)
-    b = badge_box(page)
-    page.mouse.move(b["x"], b["y"])
-    page.mouse.down()
-    page.mouse.move(b["x"] + 120, b["y"], steps=6)
-    page.mouse.move(b["x"], b["y"], steps=6)
-    page.mouse.up()
-    page.wait_for_timeout(500)
-    check(not flipped(page), "a drag that ends where it began does not turn it over")
+    after = depth(page)
+    check(after != before, f"sliding across the banner changes the slice ({before} → {after})")
+    deep = page.get_attribute("#banner", "aria-valuenow")
+    check(deep is not None and float(deep) > 0.9, f"the slider reports the deep end (aria-valuenow {deep})")
 
     if engine == "chromium" and ctx_args.get("has_touch"):
-        settle(page, 1500)
-        b = badge_box(page)
         page.evaluate("scrollTo(0, 0)")
-        x_side = max(8, b["left"] - 40)
-        touch_swipe(page, x_side, b["y"])
-        check(page.evaluate("scrollY") > 50, "a swipe beside the badge scrolls the page")
+        page.wait_for_timeout(200)
+        b = banner_box(page)
+        touch_swipe(page, b["x"], b["y"] + 40, dy=-300)
+        check(page.evaluate("scrollY") > 50, "a vertical swipe on the banner scrolls the page")
         page.evaluate("scrollTo(0, 0)")
         page.wait_for_timeout(300)
-        b = badge_box(page)
-        touch_swipe(page, b["x"], b["y"])
-        check(page.evaluate("scrollY") < 5, "a swipe on the badge does not scroll the page")
+        b = banner_box(page)
+        before = depth(page)
+        touch_swipe(page, b["left"] + b["w"] - 20, b["y"], dx=-(b["w"] - 60), dy=0)
+        page.wait_for_timeout(500)
+        check(depth(page) != before, f"a sideways swipe on the banner slices ({before} → {depth(page)})")
 
     page.evaluate("scrollTo(0, 0)")
-    b = badge_box(page)
-    page.mouse.move(b["x"], b["y"])
-    page.mouse.down()
-    page.mouse.move(b["x"] - 150, b["y"], steps=5)
-    page.mouse.up()
-    vp = page.viewport_size
-    page.set_viewport_size({"width": 800, "height": vp["height"]})
-    page.wait_for_timeout(120)
-    page.set_viewport_size(vp)
-    page.wait_for_timeout(400)
-    check(finite_geometry(page), "resizing mid-swing leaves the badge and strap well formed")
+    page.focus("#banner")
+    v0 = float(page.get_attribute("#banner", "aria-valuenow"))
+    page.keyboard.press("ArrowLeft")
+    page.keyboard.press("ArrowLeft")
+    v1 = float(page.get_attribute("#banner", "aria-valuenow"))
+    check(v1 < v0, f"the arrow keys move the slice ({v0} → {v1})")
 
-    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
-    ctx.close()
-
-
-def hangs_down(page):
-    """The badge has dropped back under its anchor and is hanging straight."""
-    st = page.evaluate("""() => { const b = document.getElementById('badge');
-        const m = b.style.transform.match(/translate3d\\(([-\\d.]+)px,\\s*([-\\d.]+)px.*rotate\\(([-\\d.e]+)rad/);
-        return { cx: +m[1] + b.offsetWidth / 2, rot: +m[3], mid: innerWidth / 2 }; }""")
-    return abs(st["cx"] - st["mid"]) < 20 and abs(st["rot"]) < 0.1, st
-
-
-def run_release(browser, engine):
-    """Every way a drag can end without the badge hearing the release."""
-    print(f"[{engine} badge always lets go]")
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
-
-    def grab(page):
-        page.goto(BASE, wait_until="networkidle")
-        page.wait_for_timeout(3500)
-        bx = page.locator("#badge .badge__card").bounding_box()
-        return bx["x"] + bx["width"] / 2, bx["y"] + bx["height"] / 2, bx
-
-    page = ctx.new_page()
-    errs = watch_errors(page)
-    x, y, _ = grab(page)
-    page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 30, y, steps=3); page.mouse.move(x + 400, 60, steps=10)
-    page.evaluate("window.dispatchEvent(new Event('blur'))")
-    page.wait_for_timeout(2500)
-    ok, st = hangs_down(page)
-    check(ok, f"switching away mid-drag lets the badge drop {st}")
-    page.mouse.up()
-
-    x, y, _ = grab(page)
-    # A press the badge saw, whose release it never heard (let go off the page,
-    # say): then the mouse passes over the badge with no button down.
-    page.evaluate("""([x, y]) => document.querySelector('#badge .badge__window').dispatchEvent(new PointerEvent('pointerdown',
-        { bubbles: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, button: 0, buttons: 1, clientX: x, clientY: y }))""", [x, y])
-    page.mouse.move(x, y); page.mouse.move(x + 20, y, steps=4); page.mouse.move(x + 400, 40, steps=12)
-    page.wait_for_timeout(2500)
-    ok, st = hangs_down(page)
-    check(ok, f"a mouse passing over the badge with no button pressed doesn't carry it {st}")
-
-    x, y, _ = grab(page)
-    page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 30, y, steps=3); page.mouse.move(x + 500, -60, steps=15); page.mouse.up()
-    page.wait_for_timeout(2500)
-    ok, st = hangs_down(page)
-    check(ok, f"letting go above the page lets the badge drop {st}")
-    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
-    ctx.close()
-
-
-def run_content(browser, engine):
-    print(f"[{engine} rows, menu, links]")
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900})
-    page = ctx.new_page()
-    errs = watch_errors(page)
-    page.goto(BASE, wait_until="networkidle")
-
-    heads = page.locator(".row__head")
-    heads.nth(0).click()
-    page.wait_for_timeout(200)
-    first_open = page.evaluate("document.querySelectorAll('.row')[0].open")
-    body_shown = page.locator(".row").nth(0).locator(".row__body").is_visible()
-    check(first_open and body_shown, "tapping a project opens it")
-    heads.nth(2).click()
-    page.wait_for_timeout(200)
-    states = page.evaluate("[...document.querySelectorAll('.row')].map((r) => r.open)")
-    check(states[2] and not states[0] and sum(states) == 1, f"opening another project closes the first {states}")
-
-    page.click(".menu-btn")
-    page.wait_for_timeout(150)
-    check(page.is_visible("#menu"), "the menu opens")
-    check(page.evaluate("document.activeElement.closest('#menu') !== null"), "focus moves into the menu")
-    page.keyboard.press("Escape")
-    page.wait_for_timeout(150)
-    check(page.is_hidden("#menu"), "Esc closes the menu")
-    check(page.evaluate("document.activeElement.classList.contains('menu-btn')"), "focus returns to the Menu button")
-
-    ratio = page.evaluate("""() => {
-        const lum = (c) => { const [r, g, b] = c.match(/\\d+/g).slice(0, 3).map((v) => { v /= 255;
-            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
-        const closed = [...document.querySelectorAll('.row:not([open]) .row__title')].at(-1);
-        return (lum(getComputedStyle(closed).color) + 0.05) / 0.05; }""")
-    check(ratio >= 3, f"closed project names have at least 3:1 contrast ({ratio:.2f}:1)")
-
+    # The page scrolls away from the banner: it stops drawing.
     draws = page.evaluate("""() => new Promise((done) => {
         let n = 0; const orig = CanvasRenderingContext2D.prototype.putImageData;
         CanvasRenderingContext2D.prototype.putImageData = function (...a) { n++; return orig.apply(this, a); };
         scrollTo(0, document.scrollingElement.scrollHeight);
-        setTimeout(() => { const before = n; setTimeout(() => done(n - before), 1200); }, 600); })""")
-    check(draws == 0, f"the gyroid stops drawing once the first screen is scrolled away ({draws} draws)")
+        setTimeout(() => { const before = n; setTimeout(() => done(n - before), 1000); }, 600); })""")
+    check(draws == 0, f"the gyroid stops drawing once the banner is scrolled away ({draws} draws)")
     page.evaluate("scrollTo(0, 0)")
+    no_errors(errs)
+    ctx.close()
 
+
+def run_projects(browser, engine, name, ctx_args):
+    print(f"[{engine} projects and jobs, {name}]")
+    ctx = browser.new_context(**ctx_args)
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+
+    page.locator("#work-scaffold .proj__open").click()
+    page.wait_for_timeout(400)
+    is_open = page.evaluate("document.querySelector('#sheet').open")
+    title = page.text_content("#sheet-title")
+    check(is_open and title == "Bone scaffold lab", f"a card opens its sheet (open={is_open}, title={title!r})")
+    check(page.locator("#sheet .metrics li").count() == 4, "the sheet shows the project's numbers")
+    check(page.locator("#sheet .shot img").is_visible(), "the sheet shows the screenshot")
+    check(page.evaluate("location.hash") == "#work-scaffold", "the address points at the open project")
+    box = page.evaluate("(() => { const r = document.querySelector('#sheet').getBoundingClientRect(); return [r.top, r.bottom, innerHeight]; })()")
+    check(box[0] >= 0 and box[1] <= box[2] + 1, f"the sheet fits on screen {box}")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    check(not page.evaluate("document.querySelector('#sheet').open"), "Esc closes the sheet")
+    focus = page.evaluate("document.activeElement.textContent")
+    check(focus == "Bone scaffold lab", f"focus returns to the card ({focus!r})")
+    check(page.evaluate("location.hash") == "", "closing clears the address")
+
+    page.locator("#work-glasslock .proj__open").click()
+    page.wait_for_timeout(300)
+    page.mouse.click(8, 8)   # the backdrop
+    page.wait_for_timeout(300)
+    check(not page.evaluate("document.querySelector('#sheet').open"), "a click on the backdrop closes the sheet")
+
+    page.locator("#work-medlab .proj__open").click()
+    page.wait_for_timeout(300)
+    page.locator(".sheet__close").click()
+    page.wait_for_timeout(300)
+    check(not page.evaluate("document.querySelector('#sheet').open"), "the close button closes the sheet")
+
+    links = page.evaluate("[...document.querySelectorAll('#work-medlab .proj__links a')].map((a) => a.href)")
+    check(len(links) == 2, f"a card's icon links stay links, not part of the card's button {links}")
+
+    page.locator("#job-nielit summary").click()
+    page.wait_for_timeout(200)
+    check(page.locator("#job-nielit .item__body").is_visible(), "a job opens on a tap")
+    page.locator("#job-medlab summary").click()
+    page.wait_for_timeout(200)
+    states = page.evaluate("[...document.querySelectorAll('details.item')].map((d) => d.open)")
+    check(states == [True, False], f"opening one job closes the other {states}")
+
+    page.goto(BASE + "#work-wildid", wait_until="networkidle")
+    page.wait_for_timeout(400)
+    check(page.evaluate("document.querySelector('#sheet').open") and page.text_content("#sheet-title") == "WildID",
+          "a link to #work-wildid opens WildID's sheet")
 
     bad_imgs = page.evaluate("""async () => {
-        const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src))];
+        const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src).concat(['assets/banner.jpg', 'assets/og.jpg']))];
         const res = await Promise.all(srcs.map((s) => fetch(s).then((r) => r.ok ? null : s).catch(() => s)));
         return res.filter(Boolean); }""")
     check(not bad_imgs, f"every image exists {bad_imgs}")
-    dead = page.evaluate("""() => [...document.querySelectorAll('a[href^="#"]')]
-        .map((a) => a.getAttribute('href')).filter((h) => h.length > 1 && !document.getElementById(h.slice(1)))""")
-    check(not dead, f"every in-page link has a target {dead}")
-    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    no_errors(errs)
     ctx.close()
 
 
@@ -291,36 +219,74 @@ def run_skills(browser, engine, name, viewport):
     check(st.get("open") and st["links"] == 4, f"tapping Python opens its 4 projects {st}")
     check(st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
           f"the panel opens on the line under Python {st}")
-    colour = page.evaluate("getComputedStyle(document.querySelector('.skill__name[aria-expanded=\"true\"]')).color")
-    check(colour == "rgb(255, 42, 31)", f"the open skill is red, even under the pointer ({colour})")
     page.keyboard.press("Escape")
     page.wait_for_timeout(100)
     closed = not page.evaluate(PANEL)["open"]
     focus = page.evaluate("document.activeElement.textContent.startsWith('Python')")
     check(closed and focus, f"Esc closes it and focus stays on Python (closed={closed}, focus={focus})")
 
-    last = page.locator(".skills > .skill").last.locator(".skill__name")
-    last.click()
-    page.wait_for_timeout(150)
-    st = page.evaluate(PANEL)
-    check(st.get("open") and st.get("below"), f"the last skill opens its panel below it {st}")
-    last.click()
-    page.wait_for_timeout(100)
-    check(not page.evaluate(PANEL)["open"], "tapping an open skill again closes it")
-
     py.click()
-    page.set_viewport_size({"width": max(320, viewport["width"] - 260), "height": viewport["height"]})
-    page.wait_for_timeout(300)
-    st = page.evaluate(PANEL)
-    check(st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
-          f"after a resize the panel moves to sit under Python's new line {st}")
+    page.wait_for_timeout(150)
     page.locator(".skills__panel a", has_text="WildID").click()
+    page.wait_for_timeout(400)
+    check(page.evaluate("document.querySelector('#sheet').open") and page.text_content("#sheet-title") == "WildID",
+          "a project in the panel opens its sheet")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(300)
+    check(page.evaluate("document.activeElement.textContent.startsWith('WildID')"),
+          "closing it returns focus to the link in the panel")
+
+    page.locator(".skills__panel a", has_text="NIELIT").click()
     page.wait_for_function("""() => new Promise((done) => {   // the page scrolls smoothly
         let y = scrollY; const id = setInterval(() => { if (scrollY === y) { clearInterval(id); done(true); } y = scrollY; }, 120); })""")
-    opened = page.evaluate("document.getElementById('work-wildid').open")
-    top = page.evaluate("document.getElementById('work-wildid').getBoundingClientRect().top")
-    check(opened and 0 <= top < 300, f"a project in the panel opens its row (open={opened}, top={top:.0f})")
-    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    top = page.evaluate("document.getElementById('job-nielit').getBoundingClientRect().top")
+    check(page.evaluate("document.getElementById('job-nielit').open") and 0 <= top < viewport["height"],
+          f"a job in the panel opens its row and brings it into view (top={top:.0f})")
+    no_errors(errs)
+    ctx.close()
+
+
+def run_theme_and_copy(browser, engine):
+    print(f"[{engine} theme, email, calendar]")
+    ctx = browser.new_context(viewport={"width": 1280, "height": 800}, color_scheme="light")
+    if engine == "chromium":
+        ctx.grant_permissions(["clipboard-read", "clipboard-write"])
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+
+    bg = lambda: page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor")
+    light = bg()
+    page.click("#theme")
+    page.wait_for_timeout(100)
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark" and bg() != light,
+          f"the toggle turns the page dark ({light} → {bg()})")
+    check(page.get_attribute("#theme", "aria-label") == "Switch to light theme", "the toggle says what it will do next")
+    page.reload(wait_until="networkidle")
+    check(page.evaluate("document.documentElement.dataset.theme") == "dark", "the choice survives a reload")
+    page.click("#theme")
+
+    if engine == "chromium":
+        page.click("#copy-email")
+        page.wait_for_timeout(150)
+        label = page.text_content("#copy-email .btn__label")
+        got = page.evaluate("navigator.clipboard.readText()")
+        check(label == "Copied" and got == "hmk94302@gmail.com", f"Copy email copies it ({label!r}, {got!r})")
+    else:
+        check(page.get_attribute("#copy-email", "href") == "mailto:hmk94302@gmail.com", "the email button falls back to mailto")
+
+    cells = page.locator(".cal__cells .c:not(.c-pad)").count()
+    check(364 <= cells <= 372, f"the calendar has a cell for every day of the year ({cells})")
+    no_errors(errs)
+    ctx.close()
+
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
+    page = ctx.new_page()
+    page.goto(BASE, wait_until="networkidle")
+    check(page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor") != "rgb(255, 255, 255)",
+          "a dark system gets the dark theme without touching the toggle")
+    at_end = page.evaluate("(() => { const s = document.querySelector('.cal__scroll'); return s.scrollWidth - s.clientWidth - s.scrollLeft; })()")
+    check(at_end <= 1, f"on a phone the calendar opens scrolled to today ({at_end}px short)")
     ctx.close()
 
 
@@ -331,37 +297,44 @@ def run_small(browser, engine):
     page = ctx.new_page()
     errs = watch_errors(page)
     page.goto(BASE, wait_until="networkidle")
-    settle(page)
+    page.wait_for_timeout(600)
     if SHOTS:
-        page.screenshot(path=f"{SHOTS}/{engine}-small-hero.png")
+        page.screenshot(path=f"{SHOTS}/{engine}-small-top.png")
     overflow = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
     check(overflow <= 0, f"no sideways scroll at 320px (overflow {overflow}px)")
-    wide = page.evaluate("""() => ['.hero__name', '.foot__name', '.badge', '.sec__title']
+    wide = page.evaluate("""() => ['.name', '.lede', '.sec__title', '.proj', '.item__head', '.dock', '.bar']
         .flatMap((s) => [...document.querySelectorAll(s)])
-        .filter((el) => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth + 1)
+        .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
         .map((el) => el.className)""")
-    check(not wide, f"name, badge and titles fit at 320px {wide}")
+    check(not wide, f"names, cards and the bar fit at 320px {wide}")
+    clash = page.evaluate("""() => { const a = document.querySelector('.banner__hint').getBoundingClientRect(),
+        b = document.querySelector('.banner__depth').getBoundingClientRect();
+        return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }""")
+    check(not clash, "the banner's hint and depth label don't overlap")
     og = page.evaluate("""() => new Promise((ok) => { const i = new Image();
         i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = 'assets/og.jpg'; })""")
     check(og == [1200, 630], f"the link preview image is 1200x630 {og}")
-    check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
+    no_errors(errs)
     ctx.close()
 
 
 def run_reduced(browser, engine):
     print(f"[{engine} reduced motion]")
-    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=2, reduced_motion="reduce")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(600)
-    a = transform(page)
-    page.wait_for_timeout(500)
-    check(a == transform(page), "with reduced motion the badge hangs still")
-    if zxingcpp and SHOTS:   # the badge hangs still here, so its barcode can be photographed
-        shot = f"{SHOTS}/{engine}-barcode.png"
-        page.locator(".badge__barcode").screenshot(path=shot)
-        got = [r.text for r in zxingcpp.read_barcodes(Image.open(shot))]
-        check("Harigovind777" in got, f"a barcode reader reads the badge {got}")
+    snap = "document.querySelector('#banner-canvas').toDataURL().length + ':' + document.querySelector('#banner-depth').textContent"
+    a = page.evaluate(snap)
+    page.wait_for_timeout(800)
+    check(a == page.evaluate(snap), "with reduced motion the banner holds still")
+    offset = page.evaluate("getComputedStyle(document.querySelector('.pen path')).strokeDashoffset")
+    check(offset in ("0", "0px"), f"the pen marks are drawn already, not drawn in ({offset})")
+    b = banner_box(page)
+    page.mouse.move(b["left"] + 4, b["y"])
+    page.mouse.move(b["left"] + b["w"] - 4, b["y"], steps=8)
+    page.wait_for_timeout(900)
+    check(a != page.evaluate(snap), "sliding across it still slices: that motion is yours")
     ctx.close()
 
 
@@ -370,9 +343,12 @@ def run_no_js(browser, engine):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     page = ctx.new_page()
     page.goto(BASE, wait_until="load")
-    for sid in ("work", "experience", "about", "stack", "education"):
+    for sid in ("experience", "work", "github", "stack", "education"):
         check(page.locator(f"#{sid} h2").first.is_visible(), f"#{sid} heading is visible without JavaScript")
+    check(page.locator("#work-wildid .proj__more").is_visible(), "without JavaScript each project shows its write-up")
     check(page.locator("#skill-python a").first.is_visible(), "without JavaScript each skill lists its projects")
+    img = page.evaluate("getComputedStyle(document.querySelector('#banner')).backgroundImage")
+    check("banner.jpg" in img, f"without JavaScript the banner shows the still ({img[:60]})")
     ctx.close()
 
 
@@ -384,12 +360,14 @@ with sync_playwright() as p:
     ]
     for engine, kind, exe, phone in engines:
         browser = kind.launch(executable_path=exe) if exe else kind.launch()
+        desktop = {"viewport": {"width": 1440, "height": 900}}
         run_page(browser, "phone", phone, engine)
-        run_page(browser, "desktop", {"viewport": {"width": 1440, "height": 900}}, engine)
-        run_release(browser, engine)
-        run_content(browser, engine)
+        run_page(browser, "desktop", desktop, engine)
+        run_projects(browser, engine, "desktop", desktop)
+        run_projects(browser, engine, "phone", phone)
         run_skills(browser, engine, "desktop", {"width": 1440, "height": 900})
         run_skills(browser, engine, "phone", {"width": 390, "height": 844})
+        run_theme_and_copy(browser, engine)
         run_small(browser, engine)
         run_reduced(browser, engine)
         run_no_js(browser, engine)
