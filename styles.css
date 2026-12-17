@@ -107,6 +107,12 @@ button { font: inherit; color: inherit; }
   cursor: pointer; text-decoration: none;
 }
 .bar__btn:hover { background: var(--chip); color: var(--ink); }
+.bar__link {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
+  border-radius: 999px; color: var(--ink-2);
+  font-size: 13.5px; font-weight: 500; text-decoration: none;
+}
+.bar__link:hover { background: var(--chip); color: var(--ink); }
 .bar__cta {
   display: inline-flex; align-items: center; height: 34px; padding: 0 15px; margin-left: 2px;
   border-radius: 999px; background: var(--ink); color: var(--paper);
@@ -273,6 +279,7 @@ html:not(.js) .scene__hint, html:not(.js) .scene__clock { display: none; }
 }
 .btn:hover { background: var(--rule); }
 .btn .ico { width: 17px; height: 17px; }
+.btn__note { margin-left: -2px; font: 500 10.5px var(--mono); letter-spacing: 0.04em; color: var(--muted); }
 .ico--done { display: none; color: var(--ok); }
 .btn.is-done .ico--done { display: block; }
 .btn.is-done .ico--copy { display: none; }

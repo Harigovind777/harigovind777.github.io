@@ -207,3 +207,13 @@ test("the page opens dark, at midnight, unless the visitor chose light before", 
   assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--paper:/);
   assert.match(html, /<meta name="color-scheme" content="dark light">/);
 });
+
+test("the resume PDF is in the repo and linked from the bar, the intro and the footer", () => {
+  const pdf = "assets/Harigovind-R-Resume.pdf";
+  assert.ok(existsSync(new URL(`../${pdf}`, import.meta.url)), `${pdf} is missing`);
+  const links = [...html.matchAll(new RegExp(`<a class="([^"]*)" href="${pdf}"[^>]*>`, "g"))];
+  assert.deepEqual(links.map((m) => m[1]), ["bar__link", "btn", "dock__link"]);
+  for (const [a] of links) assert.match(a, /target="_blank" rel="noopener"/, "opens in a new tab");
+  const dock = (html.match(/<nav class="dock"[\s\S]*?<\/nav>/) || [""])[0];
+  assert.match(dock, new RegExp(`href="${pdf}"[^>]*aria-label="Resume \\(PDF\\)"`), "the icon-only link has a name");
+});

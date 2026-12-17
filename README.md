@@ -96,7 +96,7 @@ styles.css                 white paper, cool greys, a blue pen (#2F55D4); the sc
 js/main.js                 theme, local time, copy email, project sheet, links into the page
 js/scene.js                the day's keyframes, the sun and moon, dragging, ripples
 js/skills.js               the stack: which skills go together, lighting, the panel
-assets/                    favicon, link preview, project screenshots, skill-icons.json
+assets/                    favicon, link preview, project screenshots, skill-icons.json, resume PDF
 ```
 
 Two parts of `index.html` are generated, each between its own markers:
