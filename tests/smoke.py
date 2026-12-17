@@ -218,22 +218,39 @@ def run_projects(browser, engine, name, ctx_args):
     ctx.close()
 
 
-# Where the skill panel sits: right after the last word on its skill's line,
-# below that word, holding that skill's links.
+# Where the skill panel sits: right after the last pill on its skill's line
+# (in that skill's category), below that pill, holding that skill's links.
 PANEL = """() => {
     const panel = document.querySelector('.skills__panel');
-    const btn = document.querySelector('.skill__name[aria-expanded="true"]');
+    const btn = document.querySelector('.skill__name[aria-pressed="true"]');
     if (!panel || panel.hidden || !btn) return { open: false };
     const li = btn.closest('.skill'), r = li.getBoundingClientRect(), p = panel.getBoundingClientRect();
-    const words = [...document.querySelectorAll('.skills > .skill')];
+    const words = [...li.parentElement.querySelectorAll(':scope > .skill')];
     const after = words.slice(words.indexOf(li) + 1);
     const sameLine = after.filter((w) => w.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING);
     const nextLine = after.filter((w) => panel.compareDocumentPosition(w) & Node.DOCUMENT_POSITION_FOLLOWING);
-    return { open: true, below: p.top >= r.bottom - 1,
+    return { open: true, inRow: panel.parentElement === li.parentElement, below: p.top >= r.bottom - 1,
              sameLineAbove: sameLine.every((w) => w.getBoundingClientRect().bottom <= p.top + 1),
              nextLineBelow: nextLine.every((w) => w.getBoundingClientRect().top >= p.bottom - 1),
-             links: panel.querySelectorAll('a').length };
+             links: panel.querySelectorAll('a').length, clear: Boolean(panel.querySelector('.skills__clear')) };
 }"""
+
+# Which pills are lit, near (used with the lit one) and dimmed, and the colours.
+TRACE = """() => {
+    const of = (id) => document.querySelector(`.skill[data-skill="${id}"]`);
+    const icon = (id) => getComputedStyle(of(id).querySelector('.skill__icon')).color;
+    return { tracing: document.querySelector('#skills').classList.contains('is-tracing'),
+             lit: [...document.querySelectorAll('.skill.is-lit')].map((c) => c.dataset.skill),
+             near: [...document.querySelectorAll('.skill.is-near')].map((c) => c.dataset.skill).sort(),
+             swift: +getComputedStyle(of('swift')).opacity, pytorch: +getComputedStyle(of('pytorch')).opacity,
+             iconPython: icon('python'), iconSwift: icon('swift'),
+             muted: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() };
+}"""
+PY_STACK = sorted(["dart", "flutter", "pandas", "sklearn", "typescript", "django", "fastapi", "flask", "numpy", "pytorch", "react", "scipy"])
+
+
+def rgb(hexc):
+    return "rgb({}, {}, {})".format(*(int(hexc[i:i + 2], 16) for i in (1, 3, 5)))
 
 
 def run_skills(browser, engine, name, viewport):
@@ -242,19 +259,73 @@ def run_skills(browser, engine, name, viewport):
     page = ctx.new_page()
     errs = watch_errors(page)
     page.goto(BASE, wait_until="networkidle")
-    py = page.locator(".skill__name", has_text="Python")
+    py = page.locator('.skill[data-skill="python"] .skill__name')
     py.scroll_into_view_if_needed()
+
+    t = page.evaluate(TRACE)
+    check(not t["tracing"] and t["iconPython"] == rgb(t["muted"]), f"at rest nothing is lit, and the icons are muted grey {t}")
+    if name == "desktop":
+        py.hover()
+        page.wait_for_timeout(260)
+        t = page.evaluate(TRACE)
+        check(t["tracing"] and t["lit"] == ["python"] and t["near"] == PY_STACK,
+              f"hovering Python lights it and the skills used with it {t['lit']} {t['near']}")
+        check(abs(t["swift"] - 0.28) < 0.02 and t["pytorch"] == 1, f"the rest dim (dark mode: .28) {t['swift']}, {t['pytorch']}")
+        check(t["iconPython"] != rgb(t["muted"]), f"Python's icon takes its colour ({t['iconPython']})")
+        page.mouse.move(2, 2)
+        page.wait_for_timeout(420)   # a 90 ms grace for crossing a gap, then the 180 ms fade
+        t = page.evaluate(TRACE)
+        check(not t["tracing"] and t["swift"] == 1, f"moving away lets them all go {t}")
+        page.locator('.skill[data-skill="java"] .skill__name').hover()
+        page.wait_for_timeout(260)
+        t = page.evaluate(TRACE)
+        check(not t["tracing"], "a skill with no projects behind it lights only itself")
+        page.mouse.move(2, 2)
+
     py.click()
     page.wait_for_timeout(150)
     st = page.evaluate(PANEL)
-    check(st.get("open") and st["links"] == 4, f"tapping Python opens its 4 projects {st}")
-    check(st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
-          f"the panel opens on the line under Python {st}")
+    check(st.get("open") and st["links"] == 4 and st["clear"], f"tapping Python opens its 4 projects, with Clear {st}")
+    check(st.get("inRow") and st.get("below") and st.get("sameLineAbove") and st.get("nextLineBelow"),
+          f"the panel opens in Languages, on the line under Python {st}")
+    page.mouse.move(2, 2)
+    page.wait_for_timeout(260)
+    t = page.evaluate(TRACE)
+    check(t["tracing"] and t["lit"] == ["python"] and py.get_attribute("aria-pressed") == "true",
+          f"once chosen it stays lit, pressed, with the pointer gone {t['lit']}")
+    py.click()
+    page.wait_for_timeout(150)
+    check(not page.evaluate(PANEL)["open"] and py.get_attribute("aria-pressed") == "false", "tapping it again lets it go")
+
+    py.click()
+    page.wait_for_timeout(150)
+    page.click(".skills__clear")
+    page.wait_for_timeout(150)
+    focus = page.evaluate("document.activeElement.textContent.startsWith('Python')")
+    check(not page.evaluate(PANEL)["open"] and focus, f"Clear closes it and focus goes back to Python ({focus})")
+
+    py.click()
+    page.wait_for_timeout(150)
     page.keyboard.press("Escape")
     page.wait_for_timeout(100)
     closed = not page.evaluate(PANEL)["open"]
     focus = page.evaluate("document.activeElement.textContent.startsWith('Python')")
     check(closed and focus, f"Esc closes it and focus stays on Python (closed={closed}, focus={focus})")
+
+    # The keyboard: Tab onto a skill previews its stack; Enter chooses it.
+    # (Safari's Tab skips buttons unless set to include them; Option-Tab doesn't.)
+    page.evaluate("""() => { const h = document.querySelector('#h-stack'); h.tabIndex = -1; h.focus(); }""")
+    page.keyboard.press("Alt+Tab" if engine == "webkit" else "Tab")
+    page.wait_for_timeout(260)
+    t = page.evaluate(TRACE)
+    where = page.evaluate("[document.activeElement.tagName, document.activeElement.className, document.activeElement.closest('.skill')?.dataset.skill]")
+    check(where[2] == "python" and t["lit"] == ["python"], f"Tab reaches Python and previews its stack {t['lit']} {where}")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(150)
+    check(py.get_attribute("aria-pressed") == "true" and page.evaluate(PANEL)["open"], "Enter chooses it")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(150)
+    check(py.get_attribute("aria-pressed") == "false", "and Enter again lets it go")
 
     py.click()
     page.wait_for_timeout(150)
@@ -273,6 +344,33 @@ def run_skills(browser, engine, name, viewport):
     top = page.evaluate("document.getElementById('job-nielit').getBoundingClientRect().top")
     check(page.evaluate("document.getElementById('job-nielit').open") and 0 <= top < viewport["height"],
           f"a job in the panel opens its row and brings it into view (top={top:.0f})")
+    no_errors(errs)
+    ctx.close()
+
+
+def run_skills_touch_light(browser, engine):
+    """A phone in light mode: a tap chooses, a second tap lets go, and nothing stays lit."""
+    print(f"[{engine} skill index, phone, light, touch]")
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=engine == "chromium")
+    ctx.add_init_script("localStorage.setItem('theme', 'light')")
+    page = ctx.new_page()
+    errs = watch_errors(page)
+    page.goto(BASE, wait_until="networkidle")
+    py = page.locator('.skill[data-skill="python"] .skill__name')
+    py.scroll_into_view_if_needed()
+    py.tap()
+    page.wait_for_timeout(260)
+    t = page.evaluate(TRACE)
+    check(t["tracing"] and t["lit"] == ["python"] and page.evaluate(PANEL)["open"], f"a tap chooses Python {t['lit']}")
+    check(abs(t["swift"] - 0.35) < 0.02, f"the rest dim (light mode: .35) {t['swift']}")
+    py.tap()
+    page.wait_for_timeout(260)
+    t = page.evaluate(TRACE)
+    check(not t["tracing"] and t["swift"] == 1 and not page.evaluate(PANEL)["open"], f"a second tap lets go, with nothing left lit {t}")
+    bg = page.evaluate("getComputedStyle(document.querySelector('.skill[data-skill=\"python\"] .skill__name')).backgroundColor")
+    check(bg in ("rgb(255, 255, 255)", "rgba(0, 0, 0, 0)"), f"and no hover tint sticks to the pill ({bg})")
+    overflow = page.evaluate("document.querySelector('#stack').scrollWidth > document.querySelector('#stack').clientWidth")
+    check(not overflow, "the stack fits the phone's width")
     no_errors(errs)
     ctx.close()
 
@@ -423,6 +521,7 @@ with sync_playwright() as p:
         run_projects(browser, engine, "phone", phone)
         run_skills(browser, engine, "desktop", {"width": 1440, "height": 900})
         run_skills(browser, engine, "phone", {"width": 390, "height": 844})
+        run_skills_touch_light(browser, engine)
         run_theme_and_copy(browser, engine)
         run_small(browser, engine)
         run_reduced(browser, engine)

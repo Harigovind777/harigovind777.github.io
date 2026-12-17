@@ -448,18 +448,49 @@ html:not(.js) .proj__desc { display: none; }
 .cal__key .c:first-of-type { margin-left: 4px; }
 .cal__key .c:last-of-type { margin-right: 4px; }
 
-/* ── the skill index (markup from assets/build_constellation.py) */
-.skills { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+/* ── the stack (markup from assets/build_constellation.py).
+   One categorized list of pills. At rest every icon is the same muted grey;
+   a pill that is hovered or chosen takes its brand colour (--al on light
+   paper, --ad on dark, both tuned in the generator to stand out on it), and
+   the skills used with it in my projects light up too while the rest dim. */
+.stack { margin: 20px 0 0; display: grid; gap: 12px; }
+.stack__row { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: start; }
+.stack dt { font: 400 12.5px/30px var(--mono); color: var(--muted); }
+.stack dd { margin: 0; }
+.stack__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+
+.skill { --accent: var(--al, var(--pen)); --tint: 8%; --dim: 0.35; transition: opacity 0.18s ease; }
+:root[data-theme="dark"] .skill { --accent: var(--ad, var(--pen)); --tint: 12%; --dim: 0.28; }
 .skill__name {
-  display: inline-flex; align-items: baseline; gap: 6px;
-  padding: 5px 11px; border: 0; border-radius: 999px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; height: 30px;
+  padding: 0 11px 0 9px; border: 0; border-radius: 999px;
   background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule);
-  font-size: 13.5px; font-weight: 500; line-height: 1.5;
+  font: 500 13.5px/1 var(--sans); color: var(--ink); white-space: nowrap;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
-.skill__name:hover { background: var(--hover); }
-.skill__name sup { top: 0; font: 400 11px var(--mono); color: var(--muted); vertical-align: baseline; }
-.skill__name[aria-expanded="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
-.skill__name[aria-expanded="true"] sup { color: inherit; opacity: 0.65; }
+button.skill__name { cursor: pointer; }
+.skill__icon { width: 14px; height: 14px; flex: none; fill: currentColor; color: var(--muted); transition: color 0.18s ease; }
+.skill__icon--line { width: 16px; height: 16px; margin: 0 -1px; fill: none; }
+.skill__n { margin-left: -1px; font: 400 11px/1 var(--mono); color: var(--muted); }
+
+/* signal: hovered (with a mouse), traced, or chosen */
+@media (hover: hover) and (pointer: fine) {
+  .skill__name:hover .skill__icon { color: var(--accent); }
+  .skill__name:hover {
+    background: color-mix(in srgb, var(--accent) var(--tint), var(--paper));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, var(--rule));
+  }
+}
+.skill.is-lit .skill__icon, .skill.is-near .skill__icon, .skill__name[aria-pressed="true"] .skill__icon { color: var(--accent); }
+.skill.is-lit .skill__name, .skill__name[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) var(--tint), var(--paper));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 60%, var(--rule));
+}
+.skill.is-near .skill__name { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, var(--rule)); }
+.skill__name[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.stack.is-tracing .skill:not(.is-lit, .is-near, .is-chosen) { opacity: var(--dim); }
+
+/* the work behind a skill: listed under it without the script, in one panel under its line with it */
 .skill__work a, .skills__panel a {
   display: inline-flex; align-items: baseline; gap: 6px;
   font-size: 14px; font-weight: 500; text-decoration: none;
@@ -467,20 +498,20 @@ html:not(.js) .proj__desc { display: none; }
 .skill__work a span, .skills__panel a span { font: 400 11.5px var(--mono); color: var(--muted); }
 .skill__work a:hover, .skills__panel a:hover { color: var(--pen); }
 .js .skill__work { display: none; }
-html:not(.js) .skill { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
-html:not(.js) .skill__work { display: flex; flex-wrap: wrap; gap: 2px 14px; }
-html:not(.js) .skill__name { cursor: auto; }
+html:not(.js) .skill[data-work] { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+html:not(.js) .skill__work { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; }
+html:not(.js) button.skill__name { cursor: auto; }
 .skills__panel {
-  flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 20px;
-  padding: 11px 14px; border-radius: 12px; background: var(--hover);
+  flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px;
+  padding: 10px 14px; border-radius: 12px; background: var(--hover);
   box-shadow: inset 0 0 0 1px var(--rule);
 }
 .skills__panel[hidden] { display: none; }
-
-.belt { margin: 28px 0 0; display: grid; gap: 8px; }
-.belt div { display: grid; grid-template-columns: 104px 1fr; gap: 16px; }
-.belt dt { font: 400 12.5px/1.75 var(--mono); color: var(--muted); }
-.belt dd { margin: 0; font-size: 14px; color: var(--ink-2); }
+.skills__clear {
+  margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 400 11.5px var(--mono); color: var(--muted);
+}
+.skills__clear:hover { color: var(--ink); }
 
 /* ── pills */
 .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -529,7 +560,9 @@ html:not(.js) .skill__name { cursor: auto; }
   .item__when { grid-area: when; margin-top: 2px; font-size: 12px; }
   .item__plus { grid-area: plus; }
   .item__body { padding-left: 0; }
-  .belt div { grid-template-columns: 1fr; gap: 0; }
+  .stack { gap: 16px; }
+  .stack__row { grid-template-columns: 1fr; gap: 6px; }
+  .stack dt { line-height: 1.5; }
   .metrics { grid-template-columns: 1fr 1fr; }
   .sheet {
     width: 100%; max-height: 90vh; margin: auto 0 0;

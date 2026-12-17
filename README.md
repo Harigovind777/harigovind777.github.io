@@ -53,10 +53,40 @@ My own time, in Trivandrum, sits beside my location in the intro.
   JavaScript every card shows its write-up inline.
 - The GitHub contribution calendar is a static snapshot (see below), in a blue
   ramp.
-- The skill index: tap a skill and the work that uses it opens under its line.
-  Its links open the project's sheet, or a job's row.
+- The stack: every skill by category (languages, frameworks, data and ML,
+  databases, tools, methods), each a pill with its icon. See below.
 - The blue pen underlines and circles two words in the headline; with
   `prefers-reduced-motion` they are already drawn.
+
+## The stack
+
+One categorized list, generated from the same data as everything else about
+skills, so nothing in it is said twice.
+
+- **Ink to signal.** At rest every icon is the same muted grey. A pill that is
+  hovered or chosen takes its brand colour, on a faint tint of it. Each brand
+  has a colour for light paper and one for dark (`--al` and `--ad`, set on the
+  pill). A few are chosen by hand: near-black marks turn white on dark paper,
+  and Django and pandas get a lighter shade of their own hue. The rest are
+  the brand's own hue, moved to the nearest lightness with at least 3:1
+  contrast on the pill in that theme.
+- **The stacks I actually used.** A skill with projects behind it shows how
+  many, and names them on the page (`data-work`). From those, each skill knows
+  which others share a project with it. Pointing at Python lights PyTorch,
+  FastAPI, pandas, scikit-learn and the rest of what went with it, across
+  every category, and dims the others. A tap chooses a skill, so it stays lit,
+  and the projects open in a panel on the line beneath it. Tap again, *Clear*
+  or Esc lets it go.
+- Only a real mouse previews (`pointerType`, and `(hover: hover)` in CSS), so
+  a tap on a phone never leaves a pill lit. The keyboard gets the same preview
+  on focus, and the pills with projects are toggle buttons (`aria-pressed`).
+- **Methods get their own glyphs**, 16 × 16 and stroke-only, so they follow the
+  theme: a finite element mesh, a Gaussian process fit whose band pinches at
+  each observation, two signals of different fidelity fused into one, a
+  train/test split with a gap between, and request and response. Object
+  detection, VS Code and Playwright are drawn the same way, since Simple Icons
+  no longer carries the last two.
+- Without JavaScript each skill with projects lists them under its name.
 
 ## Layout
 
@@ -65,26 +95,28 @@ index.html                 the page, the backwaters drawing included
 styles.css                 white paper, cool greys, a blue pen (#2F55D4); the scene's motion
 js/main.js                 theme, local time, copy email, project sheet, links into the page
 js/scene.js                the day's keyframes, the sun and moon, dragging, ripples
-js/skills.js               the skill index
-assets/                    favicon, link preview, project screenshots
+js/skills.js               the stack: which skills go together, lighting, the panel
+assets/                    favicon, link preview, project screenshots, skill-icons.json
 ```
 
 Two parts of `index.html` are generated, each between its own markers:
 
 ```bash
 cd assets
-python3 build_constellation.py   # the skill index (skills:start/end), and skills.svg
+python3 build_constellation.py   # the stack (skills:start/end), and skills.svg
 python3 build_contributions.py   # the GitHub calendar (contributions:start/end); needs `gh auth login`
 ```
 
-`build_constellation.py` holds which project uses which skill, and also draws
-`skills.svg`, a self-animating skill graph for my GitHub profile README, which
-strips JavaScript.
+`build_constellation.py` holds which project uses which skill, the categories,
+the hairline glyphs and the brand colours, and also draws `skills.svg`, a
+self-animating skill graph for my GitHub profile README, which strips
+JavaScript. The brand icons come from `assets/skill-icons.json`: only the ones
+used, copied from Simple Icons, with their paths unchanged.
 
 ## Tests
 
 ```bash
-node --test tests/*.test.mjs        # the day's colours, sun and moon, page content
+node --test tests/*.test.mjs        # the day's colours, sun and moon, which skills go together, page content
 python3 -m http.server 8099 &
 python tests/smoke.py               # the page, in Chromium and WebKit, phone and desktop
 ```
@@ -94,6 +126,17 @@ the scene shows the visitor's time and changes under a drag, a finger and the
 arrow keys, and goes back to now; that a tap on the water ripples; that a
 vertical swipe on it still scrolls; that it stops moving off screen and holds
 still under reduced motion; that project sheets open, close (Esc, backdrop,
-button) and hand focus back; that links from the skill index open the right
-sheet or row; the theme toggle, copy email and the calendar; and that the page
+button) and hand focus back; that pointing at a skill lights its stack and
+dims the rest (.35 light, .28 dark), and moving away lets go; that a tap,
+Enter, Clear and Esc choose and let go, with no hover left behind on a phone;
+that links from the stack open the right sheet or row; the theme toggle, copy email and the calendar; and that the page
 works without JavaScript and fits a 320 px screen.
+
+## Credits
+
+Brand icons are from [Simple Icons](https://simpleicons.org) (CC0). The marks
+belong to their owners and are used only to name the tools. Three carry
+licences of their own: the Git logo by Jason Long, under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); the JavaScript
+logo by Christopher Williams, under the MIT licence; and Duke, OpenJDK's
+mascot, under the BSD 3-Clause licence.
