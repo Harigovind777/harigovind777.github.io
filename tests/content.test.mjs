@@ -58,8 +58,8 @@ test("every in-page link points at something on the page", () => {
   for (const t of targets) assert.match(html, new RegExp(`id="${t}"`), `nothing has id ${t}`);
 });
 
-test("every icon in use is defined in the sprite", () => {
-  const defined = new Set([...html.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]));
+test("every icon and shape in use is defined", () => {
+  const defined = new Set([...html.matchAll(/<(?:symbol|g) id="([^"]+)"/g)].map((m) => m[1]));
   const used = new Set([...html.matchAll(/<use href="#([^"]+)"/g)].map((m) => m[1]));
   for (const u of used) assert.ok(defined.has(u), `#${u} is used but not defined`);
 });
@@ -80,21 +80,35 @@ test("the contribution calendar is filled in, one cell per day", () => {
   assert.match(cal, /<p class="cal__total"><b>\d[\d,]*<\/b> contributions in the last year<\/p>/);
 });
 
-test("the badge and its fonts are gone", () => {
-  assert.doesNotMatch(html, /class="badge|id="strap|id="barcode|Big\+Shoulders/);
-  for (const f of ["lanyard", "rope", "code128"]) {
+test("the badge, the gyroid and their fonts are gone", () => {
+  assert.doesNotMatch(html, /class="badge|id="strap|id="barcode|id="banner|Big\+Shoulders/);
+  for (const f of ["lanyard", "rope", "code128", "gyroid", "banner"]) {
     assert.equal(existsSync(new URL(`../js/${f}.js`, import.meta.url)), false, `js/${f}.js is still there`);
+  }
+  assert.doesNotMatch(css, /#ff2a1f/i, "the old red is still in the stylesheet");
+});
+
+const scene = (html.match(/<div class="scene"[\s\S]*?<\/svg>/) || [""])[0];
+
+test("the scene only uses colours the script sets and the stylesheet gives defaults for", async () => {
+  const { VARS } = await import("../js/scene.js");
+  const used = new Set([...scene.matchAll(/var\(--([a-z0-9-]+)\)/g)].map((m) => m[1]));
+  assert.ok(used.size >= 15, `only ${used.size} variables in the scene`);
+  const defaults = (css.match(/\.scene \{([\s\S]*?)\n\}/) || [])[1] || "";
+  for (const v of used) {
+    assert.ok(VARS.includes(v), `--${v} is used in the drawing but the script never sets it`);
+    assert.match(defaults, new RegExp(`--${v}:`), `--${v} has no default for when the script hasn't run`);
   }
 });
 
-test("the still banner exists for the moment before the script runs", () => {
-  assert.ok(existsSync(new URL("../assets/banner.jpg", import.meta.url)));
-  assert.match(css, /\.banner\.is-live \{ background-image: none; \}/);
+test("the scene is a slider people can operate", () => {
+  assert.match(html, /<div class="scene" id="scene" role="slider" tabindex="0"/);
+  assert.match(html, /aria-valuemin="0" aria-valuemax="1439"/);
+  assert.match(html, /<button class="scene__now" id="scene-now" type="button" hidden>Back to now<\/button>/);
 });
 
-test("dark theme tokens are the same whether chosen or inherited from the system", () => {
-  const blocks = [...css.matchAll(/(?::root:not\(\[data-theme="light"\]\)|:root\[data-theme="dark"\]) \{([^}]+)\}/g)]
-    .map((m) => m[1].replace(/\s+/g, " ").trim()).filter((b) => b.includes("--paper"));
-  assert.equal(blocks.length, 2);
-  assert.equal(blocks[0], blocks[1]);
+test("the page starts light for everyone; dark is only the toggle's", () => {
+  assert.doesNotMatch(css, /prefers-color-scheme/);
+  assert.match(css, /:root\[data-theme="dark"\] \{[^}]*--paper:/);
+  assert.match(html, /<meta name="color-scheme" content="light">/);
 });

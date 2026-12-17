@@ -2,21 +2,27 @@
    Without this script the page still reads top to bottom: every project shows
    its full write-up, and every skill lists its work under its name. */
 
-import { createBanner } from "./banner.js";
+import { createScene } from "./scene.js";
 import { initSkills } from "./skills.js";
 
 const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ── the banner */
-createBanner({ root: $("#banner"), canvas: $("#banner-canvas"), readout: $("#banner-depth"), reduced });
+/* ── the backwaters, at the visitor's time of day */
+createScene({ root: $("#scene"), clock: $("#scene-time"), nowBtn: $("#scene-now"), reduced });
 
-/* ── theme: follows the system until the toggle is used, then remembers */
+/* ── my time, beside where I am */
+const localTime = $("#local-time");
+const ist = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true });
+const showLocal = () => { localTime.textContent = `, where it’s ${ist.format(new Date()).replace(/\s?([ap])\.?m\.?/i, " $1m").toLowerCase()}`; };
+showLocal();
+setInterval(showLocal, 30000);
+
+/* ── theme: light for everyone until the toggle is used, then remembered */
 const root = document.documentElement;
 const themeBtn = $("#theme");
-const systemDark = matchMedia("(prefers-color-scheme: dark)");
-const current = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+const current = () => (root.dataset.theme === "dark" ? "dark" : "light");
 const labelTheme = () => themeBtn.setAttribute("aria-label", `Switch to ${current() === "dark" ? "light" : "dark"} theme`);
 themeBtn.addEventListener("click", () => {
   const next = current() === "dark" ? "light" : "dark";
@@ -24,7 +30,6 @@ themeBtn.addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch { /* private mode: just don't remember */ }
   labelTheme();
 });
-systemDark.addEventListener("change", labelTheme);
 labelTheme();
 
 /* ── the floating bar gets a surface once the page moves under it */

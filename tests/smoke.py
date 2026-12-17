@@ -9,6 +9,7 @@ CHROMIUM_EXE / WEBKIT_EXE point at browser binaries if Playwright's own are
 not installed. SHOTS=<dir> saves a screenshot of each page it checks.
 """
 import os
+import re
 import sys
 import time
 
@@ -37,20 +38,24 @@ def no_errors(errs):
     check(not errs, "no errors" + ("" if not errs else f": {errs[:3]}"))
 
 
-def depth(page):
-    return page.text_content("#banner-depth")
+def clock(page):
+    return page.text_content("#scene-time")
 
 
-def lit(page):
-    """How much of the banner canvas has something drawn on it."""
-    return page.evaluate("""() => { const c = document.querySelector('#banner-canvas');
-        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-        let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n / (d.length / 4); }""")
+def now_text(page):
+    """The visitor's time, the way the scene writes it."""
+    return page.evaluate("""() => { const d = new Date(), h = d.getHours();
+        return `${(h + 11) % 12 + 1}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; }""")
 
 
-def banner_box(page):
-    return page.evaluate("""() => { const r = document.querySelector('#banner').getBoundingClientRect();
+def scene_box(page):
+    return page.evaluate("""() => { const r = document.querySelector('#scene').getBoundingClientRect();
         return { left: r.left, top: r.top, w: r.width, h: r.height, x: r.left + r.width / 2, y: r.top + r.height / 2 }; }""")
+
+
+def running(page):
+    return page.evaluate("""() => document.querySelector('#scene').getAnimations({ subtree: true })
+        .filter((a) => a.playState === 'running').length""")
 
 
 def touch_swipe(page, x, y, dx=0, dy=-300):
@@ -79,48 +84,62 @@ def run_page(browser, name, ctx_args, engine):
 
     overflow = page.evaluate("document.scrollingElement.scrollWidth - innerWidth")
     check(overflow <= 0, f"no sideways scroll (overflow {overflow}px)")
-    cover = lit(page)
-    check(0.2 < cover < 0.9, f"the banner draws the gyroid ({cover:.2f} of it covered)")
+    sky = page.evaluate("document.querySelector('#scene').style.getPropertyValue('--sky-top')")
+    check(sky.startswith("rgb("), f"the scene takes its colours from the clock (--sky-top {sky!r})")
+    check(clock(page) == now_text(page), f"the scene shows the visitor's time ({clock(page)} vs {now_text(page)})")
+    local = page.text_content("#local-time")
+    check(bool(re.fullmatch(r", where it’s \d{1,2}:\d{2} [ap]m", local)), f"my local time sits beside where I am ({local!r})")
 
-    b = banner_box(page)
-    before = depth(page)
-    page.mouse.move(b["left"] + 4, b["y"])
-    page.mouse.move(b["left"] + b["w"] - 4, b["y"], steps=12)
-    page.wait_for_timeout(700)
-    after = depth(page)
-    check(after != before, f"sliding across the banner changes the slice ({before} → {after})")
-    deep = page.get_attribute("#banner", "aria-valuenow")
-    check(deep is not None and float(deep) > 0.9, f"the slider reports the deep end (aria-valuenow {deep})")
+    b = scene_box(page)
+    before = clock(page)
+    page.mouse.move(b["left"] + 60, b["y"])
+    page.mouse.down()
+    page.mouse.move(b["left"] + 60 + b["w"] / 4, b["y"], steps=10)
+    page.mouse.up()
+    page.wait_for_timeout(200)
+    after = clock(page)
+    check(after != before, f"dragging across the scene changes the time ({before} → {after})")
+    check(page.is_visible("#scene-now"), "a Back to now button appears once the time is changed")
+    page.click("#scene-now")
+    page.wait_for_timeout(100)
+    check(clock(page) == now_text(page) and page.is_hidden("#scene-now"), "Back to now returns to the visitor's time")
+
+    b = scene_box(page)
+    page.mouse.click(b["x"] - 60, b["top"] + b["h"] * 0.86)   # the water
+    page.wait_for_timeout(120)
+    check(page.locator("#ripples ellipse").count() >= 1, "a tap on the water leaves a ripple")
+    check(clock(page) == now_text(page), "a tap is not a drag: the time stays put")
+    page.mouse.click(b["x"] - 60, b["top"] + 20)               # the sky
+    page.wait_for_timeout(1900)
+    check(page.locator("#ripples ellipse").count() == 0, "ripples fade away, and the sky makes none")
 
     if engine == "chromium" and ctx_args.get("has_touch"):
         page.evaluate("scrollTo(0, 0)")
         page.wait_for_timeout(200)
-        b = banner_box(page)
+        b = scene_box(page)
         touch_swipe(page, b["x"], b["y"] + 40, dy=-300)
-        check(page.evaluate("scrollY") > 50, "a vertical swipe on the banner scrolls the page")
+        check(page.evaluate("scrollY") > 50, "a vertical swipe on the scene scrolls the page")
         page.evaluate("scrollTo(0, 0)")
         page.wait_for_timeout(300)
-        b = banner_box(page)
-        before = depth(page)
-        touch_swipe(page, b["left"] + b["w"] - 20, b["y"], dx=-(b["w"] - 60), dy=0)
-        page.wait_for_timeout(500)
-        check(depth(page) != before, f"a sideways swipe on the banner slices ({before} → {depth(page)})")
+        b = scene_box(page)
+        before = clock(page)
+        touch_swipe(page, b["left"] + 30, b["y"], dx=b["w"] * 0.5, dy=0)
+        check(clock(page) != before, f"a sideways swipe on the scene changes the time ({before} → {clock(page)})")
+        page.click("#scene-now")
 
     page.evaluate("scrollTo(0, 0)")
-    page.focus("#banner")
-    v0 = float(page.get_attribute("#banner", "aria-valuenow"))
-    page.keyboard.press("ArrowLeft")
-    page.keyboard.press("ArrowLeft")
-    v1 = float(page.get_attribute("#banner", "aria-valuenow"))
-    check(v1 < v0, f"the arrow keys move the slice ({v0} → {v1})")
+    page.focus("#scene")
+    v0 = int(page.get_attribute("#scene", "aria-valuenow"))
+    page.keyboard.press("ArrowRight")
+    v1 = int(page.get_attribute("#scene", "aria-valuenow"))
+    check((v1 - v0) % 1440 == 30, f"the right arrow moves half an hour on ({v0} → {v1})")
+    page.keyboard.press("Home")
+    check(clock(page) == now_text(page), "Home goes back to now")
 
-    # The page scrolls away from the banner: it stops drawing.
-    draws = page.evaluate("""() => new Promise((done) => {
-        let n = 0; const orig = CanvasRenderingContext2D.prototype.putImageData;
-        CanvasRenderingContext2D.prototype.putImageData = function (...a) { n++; return orig.apply(this, a); };
-        scrollTo(0, document.scrollingElement.scrollHeight);
-        setTimeout(() => { const before = n; setTimeout(() => done(n - before), 1000); }, 600); })""")
-    check(draws == 0, f"the gyroid stops drawing once the banner is scrolled away ({draws} draws)")
+    check(running(page) > 3, f"the boat, the palm and the net move ({running(page)} animations)")
+    page.evaluate("scrollTo(0, document.scrollingElement.scrollHeight)")
+    page.wait_for_timeout(500)
+    check(running(page) == 0, f"they stop once the scene is scrolled away ({running(page)} still running)")
     page.evaluate("scrollTo(0, 0)")
     no_errors(errs)
     ctx.close()
@@ -179,7 +198,7 @@ def run_projects(browser, engine, name, ctx_args):
           "a link to #work-wildid opens WildID's sheet")
 
     bad_imgs = page.evaluate("""async () => {
-        const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src).concat(['assets/banner.jpg', 'assets/og.jpg']))];
+        const srcs = [...new Set([...document.images].map((i) => i.currentSrc || i.src).concat(['assets/og.jpg', 'assets/favicon.svg']))];
         const res = await Promise.all(srcs.map((s) => fetch(s).then((r) => r.ok ? null : s).catch(() => s)));
         return res.filter(Boolean); }""")
     check(not bad_imgs, f"every image exists {bad_imgs}")
@@ -283,8 +302,8 @@ def run_theme_and_copy(browser, engine):
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, color_scheme="dark")
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
-    check(page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor") != "rgb(255, 255, 255)",
-          "a dark system gets the dark theme without touching the toggle")
+    check(page.evaluate("getComputedStyle(document.querySelector('.page')).backgroundColor") == "rgb(255, 255, 255)",
+          "the page starts light even on a dark system")
     at_end = page.evaluate("(() => { const s = document.querySelector('.cal__scroll'); return s.scrollWidth - s.clientWidth - s.scrollLeft; })()")
     check(at_end <= 1, f"on a phone the calendar opens scrolled to today ({at_end}px short)")
     ctx.close()
@@ -307,10 +326,12 @@ def run_small(browser, engine):
         .filter((el) => el.getBoundingClientRect().right > innerWidth + 1)
         .map((el) => el.className)""")
     check(not wide, f"names, cards and the bar fit at 320px {wide}")
-    clash = page.evaluate("""() => { const a = document.querySelector('.banner__hint').getBoundingClientRect(),
-        b = document.querySelector('.banner__depth').getBoundingClientRect();
+    clash = page.evaluate("""() => { const a = document.querySelector('.scene__hint').getBoundingClientRect(),
+        b = document.querySelector('.scene__clock').getBoundingClientRect();
         return a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom; }""")
-    check(not clash, "the banner's hint and depth label don't overlap")
+    check(not clash, "the scene's hint and clock don't overlap")
+    right = page.evaluate("document.querySelector('.scene__hint').getBoundingClientRect().right")
+    check(right <= 320, f"the hint fits ({right:.0f}px)")
     og = page.evaluate("""() => new Promise((ok) => { const i = new Image();
         i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = 'assets/og.jpg'; })""")
     check(og == [1200, 630], f"the link preview image is 1200x630 {og}")
@@ -324,17 +345,18 @@ def run_reduced(browser, engine):
     page = ctx.new_page()
     page.goto(BASE, wait_until="networkidle")
     page.wait_for_timeout(600)
-    snap = "document.querySelector('#banner-canvas').toDataURL().length + ':' + document.querySelector('#banner-depth').textContent"
-    a = page.evaluate(snap)
-    page.wait_for_timeout(800)
-    check(a == page.evaluate(snap), "with reduced motion the banner holds still")
+    check(running(page) == 0, f"with reduced motion nothing in the scene moves on its own ({running(page)} running)")
+    boat = page.evaluate("getComputedStyle(document.querySelector('.boat-track')).transform")
+    check(boat not in ("none", ""), f"the boat still sits on the water ({boat})")
     offset = page.evaluate("getComputedStyle(document.querySelector('.pen path')).strokeDashoffset")
     check(offset in ("0", "0px"), f"the pen marks are drawn already, not drawn in ({offset})")
-    b = banner_box(page)
-    page.mouse.move(b["left"] + 4, b["y"])
-    page.mouse.move(b["left"] + b["w"] - 4, b["y"], steps=8)
-    page.wait_for_timeout(900)
-    check(a != page.evaluate(snap), "sliding across it still slices: that motion is yours")
+    b = scene_box(page)
+    before = clock(page)
+    page.mouse.move(b["left"] + 40, b["y"])
+    page.mouse.down()
+    page.mouse.move(b["left"] + 40 + b["w"] / 3, b["y"], steps=8)
+    page.mouse.up()
+    check(clock(page) != before, "dragging still changes the time: that motion is yours")
     ctx.close()
 
 
@@ -347,8 +369,10 @@ def run_no_js(browser, engine):
         check(page.locator(f"#{sid} h2").first.is_visible(), f"#{sid} heading is visible without JavaScript")
     check(page.locator("#work-wildid .proj__more").is_visible(), "without JavaScript each project shows its write-up")
     check(page.locator("#skill-python a").first.is_visible(), "without JavaScript each skill lists its projects")
-    img = page.evaluate("getComputedStyle(document.querySelector('#banner')).backgroundImage")
-    check("banner.jpg" in img, f"without JavaScript the banner shows the still ({img[:60]})")
+    sky = page.evaluate("getComputedStyle(document.querySelector('#scene')).getPropertyValue('--sky-top').trim()")
+    check(sky == "#4a8edd", f"without JavaScript the scene shows a late afternoon ({sky!r})")
+    check(page.locator("#scene .scene__art").is_visible() and page.is_hidden(".scene__clock"),
+          "the drawing shows, and the clock (which needs the script) does not")
     ctx.close()
 
 

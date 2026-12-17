@@ -1,24 +1,21 @@
 /* Harigovind R: portfolio.
-   One quiet column on dotted paper. The loud thing is the banner: the live
-   gyroid on lanyard red. The red pen marks the words worth marking. */
+   One quiet column on dotted paper, in cool greys with a blue pen. The colour
+   lives in the banner: the Kerala backwaters at the visitor's time of day. */
 
 :root {
   --paper: #ffffff;
-  --ink: #1b1a18;
-  --ink-2: #3d3b37;
-  --muted: #6f6c66;
-  --rule: #e2dfd9;
-  --dot: #d9d5cc;
-  --chip: #f2f0ec;
-  --hover: #f7f6f3;
-  --pen: #e8261a;
-  --bar: rgba(255, 255, 255, 0.72);
-  --shadow: rgba(40, 30, 20, 0.16);
-  --h0: #efede9; --h1: #ffd0c8; --h2: #ff9c8d; --h3: #ff5b47; --h4: #d21d10;
-
-  --red: #ff2a1f;
-  --bone: #f6f3ee;
-  --ok: #2f9e44;
+  --ink: #161a22;
+  --ink-2: #3a404c;
+  --muted: #677081;
+  --rule: #e0e4ea;
+  --dot: #d3d8e0;
+  --chip: #f0f2f6;
+  --hover: #f6f7fa;
+  --pen: #2f55d4;
+  --bar: rgba(255, 255, 255, 0.74);
+  --shadow: rgba(22, 30, 50, 0.16);
+  --h0: #edf0f5; --h1: #c9d6fa; --h2: #92abf3; --h3: #5577e5; --h4: #2a44b6;
+  --ok: #23a05a;
 
   --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -29,20 +26,12 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #131312; --ink: #edebe6; --ink-2: #cfccc5; --muted: #9b988f;
-    --rule: #2c2b28; --dot: #2a2926; --chip: #1f1e1c; --hover: #1a1918;
-    --pen: #ff5a4a; --bar: rgba(30, 29, 27, 0.72); --shadow: rgba(0, 0, 0, 0.5);
-    --h0: #232220; --h1: #5a1d17; --h2: #8e261b; --h3: #d2301f; --h4: #ff6a55;
-    color-scheme: dark;
-  }
-}
+/* Dark only when asked for with the toggle; the page starts light for everyone. */
 :root[data-theme="dark"] {
-  --paper: #131312; --ink: #edebe6; --ink-2: #cfccc5; --muted: #9b988f;
-  --rule: #2c2b28; --dot: #2a2926; --chip: #1f1e1c; --hover: #1a1918;
-  --pen: #ff5a4a; --bar: rgba(30, 29, 27, 0.72); --shadow: rgba(0, 0, 0, 0.5);
-  --h0: #232220; --h1: #5a1d17; --h2: #8e261b; --h3: #d2301f; --h4: #ff6a55;
+  --paper: #111318; --ink: #e8eaf0; --ink-2: #c4c9d4; --muted: #8e95a4;
+  --rule: #262a34; --dot: #232833; --chip: #1b1e27; --hover: #171a22;
+  --pen: #8ea6ff; --bar: rgba(24, 27, 35, 0.74); --shadow: rgba(0, 0, 0, 0.5);
+  --h0: #1d212b; --h1: #1f3160; --h2: #2e4a9a; --h3: #4a6ee0; --h4: #8ea6ff;
   color-scheme: dark;
 }
 
@@ -127,57 +116,106 @@ button { font: inherit; color: inherit; }
 .ico--sun { display: none; }
 :root[data-theme="dark"] .ico--sun { display: block; }
 :root[data-theme="dark"] .ico--moon { display: none; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .ico--sun { display: block; }
-  :root:not([data-theme="light"]) .ico--moon { display: none; }
-}
 
-/* ── the banner */
-.banner {
+/* ── the scene: the backwaters at your time of day.
+   Its colours are custom properties that js/scene.js sets from the clock;
+   these defaults are a late afternoon, for when the script hasn't run. */
+.scene {
+  --sky-top: #4a8edd; --sky-bot: #f2dfb9; --sun: #ffe8a6; --hill: #8ea8be; --bank: #436f4e;
+  --water-1: #ced9c7; --water-2: #387e9f; --shine: #fff6dd; --palm: #2b6a44; --trunk: #6e4e34;
+  --hull: #623e29; --thatch: #bf8e51; --window: #3b2a1f; --sil: #2e3941; --scene-ink: #132c4a;
+  --stars: 0; --flies: 0; --birds: 0.9; --glow: 0.55; --lamp: 0; --glint: 0.5;
   position: relative;
   height: 300px;
   overflow: hidden;
-  background: var(--red) url("assets/banner.jpg") center / cover;
+  background: var(--sky-top);
   touch-action: pan-y;          /* a vertical swipe still scrolls the page */
-  cursor: ew-resize;
+  cursor: grab;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.banner:focus-visible { outline-offset: -4px; border-radius: 0; outline-color: var(--bone); }
-.banner__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* the still is for the moment before the script runs; the live canvas is see-through between struts */
-.banner.is-live { background-image: none; }
-.banner::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
-  background: linear-gradient(to bottom, rgba(255, 42, 31, 0), rgba(238, 34, 24, 0.82) 72%, rgb(226, 30, 20));
-  pointer-events: none;
-}
-html:not(.js) .banner { cursor: auto; }
-html:not(.js) .banner__hint, html:not(.js) .banner__depth { display: none; }
+.scene.is-dragging { cursor: grabbing; }
+.scene:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 0; }
+html:not(.js) .scene { cursor: auto; }
+html:not(.js) .scene__hint, html:not(.js) .scene__clock { display: none; }
+.scene__art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene__art * { transform-box: view-box; }
 
-.banner__hint {
+.stars { fill: #fff; }
+.sil { stroke: var(--sil); }
+.sil-fill { fill: var(--sil); stroke: none; }
+.sil-all { stroke: var(--sil); fill: none; stroke-linecap: round; }
+.birds { stroke: var(--sil); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.shimmer { fill: none; stroke-width: 1.3; stroke-linecap: round; opacity: 0.4; }
+.rachis { stroke-width: 2.4; }
+.leaflets { stroke-width: 1.45; }
+
+/* resting places, for reduced motion and before anything moves */
+.boat-track { transform: translate(400px, 236px); }
+.birds__flock { transform: translate(250px, 66px); }
+
+/* the drawing's own slow motion */
+.boat-track { animation: drift 160s linear -78s infinite; }
+@keyframes drift { from { transform: translate(-110px, 236px); } to { transform: translate(890px, 236px); } }
+.boat { animation: bob 3.8s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(1.6px); } }
+.palm__crown { transform-origin: 640px 94px; animation: sway 6.5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.6deg); } }
+.net { transform-origin: 212px 196px; animation: dip 16s ease-in-out infinite; }
+@keyframes dip { 0%, 30% { transform: rotate(0); } 48%, 66% { transform: rotate(15deg); } 86%, 100% { transform: rotate(0); } }
+.birds__flock { animation: fly 46s linear -12s infinite; }
+@keyframes fly { from { transform: translate(-60px, 74px); } to { transform: translate(830px, 48px); } }
+.birds__flock path { animation: flap 0.55s ease-in-out infinite alternate; transform-origin: center; transform-box: fill-box; }
+@keyframes flap { to { transform: scaleY(0.45); } }
+.stars .tw { animation: twinkle 3.2s ease-in-out infinite alternate; }
+.stars .tw:nth-child(8n) { animation-delay: -1.7s; }
+@keyframes twinkle { to { opacity: 0.25; } }
+.flies circle { animation: glowfly 2.6s ease-in-out infinite alternate; }
+@keyframes glowfly { from { opacity: 0.15; transform: translate(0, 0); } to { opacity: 1; transform: translate(4px, -3px); } }
+.shimmer path { animation: shimmer 7s ease-in-out infinite alternate; }
+@keyframes shimmer { to { transform: translateX(10px); opacity: 0.25; } }
+.glint__shine { animation: glint 2.4s ease-in-out infinite alternate; }
+@keyframes glint { to { opacity: 0.6; } }
+.ripples ellipse { stroke-width: 1.4; animation: ripple 1.7s cubic-bezier(0.2, 0.6, 0.3, 1) forwards; }
+@keyframes ripple { from { transform: scale(1); opacity: 0.9; } to { transform: scale(9); opacity: 0; stroke-width: 0.25; } }
+
+.scene.is-paused *, .scene.is-paused { animation-play-state: paused !important; }
+.scene.is-still .scene__art * { animation: none !important; }
+.scene.is-still .ripples ellipse { opacity: 0; }
+
+.scene__hint {
   position: absolute; z-index: 1; right: 22px; bottom: 16px;
   display: flex; align-items: flex-end; gap: 4px;
-  font: 400 17px/1.1 var(--hand); color: var(--bone);
+  font: 400 17px/1.1 var(--hand); color: var(--scene-ink);
+  text-shadow: 0 0 5px var(--sky-bot), 0 0 12px var(--sky-bot), 0 0 2px var(--sky-bot);
   transform: rotate(-2.5deg);
-  text-shadow: 0 1px 10px rgba(110, 8, 2, 0.45);
   transition: opacity 0.5s 0.4s;
   pointer-events: none;
 }
-.banner__arrow {
+.scene__arrow {
   width: 46px; height: 18px; margin-bottom: 4px; order: -1; transform: scaleX(-1) rotate(8deg);
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
-.banner.is-touched .banner__hint { opacity: 0; }
-.banner__depth {
-  position: absolute; z-index: 1; left: 18px; bottom: 14px;
-  padding: 4px 7px; border-radius: 6px; background: rgba(196, 22, 12, 0.72);
-  font: 400 11.5px/1 var(--mono); color: var(--bone);
-  letter-spacing: 0.01em; font-variant-numeric: tabular-nums;
-  pointer-events: none;
+.scene.is-touched .scene__hint { opacity: 0; }
+.scene__clock {
+  position: absolute; z-index: 1; left: 16px; bottom: 14px;
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px 5px 4px 10px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px -4px rgba(10, 20, 40, 0.3);
+  font-size: 12.5px; line-height: 20px; color: #2a3140;
 }
-.banner__depth span:first-child { opacity: 0.75; }
+.scene__clock #scene-time { font: 500 12.5px var(--mono); font-variant-numeric: tabular-nums; color: #161a22; }
+.scene__where { margin-left: 5px; padding-right: 5px; }
+.scene__now {
+  margin-left: 4px; height: 20px; padding: 0 9px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #161a22; color: #fff; font-size: 11.5px; font-weight: 500;
+}
+.scene__now[hidden] { display: none; }
+.scene.is-scrubbed .scene__where { display: none; }
+.scene.is-scrubbed .scene__clock { padding-right: 5px; }
 
 /* ── intro */
 .intro { padding: 26px var(--pad) 42px; }
@@ -188,6 +226,7 @@ html:not(.js) .banner__hint, html:not(.js) .banner__depth { display: none; }
 }
 .place { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; color: var(--muted); }
 .place .ico { width: 16px; height: 16px; }
+.place__time { margin-left: -5px; }
 .lede {
   margin-top: 18px;
   font-size: 21px; line-height: 1.4; font-weight: 600; letter-spacing: -0.015em;
@@ -458,11 +497,10 @@ html:not(.js) .skill__name { cursor: auto; }
 @media (max-width: 640px) {
   :root { --pad: 18px; }
   .bar { top: 10px; right: 10px; }
-  .banner { height: 220px; }
-  .banner__hint { right: 14px; bottom: 11px; font-size: 15px; }
-  .banner__arrow { display: none; }
-  .banner__depth { left: 12px; bottom: 11px; }
-  .banner__depth span:first-child { display: none; }
+  .scene { height: 240px; }
+  .scene__hint { right: 14px; bottom: 13px; font-size: 15px; }
+  .scene__arrow { display: none; }
+  .scene__clock { left: 12px; bottom: 12px; }
   .intro { padding-top: 22px; }
   .name { font-size: 23px; }
   .lede { font-size: 19px; }
@@ -487,8 +525,8 @@ html:not(.js) .skill__name { cursor: auto; }
 }
 
 @media (max-width: 420px) {
-  /* not enough room for both along the foot: the depth goes to the top corner */
-  .banner__depth { top: 14px; bottom: auto; }
+  /* short forms, so the hint and the clock share the foot of the scene */
+  .scene__hint .long, .scene__where { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
