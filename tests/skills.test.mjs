@@ -15,7 +15,7 @@ test("on the page, Python's stack is its projects' skills, and Swift stands alon
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const work = Object.fromEntries([...html.matchAll(/data-skill="([^"]+)" data-work="([^"]+)"/g)].map((m) => [m[1], m[2].split(" ")]));
   const n = neighbours(work);
-  assert.deepEqual(new Set(n.python), new Set(["dart", "flutter", "pandas", "sklearn", "typescript", "django", "fastapi", "flask", "numpy", "pytorch", "react", "scipy"]));
+  assert.deepEqual(new Set(n.python), new Set(["dart", "flutter", "pandas", "sklearn", "django", "flask", "numpy", "pytorch", "scipy"]));
   assert.ok(!n.python.includes("javascript") && !n.python.includes("htmlcss"));
   assert.deepEqual(n.swift, []);
   assert.deepEqual(new Set(n.express), new Set(["javascript", "nodejs"]));

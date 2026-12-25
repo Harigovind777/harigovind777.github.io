@@ -45,7 +45,7 @@ PROJECTS = [
     ("voter",     "Voter Lookup",    "project"),
     ("zsi",       "ZSI Field App",   "project"),
     ("resume",    "Resume Analyzer", "project"),
-    ("pictalog",  "Pictalog",        "project"),
+    ("sutram",    "Sutram",          "project"),
     ("glasslock", "GlassLock",       "project"),
 ]
 
@@ -60,7 +60,7 @@ PAGE = {
     "voter":     ("Panchayath voter lookup", "#work-voter"),
     "zsi":       ("ZSI field app",           "#work-zsi"),
     "resume":    ("AI resume analyzer",      "#work-resume"),
-    "pictalog":  ("Pictalog",                "#work-pictalog"),
+    "sutram":    ("Sutram",                  "#work-sutram"),
     "glasslock": ("GlassLock",               "#work-glasslock"),
 }
 KIND = {"team": "team project", "thesis": "thesis", "internship": "internship", "project": "project"}
@@ -71,7 +71,7 @@ SKILLS = {
     "django": "Django", "flask": "Flask", "pytorch": "PyTorch",
     "sklearn": "scikit-learn", "numpy": "NumPy", "scipy": "SciPy",
     "pandas": "pandas", "flutter": "Flutter", "dart": "Dart",
-    "swift": "Swift", "fastapi": "FastAPI", "react": "React",
+    "swift": "Swift",
 }
 
 EDGES = [
@@ -93,7 +93,7 @@ EDGES = [
 ] + [
     ("resume", s) for s in ("htmlcss", "javascript")
 ] + [
-    ("pictalog", s) for s in ("python", "fastapi", "react", "typescript")
+    ("sutram", s) for s in ("python", "pytorch")
 ] + [
     ("glasslock", s) for s in ("swift",)
 ]

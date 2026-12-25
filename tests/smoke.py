@@ -246,7 +246,7 @@ TRACE = """() => {
              iconPython: icon('python'), iconSwift: icon('swift'),
              muted: getComputedStyle(document.documentElement).getPropertyValue('--muted').trim() };
 }"""
-PY_STACK = sorted(["dart", "flutter", "pandas", "sklearn", "typescript", "django", "fastapi", "flask", "numpy", "pytorch", "react", "scipy"])
+PY_STACK = sorted(["dart", "flutter", "pandas", "sklearn", "django", "flask", "numpy", "pytorch", "scipy"])
 
 
 def rgb(hexc):

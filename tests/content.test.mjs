@@ -11,11 +11,11 @@ test("the fusion result credits high-fidelity runs, not measurements", () => {
   assert.match(html, /four high-fidelity/);
 });
 
-test("Bhaktiganam is not on the page", () => {
-  assert.doesNotMatch(html, /bhaktiganam|temple’s music player/i);
+test("Bhaktiganam and Pictalog are not on the page", () => {
+  assert.doesNotMatch(html, /bhaktiganam|temple’s music player|pictalog/i);
 });
 
-const PROJECT_IDS = ["work-wildid", "work-scaffold", "work-pictalog", "work-glasslock", "work-agentapi",
+const PROJECT_IDS = ["work-wildid", "work-scaffold", "work-sutram", "work-glasslock", "work-agentapi",
   "work-medlab", "work-voter", "work-resume", "work-zsi"];
 const cards = [...html.matchAll(/<article class="proj" id="([^"]+)">([\s\S]*?)<\/article>/g)];
 
@@ -56,21 +56,21 @@ test("the stack is one categorized list, with nothing said twice", () => {
   assert.doesNotMatch(html, /class="belt"/, "the old list is gone");
 });
 
-test("18 skills have projects behind them: a toggle button, a count, and the projects named", () => {
+test("16 skills have projects behind them: a toggle button, a count, and the projects named", () => {
   const withWork = [...index.matchAll(/<li class="skill" data-skill="([^"]+)" data-work="([^"]+)"[^>]*><button class="skill__name" type="button" aria-pressed="false">[\s\S]*?<span class="skill__n">(\d+)<span class="sr-only"> projects?<\/span><\/span><\/button>/g)];
-  assert.equal(withWork.length, 18);
+  assert.equal(withWork.length, 16);
   for (const [, id, work, n] of withWork) {
     assert.equal(work.split(" ").length, Number(n), `${id}: the count is the number of projects`);
     assert.equal([...skillItem(id).matchAll(/<a href=/g)].length, Number(n), `${id}: a link for each project`);
   }
   const plain = [...index.matchAll(/<li class="skill skill--plain"[^>]*><span class="skill__name">[\s\S]*?<\/span><\/li>/g)];
-  assert.equal(plain.length, 17);
+  assert.equal(plain.length, 19);
   for (const [li] of plain) assert.doesNotMatch(li, /class="skill__n"|<button/, "a skill with no projects has no count and no button");
 });
 
-test("Python is backed by WildID, Bone scaffold lab, NIELIT and Pictalog", () => {
+test("Python is backed by WildID, Bone scaffold lab, NIELIT and Sutram", () => {
   const hrefs = [...skillItem("python").matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ["#work-wildid", "#work-scaffold", "#job-nielit", "#work-pictalog"]);
+  assert.deepEqual(hrefs, ["#work-wildid", "#work-scaffold", "#job-nielit", "#work-sutram"]);
 });
 
 test("every skill has an icon; the ones without a logo get a stroke-only glyph", () => {
