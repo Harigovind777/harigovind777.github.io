@@ -1,4 +1,4 @@
-/* Harigovind R: portfolio. No framework, no build step.
+/* Hari Govind R: portfolio. No framework, no build step.
    Without this script the page still reads top to bottom: every project shows
    its full write-up, and every skill lists its work under its name. */
 
