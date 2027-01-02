@@ -87,6 +87,23 @@ $('#copy').onclick = async e => {
   }
 }
 
+/* Keyboard shortcuts: T (theme), M (sound), A (Human/Agent view), G (My Journey), ? (help). */
+{
+  const dlg = $('#keys-dialog')
+  if (dlg) dlg.onclick = e => { if (e.target === dlg) dlg.close() }
+  addEventListener('keydown', e => {
+    if (game || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) return
+    const k = e.key.toLowerCase()
+    if (k === 't') flipTheme()
+    else if (k === 'm') $('#sound')?.click()
+    else if (k === 'a') {
+      const next = $('[data-view][aria-pressed="false"]')
+      if (next) next.click()
+    } else if (k === 'g') $('#play')?.click()
+    else if (e.key === '?' && dlg) { dlg.open ? dlg.close() : dlg.showModal() }
+  })
+}
+
 /* Word-by-word focus reveal for bio + pointer radial spotlight on work cards. */
 if (MOTION) {
   const bio = $('#bio'), words = bio.textContent.split(/(?<= )/)
