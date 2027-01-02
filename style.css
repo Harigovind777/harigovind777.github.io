@@ -73,6 +73,8 @@ canvas { image-rendering: pixelated }
 .dots button { padding: 8px 3px; min-width: 11px }
 .dots button::before { content: ""; display: block; height: 5px; width: 5px; border-radius: 3px; background: rgb(255 255 255 / .5); transition: width .3s, background .3s }
 .dots [aria-pressed="true"]::before { width: 14px; background: #fff }
+.sky-label { position: absolute; left: 19px; bottom: 17px; padding: 4px 10px; border-radius: 9px; background: rgb(17 17 17 / .72); color: #e8e8e8; font: 600 11.5px/1.2 ui-monospace, Consolas, monospace; pointer-events: none }
+.playing .sky-label { display: none }
 .hud { position: absolute; inset: 0; font: 700 14px/1.2 ui-monospace, Consolas, monospace; color: #fff; text-shadow: 1px 1px 0 #000, 0 0 6px #000a; pointer-events: none; white-space: pre }
 .score { position: absolute; left: 16px; top: 13px }
 #place { position: absolute; left: 14px; max-width: calc(100% - 28px); white-space: normal; top: 38px; display: grid; gap: 1px; padding: 5px 9px; border-radius: 9px; background: #111c; font-size: 12px }

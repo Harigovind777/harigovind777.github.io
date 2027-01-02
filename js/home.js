@@ -298,7 +298,8 @@ function drawHouseboat(bx, by, night) {
 }
 
 const names = h => h < 10 ? 'Morning' : h < 16 ? 'Midday' : h < 19 ? 'Sunset' : 'Night'
-const dots = ['Now in Trivandrum', ...others.map(names)].map((n, i) => {
+const dotLabels = ['Now in Trivandrum', ...others.map(names)]
+const dots = dotLabels.map((n, i) => {
   const b = document.createElement('button')
   b.type = 'button'; b.title = n; b.setAttribute('aria-label', n); b.onclick = () => { clearInterval(turn); show(i) }
   $('.dots').append(b)
@@ -306,6 +307,7 @@ const dots = ['Now in Trivandrum', ...others.map(names)].map((n, i) => {
 })
 function show(i) {
   slide = i; dots.forEach((d, n) => d.setAttribute('aria-pressed', n === i))
+  if ($('#sky-label')) $('#sky-label').textContent = dotLabels[i]
   if (!W) return
   old.width = W; old.height = H; old.getContext('2d').drawImage(still, 0, 0)
   fade = MOTION ? 1 : 0; paint(); if (!MOTION) frame(0)
