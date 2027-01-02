@@ -73,3 +73,27 @@ test("all custom JS files parse cleanly with node --check", () => {
     execFileSync(process.execPath, ["--check", new URL(f, root).pathname]);
   }
 });
+
+test("SEO, PWA manifest, JSON-LD, and custom 404 page are present and valid", () => {
+  assert.match(read("robots.txt"), /Sitemap:\s+https:\/\/harigovind777\.github\.io\/sitemap\.xml/);
+  assert.match(read("sitemap.xml"), /https:\/\/harigovind777\.github\.io\/projects\.html/);
+  const manifest = JSON.parse(read("manifest.webmanifest"));
+  assert.equal(manifest.short_name, "Hari Govind R");
+  assert.ok(existsSync(new URL(manifest.icons[0].src, root)));
+  const page404 = read("404.html");
+  assert.match(page404, /404\./);
+  assert.match(page404, /href="\.\/"/);
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, "JSON-LD block missing");
+  const ld = JSON.parse(ldMatch[1]);
+  assert.equal(ld["@type"], "Person");
+  assert.equal(ld.name, "Hari Govind R");
+});
+
+test("interactive enhancements: live IST clock, banner badge, shortcuts dialog, and project deep-links", () => {
+  assert.match(html, /id="ist-time"/);
+  assert.match(html, /id="sky-label"/);
+  assert.match(html, /id="keys-dialog"/);
+  assert.match(read("js/projects.js"), /copy-link/);
+  assert.match(read("js/projects.js"), /location\.hash/);
+});
