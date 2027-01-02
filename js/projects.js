@@ -24,6 +24,19 @@ $$('.trunk').forEach((b, i) => {
     <path d="M4 48l74 37v26L4 74z" fill="${a}"/><path d="M152 48 78 85v26l74-37z" fill="${d}"/><path d="M4 48l74 37 74-37M4 74l74 37 74-37M78 85v26M4 48v26M152 48v26" ${gold}/>
     <path d="M36 74l12 6v18l-12-6z" fill="#e8e3d5"/><path d="M40 84l4 2v5l-4-2z" fill="#333"/></g></svg>`
   const lid = b.querySelector('.lid'), dialog = b.nextElementSibling
+  const slug = b.textContent.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  dialog.id = slug
+  const go = dialog.querySelector('.go')
+  if (go) {
+    const share = document.createElement('button')
+    share.type = 'button'; share.className = 'copy-link'; share.textContent = 'Copy link'
+    share.onclick = async () => {
+      const url = `${location.origin}${location.pathname}#${slug}`
+      try { await navigator.clipboard.writeText(url); share.textContent = 'Copied!' } catch { share.textContent = 'Copy failed' }
+      setTimeout(() => { share.textContent = 'Copy link' }, 1500)
+    }
+    go.append(share)
+  }
   let open = 0
   const lift = y => { open = y; Motion.animate(lid, { y: open ? -26 : 0, rotate: open ? -5 : 0 }, calm ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 15 }) }
   const rest = () => { if (!dialog.open) lift(0) }
@@ -31,8 +44,10 @@ $$('.trunk').forEach((b, i) => {
   b.onpointerleave = b.onblur = rest
   b.onclick = () => {
     lift(1); dialog.showModal(); beep(330); beep(495, .08)
+    history.replaceState(null, '', '#' + slug)
     if (!calm) Motion.animate(dialog, { opacity: [0, 1], y: [24, 0], scale: [.95, 1] }, { type: 'spring', stiffness: 320, damping: 24 })
   }
   dialog.onclick = e => { if (e.target === dialog) dialog.close() }
-  dialog.onclose = () => lift(0)
+  dialog.onclose = () => { lift(0); if (location.hash === '#' + slug) history.replaceState(null, '', location.pathname) }
+  if (location.hash === '#' + slug) { lift(1); dialog.showModal() }
 })

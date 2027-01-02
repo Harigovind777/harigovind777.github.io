@@ -269,6 +269,8 @@ dialog .keys-list { margin-top: 16px; display: grid; gap: 8px }
 dialog .keys-list li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px }
 dialog .keys-list kbd { min-width: 28px; height: 26px; padding: 0 7px; display: grid; place-items: center; border-radius: 6px; background: var(--hover); border: 1px solid var(--line); font: 600 12px ui-monospace, Consolas, monospace; color: var(--ink) }
 dialog .keys-list span { color: var(--soft) }
+dialog .go .copy-link { margin-left: auto; font-size: 13px; color: var(--soft); padding: 4px 8px; border-radius: 7px; border: 1px solid var(--line) }
+dialog .go .copy-link:hover { color: var(--ink); background: var(--hover) }
 dialog form { position: absolute; right: 14px; top: 14px }
 dialog form button { width: 34px; height: 34px; font-size: 22px; border-radius: 10px }
 dialog form button:hover { background: var(--hover) }
