@@ -77,6 +77,16 @@ $('#copy').onclick = async e => {
   setTimeout(() => { b.textContent = 'Copy text' }, 1600)
 }
 
+/* Live Trivandrum (IST) clock beside location. */
+{
+  const el = $('#ist-time')
+  if (el) {
+    const fmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true })
+    const tick = () => { el.textContent = '· ' + fmt.format(new Date()).toUpperCase() }
+    tick(); setInterval(tick, 30000)
+  }
+}
+
 /* Word-by-word focus reveal for bio + pointer radial spotlight on work cards. */
 if (MOTION) {
   const bio = $('#bio'), words = bio.textContent.split(/(?<= )/)
