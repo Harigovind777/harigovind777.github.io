@@ -1,0 +1,16 @@
+{
+  "name": "Hari Govind R — Portfolio",
+  "short_name": "Hari Govind R",
+  "description": "AI & ML engineer and full-stack web developer in Trivandrum, Kerala.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "assets/img/hari.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
