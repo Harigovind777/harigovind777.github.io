@@ -36,6 +36,7 @@
 
 ## Links
 - Portfolio: https://harigovind777.github.io/
+- All projects: https://harigovind777.github.io/projects.html
 - GitHub: https://github.com/Harigovind777
 - LinkedIn: https://www.linkedin.com/in/hari-govind-436230294/
 - Hugging Face: https://huggingface.co/HariGovind777
