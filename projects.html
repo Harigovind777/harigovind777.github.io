@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Hari Govind R</title>
+<meta name="description" content="Machine learning systems, language models, macOS tools, and web apps built by Hari Govind R.">
+<meta property="og:title" content="Projects | Hari Govind R">
+<meta property="og:description" content="Machine learning systems, language models, macOS tools, and web apps built by Hari Govind R.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harigovind777.github.io/projects.html">
+<meta property="og:image" content="https://harigovind777.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/hari.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { document.documentElement.dataset.theme = 'dark' }
+</script>
+<script src="js/motion.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/projects.js" defer></script>
+</head>
+<body>
+<main class="page projects">
+  <a class="back" href="./">← Home</a>
+  <h1>What I’ve built.</h1>
+  <p class="sub">Fine-tuned language models, field-ready ML classifiers, a voxel FEM thesis, macOS utilities, and fast web apps. Open a trunk to see what’s inside.</p>
+
+  <h2><i aria-hidden="true"></i>Top Projects</h2>
+  <ul class="trunks">
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Sutram-4B</button>
+      <dialog aria-label="Sutram-4B">
+        <h2>Sutram-4B</h2>
+        <p>Turns sarvamai/sarvam-translate (4B, Gemma-3) into a street-smart Kerala Manglish (ml-Latn) to English engine with a 125 MB QLoRA adapter and anti-loop decoding. Lifted gold chrF++ from 21.39 to 37.33 (+15.94), BLEU 5.8× (3.42 → 19.77), and dropped long-stress loops from 20% to 0.00%.</p>
+        <p class="tech">Python, PyTorch, QLoRA, Transformers, PEFT, Gradio</p>
+        <p class="go"><a class="btn" href="https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo" target="_blank" rel="noopener">Try the demo</a><a href="https://huggingface.co/HariGovind777/Sutram-4B" target="_blank" rel="noopener">Model ↗</a><a href="https://github.com/Harigovind777/sutram" target="_blank" rel="noopener">GitHub ↗</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>WildID</button>
+      <dialog aria-label="WildID">
+        <h2>WildID</h2>
+        <p>Built with the Zoological Survey of India: a Flutter app backed by an ensemble of EfficientNet-B0, ResNet-50, and MobileNet-V3 that identifies 66 CITES-protected marine species from a photo (98.47% top-1 accuracy, 50–400 ms) and falls back to an on-device model offline.</p>
+        <p class="tech">Flutter, Dart, PyTorch, Flask, Python</p>
+        <p class="go"><a class="btn" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">View on GitHub</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Bone Scaffold Lab</button>
+      <dialog aria-label="Bone Scaffold Lab">
+        <h2>Bone Scaffold Lab</h2>
+        <p>My B.Tech thesis: simulates 1,896 bone scaffold geometries across 18 architectures with a voxel FEM solver, fuses cheap runs with 4 high-fidelity runs via co-kriging (R² 0.83), and designs printable scaffolds backwards from a target. Caught random-split leakage (0.98 → 0.69 on unseen lattices).</p>
+        <p class="tech">Python, NumPy, SciPy, scikit-learn, Voxel FEM, Co-kriging, WebGL</p>
+        <img class="shot-preview" src="assets/shots/scaffold.jpg" width="1200" height="750" alt="Bone Scaffold Lab 3D gyroid scaffold web app" loading="lazy">
+        <p class="go"><a class="btn" href="mailto:hmk94302@gmail.com?subject=Bone%20Scaffold%20Lab%20Thesis">Ask for a walkthrough</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>GlassLock</button>
+      <dialog aria-label="GlassLock">
+        <h2>GlassLock</h2>
+        <p>Locks a Mac from an iPhone, from anywhere over mobile data, without stopping anything that is running. The display turns into frosted glass — you can see your work is alive, but no keys or clicks get through until Touch ID or your Mac password unlocks it.</p>
+        <p class="tech">Swift, macOS, Apple Shortcuts</p>
+        <p class="go"><a class="btn" href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener">View on GitHub</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Medlab Enterprises</button>
+      <dialog aria-label="Medlab Enterprises">
+        <h2>Medlab Enterprises</h2>
+        <p>Built and shipped during my internship: a 5-page distributor website for the AOSYS orthopedic implant line covering 9 product lines across 4 Kerala districts. Hand-coded in plain HTML, CSS, and JavaScript with zero dependencies so it loads fast on mobile.</p>
+        <p class="tech">HTML, CSS, JavaScript</p>
+        <img class="shot-preview" src="assets/shots/medlab.jpg" width="1200" height="750" alt="Medlab Enterprises distributor website" loading="lazy">
+        <p class="go"><a class="btn" href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Open the site</a><a href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener">GitHub ↗</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Agent Task API</button>
+      <dialog aria-label="Agent-Ready Task API">
+        <h2>Agent-Ready Task API</h2>
+        <p>An Express REST task API designed to be driven by AI agents as well as people. Exposes a tool-discovery manifest and an instruction endpoint that plans or executes tasks alongside standard REST CRUD, filtering, comments, and stats.</p>
+        <p class="tech">Node.js, Express, JavaScript</p>
+        <p class="go"><a class="btn" href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">View on GitHub</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+  </ul>
+
+  <h2><i aria-hidden="true"></i>More Builds</h2>
+  <ul class="trunks">
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>Voter Lookup</button>
+      <dialog aria-label="Panchayath Voter Lookup">
+        <h2>Panchayath Voter Lookup</h2>
+        <p>A fast TypeScript web app for searching residents and booth-level voter counts across Pallichal Panchayat, built around real local administrative data.</p>
+        <p class="tech">TypeScript, Next.js, CSS</p>
+        <p class="go"><a class="btn" href="https://github.com/Harigovind777/Website" target="_blank" rel="noopener">View on GitHub</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>AI Resume Analyzer</button>
+      <dialog aria-label="AI Resume Analyzer">
+        <h2>AI Resume Analyzer</h2>
+        <p>Reads a CV entirely in the browser with no backend and returns structured role-match scoring and concrete rewrite suggestions instead of naive keyword counts.</p>
+        <p class="tech">JavaScript, HTML, CSS</p>
+        <p class="go"><a class="btn" href="https://github.com/Harigovind777?tab=repositories" target="_blank" rel="noopener">Browse GitHub</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+    <li>
+      <button type="button" class="trunk" aria-haspopup="dialog"><span class="art"></span>ZSI Field App</button>
+      <dialog aria-label="ZSI Field App">
+        <h2>ZSI Field App</h2>
+        <p>A private Flutter mobile application built for the Zoological Survey of India’s zoology department for structured field data collection and offline survey management.</p>
+        <p class="tech">Flutter, Dart</p>
+        <p class="go"><a class="btn" href="mailto:hmk94302@gmail.com?subject=ZSI%20Field%20App">Ask about this project</a></p>
+        <form method="dialog"><button aria-label="Close">×</button></form>
+      </dialog>
+    </li>
+  </ul>
+
+  <footer>
+    <div class="contact">
+      <p><a href="mailto:hmk94302@gmail.com">hmk94302@gmail.com</a> <button type="button" id="copy-email" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2V8a2 2 0 0 0-2-2H6V4a2 2 0 0 1 2-2ZM4 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/></svg></button></p>
+      <p>© 2027 Hari Govind R</p>
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
+  </footer>
+</main>
+</body>
+</html>

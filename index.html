@@ -1,546 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hari Govind R: web developer &amp; machine learning</title>
-<meta name="description" content="Hari Govind R, web developer in Trivandrum, Kerala. B.Tech AI &amp; ML, class of 2027. I build web systems, and models I try hard to break before anyone else does.">
-<meta name="author" content="Hari Govind R">
-<meta name="theme-color" content="#111318">
-<meta name="color-scheme" content="dark light">
-<link rel="canonical" href="https://harigovind777.github.io/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hari Govind R | AI &amp; ML engineer and web developer in Trivandrum, India</title>
+<meta name="description" content="Hari Govind R builds web systems, fine-tuned language models, and field-ready machine learning tools. AI &amp; ML student at Chinmaya Vishwa Vidyapeeth, based in Trivandrum, Kerala.">
+<meta property="og:title" content="Hari Govind R | AI &amp; ML engineer and web developer in Trivandrum, India">
+<meta property="og:description" content="Hari Govind R builds web systems, fine-tuned language models, and field-ready machine learning tools in Trivandrum, Kerala.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hari Govind R: web developer &amp; machine learning">
-<meta property="og:description" content="B.Tech AI &amp; ML, class of 2027, Trivandrum. I build web systems, and models I try hard to break before anyone else does.">
 <meta property="og:url" content="https://harigovind777.github.io/">
 <meta property="og:image" content="https://harigovind777.github.io/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://harigovind777.github.io/">
+<link rel="icon" href="assets/img/hari.jpg" type="image/jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Kalam&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script>(function () {
-  var d = document.documentElement, t = null;
-  d.classList.add("js");
-  try { t = localStorage.getItem("theme"); } catch (e) {}
-  // Dark (and the scene at midnight) unless the visitor chose light before.
-  d.dataset.theme = t === "light" ? "light" : "dark";
-})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.theme || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') } catch { document.documentElement.dataset.theme = 'dark' }
+</script>
+<script src="js/motion.js" defer></script>
+<script src="js/common.js" defer></script>
+<script src="js/home.js" defer></script>
+<script src="js/journey.js" defer></script>
+<script src="js/banners.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-github" viewBox="0 0 24 24"><path class="solid" d="M12 .6a11.4 11.4 0 0 0-3.6 22.2c.57.1.78-.25.78-.55v-2c-3.17.69-3.84-1.36-3.84-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.03-.7.08-.69.08-.69 1.15.08 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.53-.29-5.2-1.27-5.2-5.63 0-1.24.45-2.26 1.18-3.06-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.62 1.57.23 2.73.11 3.02.73.8 1.18 1.82 1.18 3.06 0 4.37-2.67 5.33-5.21 5.62.41.35.77 1.04.77 2.1v3.12c0 .3.2.66.79.55A11.4 11.4 0 0 0 12 .6Z"/></symbol>
-  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3.5"/><path d="M8 10.5v6M12 16.5v-6m0 2.8c0-1.6 1.1-2.8 2.6-2.8s2.4 1.1 2.4 2.8v3.2"/><circle class="solid" cx="8" cy="7.6" r="1.1"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
-  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6.5A2.5 2.5 0 0 0 13 4H6.5A2.5 2.5 0 0 0 4 6.5V13a2.5 2.5 0 0 0 2.5 2.5h2"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11Z"/><path d="M13.5 3.5v4h4M9.2 12.5h5.6M9.2 16h5.6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.3 6.3 0 0 0 10.1 10.1Z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5Z"/><path d="M6.5 11.2v4.3c0 1.5 2.5 2.9 5.5 2.9s5.5-1.4 5.5-2.9v-4.3M21.5 9v5"/></symbol>
-  <symbol id="p-fish" viewBox="0 0 24 24"><path d="M2.5 12c2.4-3.3 5.3-5 8.4-5 3.2 0 5.9 1.8 7.4 5-1.5 3.2-4.2 5-7.4 5-3.1 0-6-1.7-8.4-5Z"/><path d="m18.3 12 3.2-3.6v7.2Z"/><path d="M10.6 7.2c1.2 1.4 1.6 3 1.3 4.6"/><circle class="solid accent" cx="6.6" cy="11.3" r="1"/></symbol>
-  <symbol id="p-scaffold" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="8.6" cy="8.6" r="2"/><circle cx="15.4" cy="8.6" r="2"/><circle cx="8.6" cy="15.4" r="2"/><circle cx="15.4" cy="15.4" r="2"/><circle class="accent" cx="12" cy="12" r="1"/></symbol>
-  <symbol id="p-sutram" viewBox="0 0 24 24"><path d="M4 5.5h11.5a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H10l-3.8 3v-3H4a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2Z"/><path class="accent" d="M6.8 10.2h5.8M9.7 8.4v1.8m-2 2.4c1.3-.3 2.5-1.1 3.3-2.4m-1.6.9 2.2 1.7"/><path d="M17.5 10.5h2.5a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-1.5v2.2l-2.8-2.2H12"/></symbol>
-  <symbol id="p-glass" viewBox="0 0 24 24"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2V15h-15Z"/><path d="M2.5 18.5h19"/><rect class="accent" x="9.8" y="9.4" width="4.4" height="3.4" rx=".7"/><path class="accent" d="M10.8 9.4v-.7a1.2 1.2 0 0 1 2.4 0v.7"/></symbol>
-  <symbol id="p-agent" viewBox="0 0 24 24"><path d="M8 4.5c-2 0-2.6 1.2-2.6 3v1.8c0 1.4-.7 2.7-2.1 2.7 1.4 0 2.1 1.3 2.1 2.7v1.8c0 1.8.6 3 2.6 3M16 4.5c2 0 2.6 1.2 2.6 3v1.8c0 1.4.7 2.7 2.1 2.7-1.4 0-2.1 1.3-2.1 2.7v1.8c0 1.8-.6 3-2.6 3"/><path class="accent" d="M12 8.6v6.8M8.6 12h6.8"/></symbol>
-  <symbol id="p-med" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18"/><path class="accent" d="M12 11v6M9 14h6"/></symbol>
-  <symbol id="p-ballot" viewBox="0 0 24 24"><path d="M4 12.5h16V20H4z"/><path d="M8.5 12.5V4.5h7v8"/><path class="accent" d="m10.4 8.4 1.2 1.2 2-2.3"/></symbol>
-  <symbol id="p-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path class="accent" d="m9 14 2 2 4-4.5"/></symbol>
-  <symbol id="p-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13.5 14-14 .2 8.5-5 14-14 14Z"/><path class="accent" d="M5 19 13.5 10.5"/></symbol>
-</svg>
-
-<div class="page">
-
-<header class="bar" id="bar">
-  <a class="bar__btn" href="https://github.com/Harigovind777" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
-  <button class="bar__btn" type="button" id="theme" aria-label="Switch to light theme, and noon"><svg class="ico ico--sun"><use href="#i-sun"/></svg><svg class="ico ico--moon"><use href="#i-moon"/></svg></button>
-  <a class="bar__link" href="assets/Harigovind-R-Resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a class="bar__cta" href="mailto:hmk94302@gmail.com">Email me</a>
-</header>
-
-<main id="main">
-
-<!-- ───────────────────────────────────────── the backwaters: midnight in dark mode, noon in light -->
-<div class="scene" id="scene" role="slider" tabindex="0"
-     aria-label="The Kerala backwaters. Drag across, or use the arrow keys, to change the time of day"
-     aria-valuemin="0" aria-valuemax="1439" aria-valuenow="0" aria-valuetext="12:00 am">
-  <svg class="scene__art" viewBox="0 0 768 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky-top)"/><stop offset="1" style="stop-color:var(--sky-bot)"/></linearGradient>
-      <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--water-1)"/><stop offset="1" style="stop-color:var(--water-2)"/></linearGradient>
-      <radialGradient id="g-glow"><stop offset="0" style="stop-color:var(--sun)" stop-opacity=".85"/><stop offset=".4" style="stop-color:var(--sun)" stop-opacity=".25"/><stop offset="1" style="stop-color:var(--sun)" stop-opacity="0"/></radialGradient>
-      <radialGradient id="g-warm"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="g-fly"><stop offset="0" stop-color="#fff6b0"/><stop offset=".35" stop-color="#ffe76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffe76a" stop-opacity="0"/></radialGradient>
-      <clipPath id="c-above"><rect width="768" height="201"/></clipPath>
-      <symbol id="s-palm" viewBox="0 0 40 60" overflow="visible">
-        <g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M20 60c1.2-14-.8-28 1-43" stroke-width="2.4"/><g stroke-width="2.8"><path d="M21 17c-7-6-14-5-20 1"/><path d="M21 17c7-7 14-6 19 0"/><path d="M21 17c-4-9-10-12-15-11"/><path d="M21 17c4-9 10-12 15-11"/><path d="M21 17c-3 5-8 9-13 11"/><path d="M21 17c3 5 8 9 13 11"/></g></g>
-      </symbol>
-      <g id="s-boat">
-        <circle cx="0" cy="-14" r="34" fill="url(#g-warm)" style="opacity:var(--lamp)"/>
-        <path d="M-58 -23L-77 15" class="sil" stroke-width="1.6" fill="none"/>
-        <path d="M-58 -12v-12" class="sil" stroke-width="3.4" stroke-linecap="round" fill="none"/>
-        <circle cx="-58" cy="-28" r="3.1" class="sil-fill"/>
-        <path d="M-70-20C-64-9-50-2-30 0h62c20-2 32-9 38-20-10 8-22 11-38 11h-62c-16 0-30-3-40-11z" style="fill:var(--hull)"/>
-        <path d="M-45-9c0-25 92-25 92 0z" style="fill:var(--thatch)"/>
-        <path d="M-31-9c0-18 64-18 64 0M-15-9c0-20 32-20 32 0" fill="none" style="stroke:var(--hull)" stroke-opacity=".35" stroke-width="1"/>
-        <g style="fill:var(--window)"><rect x="-29" y="-17" width="10" height="6" rx="1.5"/><rect x="-13" y="-18" width="10" height="7" rx="1.5"/><rect x="3" y="-18" width="10" height="7" rx="1.5"/><rect x="19" y="-17" width="10" height="6" rx="1.5"/></g>
-      </g>
-    </defs>
-
-    <rect width="768" height="300" fill="url(#g-sky)"/>
-    <g class="stars" style="opacity:var(--stars)"><circle class="tw" cx="250.1" cy="27.7" r="1.4"/><circle cx="40.7" cy="124.3" r="0.6"/><circle cx="281.9" cy="14.4" r="1.2"/><circle cx="167.2" cy="18.4" r="1"/><circle class="tw" cx="57.1" cy="19.1" r="1"/><circle cx="48.9" cy="87.4" r="0.7"/><circle cx="483.3" cy="90" r="0.6"/><circle cx="442.6" cy="63.1" r="0.7"/><circle class="tw" cx="39.4" cy="129.6" r="0.8"/><circle cx="322.5" cy="83.9" r="1.2"/><circle cx="238.4" cy="123.5" r="0.7"/><circle cx="82.3" cy="88.3" r="0.7"/><circle class="tw" cx="287" cy="84.9" r="0.6"/><circle cx="432.9" cy="95.1" r="1"/><circle cx="521.1" cy="67.6" r="0.8"/><circle cx="357.9" cy="139" r="0.8"/><circle class="tw" cx="231.8" cy="120.4" r="1.4"/><circle cx="596.7" cy="17.8" r="0.8"/><circle cx="403.1" cy="132" r="1.4"/><circle cx="345.1" cy="93.7" r="0.6"/><circle class="tw" cx="93.7" cy="66.2" r="0.8"/><circle cx="119.5" cy="76.4" r="0.6"/><circle cx="735.1" cy="17.2" r="1.2"/><circle cx="439.5" cy="132.1" r="0.8"/><circle class="tw" cx="262.5" cy="56.4" r="1"/><circle cx="444.7" cy="71.7" r="0.6"/><circle cx="722" cy="74.3" r="1.4"/><circle cx="53.4" cy="111.3" r="0.8"/><circle class="tw" cx="495.8" cy="149" r="1"/><circle cx="220.3" cy="61.6" r="1.4"/><circle cx="267.7" cy="141.5" r="0.8"/><circle cx="131.7" cy="22.9" r="0.6"/><circle class="tw" cx="169.8" cy="47.4" r="1.4"/><circle cx="192.2" cy="62.3" r="1"/><circle cx="65.2" cy="70.7" r="1.2"/><circle cx="215.2" cy="25.7" r="1"/><circle class="tw" cx="660.6" cy="46.1" r="1"/><circle cx="753.7" cy="104.3" r="1"/><circle cx="731.9" cy="27.7" r="0.7"/><circle cx="119" cy="100.8" r="0.6"/><circle class="tw" cx="372.6" cy="90.8" r="0.8"/><circle cx="218.3" cy="27" r="1.2"/><circle cx="284.6" cy="87.6" r="0.7"/><circle cx="528.8" cy="80.2" r="1.2"/><circle class="tw" cx="501.8" cy="112.5" r="1"/><circle cx="687.6" cy="118.3" r="1.4"/></g>
-    <g id="moon"><circle r="56" fill="url(#g-glow)" style="opacity:var(--glow)"/><circle r="12" fill="#f3f0e2"/><circle cx="5" cy="-3" r="10.5" style="fill:var(--sky-top)" opacity=".9"/></g>
-    <g id="sun"><circle r="78" fill="url(#g-glow)" style="opacity:var(--glow)"/><circle r="15" style="fill:var(--sun)"/></g>
-    <g class="birds" style="opacity:var(--birds)"><g class="birds__flock"><path d="M0 0q4.5-4.5 9 0q4.5-4.5 9 0"/><path d="M22 -9q3.5-3.5 7 0q3.5-3.5 7 0"/><path d="M14 11q3.5-3.5 7 0q3.5-3.5 7 0"/></g></g>
-
-    <path d="M0 168C80 150 140 128 220 138c70 8 110-18 180-20s120 22 200 18c60-3 110-16 168-10v80H0z" style="fill:var(--hill)" opacity=".5"/>
-    <path d="M0 182c50-12 90-30 150-24 50 5 80 18 140 14s90-26 150-30 100 22 150 26 90-14 140-12c20 1 30 4 38 6v42H0z" style="fill:var(--hill)"/>
-    <path d="M0 193c140-3 300-1 420-2s260-1 348-3v12H0z" style="fill:var(--bank)"/>
-    <g style="color:var(--bank)"><use href="#s-palm" x="6.1" y="170" width="15.8" height="24"/><use href="#s-palm" x="42.1" y="164" width="19.8" height="30"/><use href="#s-palm" x="76.7" y="172" width="14.5" height="22"/><use href="#s-palm" x="118.8" y="166" width="18.5" height="28"/><use href="#s-palm" x="351.4" y="168" width="17.2" height="26"/><use href="#s-palm" x="381.4" y="162" width="21.1" height="32"/><use href="#s-palm" x="418.7" y="172" width="14.5" height="22"/><use href="#s-palm" x="460.8" y="166" width="18.5" height="28"/><use href="#s-palm" x="504.1" y="170" width="15.8" height="24"/><use href="#s-palm" x="538.1" y="164" width="19.8" height="30"/><use href="#s-palm" x="590.7" y="172" width="14.5" height="22"/><use href="#s-palm" x="674.8" y="166" width="18.5" height="28"/><use href="#s-palm" x="712.8" y="160" width="22.4" height="34"/><use href="#s-palm" x="744.1" y="170" width="15.8" height="24"/><use href="#s-palm" x="243.4" y="174" width="13.2" height="20"/><use href="#s-palm" x="281.4" y="168" width="17.2" height="26"/></g>
-
-    <rect y="195" width="768" height="105" fill="url(#g-water)"/>
-    <g id="glint" style="fill:var(--shine);opacity:var(--glint)"><g class="glint__shine"><rect x="-21.3" y="201" width="40.4" height="1.7" rx=".85"/><rect x="-21.2" y="209.2" width="34.5" height="1.7" rx=".85"/><rect x="-21.2" y="217.4" width="33.7" height="1.7" rx=".85"/><rect x="-16.1" y="225.6" width="26.4" height="1.7" rx=".85"/><rect x="-13.8" y="233.8" width="24.5" height="1.7" rx=".85"/><rect x="-15.5" y="242" width="20.9" height="1.7" rx=".85"/><rect x="-13.5" y="250.2" width="19" height="1.7" rx=".85"/><rect x="-13.7" y="258.4" width="18" height="1.7" rx=".85"/><rect x="-8.6" y="266.6" width="19.4" height="1.7" rx=".85"/><rect x="-7.9" y="274.8" width="10.9" height="1.7" rx=".85"/><rect x="-6.2" y="283" width="9.8" height="1.7" rx=".85"/><rect x="0.8" y="291.2" width="5.3" height="1.7" rx=".85"/></g></g>
-    <g class="shimmer" style="stroke:var(--shine)"><path d="M735 246.1h21.6" style="animation-delay:-0.6s"/><path d="M84.6 235.5h16.4" style="animation-delay:-5.8s"/><path d="M127.9 208h32.8" style="animation-delay:-3.7s"/><path d="M117 252.7h10.6" style="animation-delay:-3.7s"/><path d="M724.3 280.2h26.7" style="animation-delay:-1.8s"/><path d="M277.7 220.4h28.5" style="animation-delay:-3.7s"/><path d="M578.7 234.4h15.4" style="animation-delay:-5.7s"/><path d="M729 279.3h29.3" style="animation-delay:-5.7s"/><path d="M550.1 225.5h22.4" style="animation-delay:-2.5s"/><path d="M31.2 208.4h16.7" style="animation-delay:-1.8s"/><path d="M515.5 288.3h20.7" style="animation-delay:-6.6s"/><path d="M731.3 288.1h18.8" style="animation-delay:-1.5s"/><path d="M175.6 222.9h14.9" style="animation-delay:-4.4s"/><path d="M667.2 278.3h21.5" style="animation-delay:-4.6s"/><path d="M593.7 213.3h25.9" style="animation-delay:-6.4s"/><path d="M581.1 270.5h21.5" style="animation-delay:-1.2s"/></g>
-
-    <g class="net-wrap" clip-path="url(#c-above)">
-      <g class="net sil-all">
-        <path d="M212 196L330 108M212 196L318 98" stroke-width="2.6"/>
-        <path d="M212 196L158 152" stroke-width="2.4"/>
-        <path d="M158 152L324 103M158 152v18M166 159v14M324 103L284 166M324 103L366 166M324 103L304 172M324 103L346 172" stroke-width=".9"/>
-        <path d="M284 166q41 28 82 0" stroke-width="1.3"/><path d="M304 172q21 10 42 0" stroke-width=".8"/>
-        <path d="M292 171l14 13M310 180l14-12M330 180l14-11M300 176l6-8M318 181l-2-9M338 178l4-8M352 173l6-5" stroke-width=".7"/>
-        <circle cx="158" cy="172" r="3.2" class="sil-fill"/><circle cx="166" cy="175" r="2.8" class="sil-fill"/>
-      </g>
-    </g>
-    <g class="sil-all"><path d="M166 199h72" stroke-width="3.2"/><path d="M174 199v18M194 199v20M214 199v18M232 199v20" stroke-width="2"/></g>
-
-    <g class="boat-track"><g class="boat"><use href="#s-boat"/><use href="#s-boat" transform="scale(1 -1)" opacity=".2"/></g></g>
-
-    <path d="M600 300c40-16 110-28 168-30v30z" style="fill:var(--palm)"/>
-    <g class="palm">
-      <path d="M744 300C733 236 708 160 636 98l9-5c70 64 100 140 113 207z" style="fill:var(--trunk)"/>
-      <path d="M737 264c4-2 12-3 18-1M726 224c5-2 12-3 17-1M711 184c5-3 11-3 16-1M692 148c5-3 10-3 15-1M670 121c4-3 9-3 13-1" fill="none" style="stroke:var(--palm)" stroke-opacity=".35" stroke-width="1.4" stroke-linecap="round"/>
-      <g class="palm__crown" style="stroke:var(--palm)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path class="rachis" d="M640 94 L632.1 92.8 L624.2 91.8 L616.4 91.2 L608.5 90.8 L600.6 90.8 L592.7 91 L584.9 91.6 L577 92.4 L569.1 93.5 L561.2 95 L553.3 96.7 L545.5 98.7 L537.6 101 L529.7 103.7"/><path class="leaflets" d="M629 92.3l-9.6 -5.4M629 92.3l-3.8 10.3M621.9 91.6l-11.6 -5.6M621.9 91.6l-4.2 12.2M614.9 91.1l-15.6 -6.5M614.9 91.1l-5.2 16.1M607.8 90.8l-14.7 -5.2M607.8 90.8l-4.6 15M600.7 90.8l-18 -5.4M600.7 90.8l-5.1 18.1M593.7 91l-17.7 -4.4M593.7 91l-4.6 17.7M586.6 91.4l-16.2 -3.3M586.6 91.4l-3.9 16.1M579.6 92.1l-18 -2.9M579.6 92.1l-3.9 17.8M572.5 93l-14.7 -1.8M572.5 93l-2.9 14.6M565.4 94.2l-14.9 -1.3M565.4 94.2l-2.7 14.7M558.4 95.6l-11.3 -0.6M558.4 95.6l-1.8 11.2M551.3 97.2l-8.5 -0.1M551.3 97.2l-1.2 8.5M544.3 99.1l-3.5 0.1M544.3 99.1l-0.4 3.5M537.2 101.2l-3.1 0.1M537.2 101.2l-0.3 3.1"/>
-<path class="rachis" d="M640 94 L633.5 89.1 L626.9 84.6 L620.4 80.4 L613.9 76.6 L607.4 73.2 L600.8 70.2 L594.3 67.6 L587.8 65.3 L581.2 63.4 L574.7 61.9 L568.2 60.8 L561.6 60.1 L555.1 59.7 L548.6 59.7"/><path class="leaflets" d="M630.9 87.2l4.4 -9.3M630.9 87.2l-6.2 8.3M625 83.3l4.1 -12.5M625 83.3l-7.7 10.7M619.2 79.6l3 -16.6M619.2 79.6l-9.5 13.9M613.3 76.3l0.7 -19.9M613.3 76.3l-10.8 16.7M607.5 73.3l-2.2 -18.9M607.5 73.3l-10 16.2M601.6 70.6l-5 -17.8M601.6 70.6l-9.3 16M595.8 68.1l-8.8 -19.4M595.8 68.1l-10.2 18.7M589.9 66l-8.6 -13.4M589.9 66l-7.3 14.2M584.1 64.2l-12.2 -14.1M584.1 64.2l-8 16.8M578.2 62.7l-10.7 -9.6M578.2 62.7l-5.8 13.1M572.4 61.5l-9.4 -6.8M572.4 61.5l-4.4 10.8M566.5 60.6l-7.5 -4.3M566.5 60.6l-3 8.1M560.7 60l-3.1 -1.4M560.7 60l-1.1 3.2M554.8 59.7l-2.9 -1M554.8 59.7l-0.9 3"/>
-<path class="rachis" d="M640 94 L638.1 88.4 L636.3 83 L634.4 77.8 L632.6 72.8 L630.7 68 L628.9 63.5 L627 59.1 L625.2 54.9 L623.3 51 L621.5 47.2 L619.6 43.7 L617.8 40.3 L615.9 37.2 L614 34.3"/><path class="leaflets" d="M637.4 86.2l10.5 0.1M637.4 86.2l-9.1 5.3M635.7 81.4l14.6 -0.1M635.7 81.4l-12.5 7.4M634.1 76.8l16.9 -0.3M634.1 76.8l-14.5 8.7M632.4 72.4l17.1 -0.5M632.4 72.4l-14.6 8.9M630.8 68.1l18.8 -0.8M630.8 68.1l-16 10M629.1 64l16.7 -1M629.1 64l-14.1 9M627.4 60.1l16.5 -1.2M627.4 60.1l-13.9 9.1M625.8 56.3l16.7 -1.5M625.8 56.3l-13.9 9.3M624.1 52.7l17.7 -2M624.1 52.7l-14.7 10.1M622.5 49.2l14.8 -2M622.5 49.2l-12.2 8.6M620.8 45.9l12.1 -1.9M620.8 45.9l-9.9 7.2M619.1 42.8l9.7 -1.8M619.1 42.8l-7.9 5.9M617.5 39.8l3.4 -0.7M617.5 39.8l-2.8 2.2M615.8 37.1l2.6 -0.7M615.8 37.1l-2.1 1.7"/>
-<path class="rachis" d="M640 94 L643.1 88.3 L646.2 82.8 L649.3 77.4 L652.3 72.3 L655.4 67.3 L658.5 62.6 L661.6 58 L664.7 53.6 L667.8 49.4 L670.9 45.4 L673.9 41.5 L677 37.9 L680.1 34.4 L683.2 31.2"/><path class="leaflets" d="M644.3 86.1l9.9 7.5M644.3 86.1l-12.2 -2.4M647.1 81.2l11.9 9.1M647.1 81.2l-14.7 -3.1M649.8 76.4l11.9 9.3M649.8 76.4l-14.7 -3.4M652.6 71.8l14.1 11.2M652.6 71.8l-17.5 -4.4M655.4 67.4l14.5 11.8M655.4 67.4l-18.1 -5M658.1 63.1l16.1 13.4M658.1 63.1l-20.1 -6M660.9 59l15.3 12.9M660.9 59l-19 -6.2M663.7 55l12.9 11.2M663.7 55l-16.1 -5.7M666.4 51.2l14.4 12.8M666.4 51.2l-17.9 -7M669.2 47.5l10.1 9.2M669.2 47.5l-12.6 -5.3M672 44l9.2 8.6M672 44l-11.4 -5.3M674.7 40.6l7.4 7.1M674.7 40.6l-9.2 -4.7M677.5 37.4l2.3 2.3M677.5 37.4l-2.8 -1.6M680.3 34.3l2 2M680.3 34.3l-2.4 -1.5"/>
-<path class="rachis" d="M640 94 L647.4 91.2 L654.8 88.9 L662.3 87 L669.7 85.5 L677.1 84.4 L684.5 83.8 L691.9 83.7 L699.3 83.9 L706.8 84.6 L714.2 85.7 L721.6 87.3 L729 89.3 L736.4 91.7 L743.8 94.6"/><path class="leaflets" d="M650.4 90.2l4.5 9M650.4 90.2l5.8 -8.2M657 88.3l6.3 13.5M657 88.3l10.1 -10.9M663.7 86.6l6.9 16M663.7 86.6l13.3 -11.2M670.3 85.4l6.7 16.8M670.3 85.4l15 -10M677 84.5l7 19.3M677 84.5l18.1 -9.7M683.6 83.9l5.6 17.1M683.6 83.9l16.6 -7M690.3 83.7l5.6 19M690.3 83.7l18.9 -6.2M696.9 83.8l4.7 18M696.9 83.8l18.1 -4.5M703.6 84.3l3.9 16.9M703.6 84.3l17.1 -3.1M710.2 85.1l2.9 14.8M710.2 85.1l15 -1.8M716.8 86.3l2.3 13.9M716.8 86.3l14 -0.9M723.5 87.8l1.5 10.7M723.5 87.8l10.8 -0.1M730.1 89.6l0.4 3.5M730.1 89.6l3.5 0.1M736.8 91.9l0.2 3M736.8 91.9l3 0.2"/>
-<path class="rachis" d="M640 94 L647.3 96.1 L654.7 98.7 L662 101.8 L669.4 105.5 L676.7 109.6 L684.1 114.3 L691.4 119.5 L698.8 125.3 L706.1 131.5 L713.5 138.3 L720.8 145.6 L728.2 153.4 L735.5 161.7 L742.9 170.5"/><path class="leaflets" d="M650.3 97.1l0.9 10.1M650.3 97.1l10.1 0.7M656.9 99.6l0.9 15M656.9 99.6l14.9 1.8M663.5 102.5l0.4 16.9M663.5 102.5l16.7 2.8M670 105.8l-0.1 20.1M670 105.8l19.6 4.2M676.6 109.6l-0.6 20.2M676.6 109.6l19.6 5M683.2 113.7l-1 17.8M683.2 113.7l17.1 5M689.8 118.3l-1.5 18.2M689.8 118.3l17.3 5.7M696.4 123.3l-2 18.9M696.4 123.3l17.9 6.5M702.9 128.8l-1.9 14.7M702.9 128.8l13.7 5.4M709.5 134.6l-2.2 14.9M709.5 134.6l13.9 5.9M716.1 140.8l-1.9 11.5M716.1 140.8l10.7 4.8M722.7 147.5l-1.6 8.5M722.7 147.5l7.8 3.7M729.3 154.6l-0.6 3.1M729.3 154.6l2.8 1.4M735.9 162.1l-0.7 3M735.9 162.1l2.7 1.4"/>
-<path class="rachis" d="M640 94 L643.7 99 L647.4 104.4 L651.1 110.3 L654.8 116.7 L658.5 123.5 L662.2 130.9 L665.9 138.6 L669.6 146.9 L673.2 155.6 L676.9 164.9 L680.6 174.5 L684.3 184.7 L688 195.3 L691.7 206.4"/><path class="leaflets" d="M645.2 101.1l-2.8 9.9M645.2 101.1l8.8 5.5M648.5 106.1l-3.9 12.7M648.5 106.1l11.1 7.3M651.8 111.5l-4.9 15M651.8 111.5l13 8.9M655.1 117.3l-6.4 18.4M655.1 117.3l15.9 11.3M658.4 123.4l-5.6 15.5M658.4 123.4l13.2 9.8M661.7 130l-6.6 17.5M661.7 130l14.9 11.4M665 136.9l-7 17.8M665 136.9l15 11.8M668.3 144.1l-7.6 18.6M668.3 144.1l15.6 12.6M671.6 151.8l-7.1 17M671.6 151.8l14.2 11.8M675 159.9l-6.6 15.4M675 159.9l12.8 10.8M678.3 168.3l-4.9 11.1M678.3 168.3l9.2 7.9M681.6 177.1l-3.9 8.6M681.6 177.1l7.1 6.2M684.9 186.3l-1.4 3.1M684.9 186.3l2.6 2.3M688.2 195.8l-1.3 2.9M688.2 195.8l2.3 2.1"/>
-<path class="rachis" d="M640 94 L632.5 96.1 L625 98.6 L617.5 101.6 L610.1 105 L602.6 108.8 L595.1 113.1 L587.6 117.9 L580.1 123 L572.6 128.6 L565.1 134.7 L557.7 141.2 L550.2 148.1 L542.7 155.5 L535.2 163.3"/><path class="leaflets" d="M629.5 97l-12.9 0.8M629.5 97l-1.3 12.9M622.8 99.4l-12.8 1.3M622.8 99.4l-0.9 12.8M616.1 102.2l-14.7 2.1M616.1 102.2l-0.7 14.8M609.4 105.3l-16.1 2.9M609.4 105.3l-0.3 16.4M602.7 108.8l-16.9 3.7M602.7 108.8l0.1 17.2M596 112.6l-18.3 4.6M596 112.6l0.5 18.9M589.3 116.8l-18.6 5.3M589.3 116.8l1 19.3M582.6 121.3l-16.2 5.1M582.6 121.3l1.2 17M575.9 126.2l-13.9 4.8M575.9 126.2l1.3 14.6M569.2 131.4l-14 5.2M569.2 131.4l1.6 14.8M562.5 137l-11.5 4.6M562.5 137l1.6 12.3M555.7 142.9l-9 3.8M555.7 142.9l1.4 9.7M549 149.2l-3.7 1.6M549 149.2l0.6 4M542.3 155.9l-2.7 1.3M542.3 155.9l0.5 3"/>
-<path class="rachis" d="M640 94 L636.3 98.9 L632.6 104.3 L628.9 110.1 L625.2 116.3 L621.5 123 L617.8 130.1 L614.1 137.6 L610.4 145.5 L606.8 153.9 L603.1 162.7 L599.4 171.9 L595.7 181.6 L592 191.7 L588.3 202.2"/><path class="leaflets" d="M634.8 101l-9.8 6.1M634.8 101l3.1 11.1M631.5 106l-12.3 8M631.5 106l4.3 14.1M628.2 111.3l-14.1 9.6M628.2 111.3l5.2 16.2M624.9 116.9l-12.7 8.9M624.9 116.9l5 14.7M621.6 122.9l-16.7 12.2M621.6 122.9l6.9 19.5M618.3 129.2l-16.3 12.3M618.3 129.2l7.1 19.2M615 135.9l-16.4 12.7M615 135.9l7.4 19.4M611.7 142.9l-15.4 12.2M611.7 142.9l7.2 18.3M608.4 150.2l-12.8 10.4M608.4 150.2l6.2 15.3M605 157.9l-11.4 9.5M605 157.9l5.7 13.7M601.7 166l-8.8 7.4M601.7 166l4.5 10.5M598.4 174.4l-7.6 6.5M598.4 174.4l4 9.1M595.1 183.1l-2.4 2.1M595.1 183.1l1.3 2.9M591.8 192.2l-1.9 1.7M591.8 192.2l1 2.3"/>
-        <circle cx="634" cy="104" r="4.6" style="fill:var(--trunk)" stroke="none"/><circle cx="643" cy="107" r="4.3" style="fill:var(--trunk)" stroke="none"/><circle cx="638" cy="112" r="4" style="fill:var(--trunk)" stroke="none"/>
-      </g>
-    </g>
-
-    <g class="flies" style="opacity:var(--flies)" fill="url(#g-fly)"><circle cx="698.8" cy="193.2" r="4.5" style="animation-delay:-4s"/><circle cx="751.8" cy="201.5" r="4.5" style="animation-delay:-2s"/><circle cx="744.6" cy="244.2" r="4.5" style="animation-delay:-0.9s"/><circle cx="506.8" cy="169.6" r="4.5" style="animation-delay:-4.5s"/><circle cx="703.9" cy="169" r="4.5" style="animation-delay:-4.1s"/><circle cx="754.3" cy="235.4" r="4.5" style="animation-delay:-1.8s"/><circle cx="629.1" cy="167" r="4.5" style="animation-delay:-0.1s"/><circle cx="751.6" cy="234.5" r="4.5" style="animation-delay:-2.6s"/><circle cx="189.4" cy="206.4" r="4.5" style="animation-delay:-4.4s"/><circle cx="172.2" cy="177.4" r="4.5" style="animation-delay:-1.3s"/><circle cx="86.9" cy="181.3" r="4.5" style="animation-delay:-2.9s"/></g>
-    <g class="ripples" id="ripples" style="stroke:var(--shine)" fill="none"></g>
-  </svg>
-  <p class="scene__hint" aria-hidden="true">drag<span class="long"> across</span> to change the time<span class="long"> of day</span>
-    <svg viewBox="0 0 60 22" class="scene__arrow"><path d="M2 4c14 13 32 15 52 8"/><path d="m47 7 7.5 5-8 3.5"/></svg>
-  </p>
-  <p class="scene__clock"><span id="scene-time">12:00 am</span><span class="scene__where"> where you are</span><button class="scene__now" id="scene-now" type="button"><span class="long">Switch to your time</span><span class="short">Your time</span></button></p>
-</div>
-
-<!-- ───────────────────────────────────────── intro -->
-<section class="intro" id="top" aria-label="Introduction">
-  <div class="intro__id">
-    <h1 class="name">Hari Govind R</h1>
-    <p class="place"><svg class="ico"><use href="#i-pin"/></svg>Trivandrum, Kerala<span class="place__time" id="local-time"></span></p>
-  </div>
-  <p class="lede">I build <span class="pen pen--under">web systems<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7.5c9-4.5 17 3.5 26 .2s17-5 26-.4 17 4 26 .2 12-3 18-2"/></svg></span>, and models I try hard to <span class="pen pen--ring">break<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M64 7C40 1 8 6 4.5 23c-3 15 26 22.5 52 21.5S97 36 96 22.5 74 3.5 44 4.5"/></svg></span>.</p>
-  <p class="sub">B.Tech AI &amp; ML student at Chinmaya Vishwa Vidyapeeth, class of 2027. Interested in both machine learning and web development, especially work that leaves the laptop: a distributor’s website, a Manglish translator, a species classifier for field biologists.</p>
-  <div class="actions">
-    <a class="btn" id="copy-email" href="mailto:hmk94302@gmail.com" data-email="hmk94302@gmail.com">
-      <svg class="ico ico--copy"><use href="#i-copy"/></svg><svg class="ico ico--done"><use href="#i-check"/></svg><span class="btn__label">Email me</span>
-    </a>
-    <a class="btn" href="assets/Harigovind-R-Resume.pdf" target="_blank" rel="noopener"><svg class="ico"><use href="#i-file"/></svg>Resume<span class="btn__note">PDF</span></a>
-    <p class="status"><i aria-hidden="true"></i>Open to internships and junior roles</p>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────── experience -->
-<section class="sec" id="experience" aria-labelledby="h-experience">
-  <h2 class="sec__title" id="h-experience">Experience</h2>
-  <div class="list">
-    <details class="item" name="jobs" id="job-medlab">
-      <summary class="item__head">
-        <span class="tile tile--mono" aria-hidden="true">M</span>
-        <span class="item__what"><span class="item__title">Web developer, intern</span><span class="item__sub">Medlab Enterprises</span></span>
-        <span class="item__when">Internship</span>
-        <svg class="ico item__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-      </summary>
-      <div class="item__body">
-        <p>Built and shipped the distributor website for their AOSYS product line: a real business site with real users, not a course exercise. Hand-written HTML, CSS and JavaScript, built to load fast on the phones their customers use.</p>
-        <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive</span></p>
-        <p class="links"><a href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Live site<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </details>
-    <details class="item" name="jobs" id="job-nielit">
-      <summary class="item__head">
-        <span class="tile tile--mono" aria-hidden="true">N</span>
-        <span class="item__what"><span class="item__title">Web development (Django), intern</span><span class="item__sub">NIELIT Kozhikode</span></span>
-        <span class="item__when">May 2025</span>
-        <svg class="ico item__plus" aria-hidden="true"><use href="#i-plus"/></svg>
-      </summary>
-      <div class="item__body">
-        <ul class="points">
-          <li>Developed and deployed Django web applications, <b>improving response times by 30%</b>.</li>
-          <li>Implemented and compared optimisation algorithms, <b>Adam</b> and <b>SGD</b>, to improve model convergence.</li>
-          <li>Refactored backend logic for scalability, cutting query overhead.</li>
-        </ul>
-        <p class="tags"><span>Python</span><span>Django</span><span>scikit-learn</span><span>pandas</span></p>
-      </div>
-    </details>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────── projects -->
-<section class="sec" id="work" aria-labelledby="h-work">
-  <div class="sec__head">
-    <h2 class="sec__title" id="h-work">Projects</h2>
-    <a class="more" href="https://github.com/Harigovind777?tab=repositories" target="_blank" rel="noopener">More on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a>
-  </div>
-
-  <h3 class="group">Machine learning</h3>
-  <div class="grid">
-
-    <article class="proj" id="work-wildid">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-fish"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">WildID</button></h4>
-        <p class="proj__desc">Names CITES-protected marine species from a photo, and keeps working when the network drops.</p>
-      </div>
-      <p class="proj__links"><a class="ico-link" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener" aria-label="WildID code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
-      <div class="proj__more">
-        <p class="proj__meta">Team project · Zoological Survey of India</p>
-        <p>A Flutter app that identifies CITES-protected marine species from a photo, backed by an ensemble of three PyTorch classifiers. Built for field use, so it degrades gracefully: when the network drops it falls back to a bundled on-device model instead of failing.</p>
-        <ul class="metrics">
-          <li><b>66</b><span>CITES-protected species</span></li>
-          <li><b>98.47%</b><span>reported top-1 accuracy</span></li>
-          <li><b>50–400 ms</b><span>per prediction</span></li>
-          <li><b>3</b><span>models in the ensemble</span></li>
-        </ul>
-        <p class="note">EfficientNet-B0 is the primary classifier, with ResNet-50 and MobileNet-V3 combined by weighted voting for robustness. Flask serves the models; the app caches for offline use.</p>
-        <p class="tags"><span>Flutter</span><span>Dart</span><span>PyTorch</span><span>Flask</span><span>Python</span></p>
-        <p class="links"><a href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </article>
-
-    <article class="proj" id="work-scaffold">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-scaffold"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Bone scaffold lab</button></h4>
-        <p class="proj__desc">My thesis: predicts how 3D-printed bone scaffolds hold up, then designs new ones backwards from a target.</p>
-      </div>
-      <p class="proj__links"><span class="ico-link is-off" title="Private: it’s my thesis"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only">Private</span></span></p>
-      <div class="proj__more">
-        <p class="proj__meta">Thesis · prediction and inverse design</p>
-        <p>Predicts how 3D-printed biopolymer bone scaffolds behave, both how strong they are and how they break down in the body, then runs the model backwards to propose a scaffold worth printing. No public dataset covered both, so I built one: my own finite-element simulations, fused with measurements collected from published papers.</p>
-        <ul class="metrics">
-          <li><b>1,864</b><span>simulated specimens</span></li>
-          <li><b>18</b><span>scaffold architectures</span></li>
-          <li><b>63</b><span>measured results from 12 papers</span></li>
-          <li><b>R² 0.83</b><span>fusing cheap runs with only four high-fidelity ones</span></li>
-        </ul>
-        <p class="note">The finding I trust most is a correction. Random cross-validation scored the simulations at R² 0.977; holding out whole architectures dropped it to 0.548. On published printability data, random splits claimed 0.747 accuracy, but grouped by publication it fell to 0.593, against a 0.555 majority-class baseline. The project reports the grouped numbers.</p>
-        <p class="tags"><span>Python</span><span>NumPy</span><span>SciPy</span><span>scikit-learn</span><span>Voxel FEM</span><span>Co-kriging</span><span>WebGL</span></p>
-        <p class="links"><span class="locked">Private: it’s my thesis. Happy to walk through the code and results.</span></p>
-        <figure class="shot"><img src="assets/shots/scaffold.jpg" alt="The Bone Scaffold Lab web app: a 3D gyroid scaffold in the middle, design controls on the left, predicted properties on the right" width="1200" height="750" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-
-    <article class="proj" id="work-sutram">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-sutram"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Sutram</button></h4>
-        <p class="proj__desc">Translates Kerala Manglish (ml-Latn) to English with a 125 MB QLoRA adapter and anti-loop decoding.</p>
-      </div>
-      <p class="proj__links"><a class="ico-link" href="https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo" target="_blank" rel="noopener" aria-label="Sutram live showcase on Hugging Face"><svg class="ico"><use href="#i-globe"/></svg></a><a class="ico-link" href="https://github.com/Harigovind777/sutram" target="_blank" rel="noopener" aria-label="Sutram code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
-      <div class="proj__more">
-        <p class="proj__meta">Open-source · ml-Latn Manglish translation</p>
-        <p>Turns sarvamai/sarvam-translate (4B, Gemma-3) from a formal Malayalam translator into a street-smart Kerala Malayalam-English (ml-Latn Manglish) to English engine. Handles colloquial slang, vowel drops, sarcasm, idioms, and mixed-script passages while eliminating the repeating-token loops that break long inputs.</p>
-        <ul class="metrics">
-          <li><b>37.33</b><span>gold chrF++ (+15.94 over vanilla)</span></li>
-          <li><b>5.8×</b><span>gold BLEU lift (3.42 → 19.77)</span></li>
-          <li><b>0.00%</b><span>long-stress loop rate (down from 20%)</span></li>
-          <li><b>125 MB</b><span>4-bit NF4 QLoRA adapter weights</span></li>
-        </ul>
-        <p class="note">Trained on 4,235 curated and phonetic-noise-augmented pairs with a strict zero-leakage gate against the 50-sentence gold set (44 wins, 6 ties, 0 regressions). A tokenizer-aware semantic chunker (≤1,800 tokens with 1-sentence overlap) and a prompt-safe repetition penalty ladder catch and recover decoder loops automatically.</p>
-        <p class="tags"><span>Python</span><span>PyTorch</span><span>QLoRA</span><span>Transformers</span><span>PEFT</span><span>Gradio</span></p>
-        <p class="links"><a href="https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo" target="_blank" rel="noopener">Live demo<svg class="ico"><use href="#i-arrow"/></svg></a><a href="https://huggingface.co/HariGovind777/Sutram-4B" target="_blank" rel="noopener">Model on Hugging Face<svg class="ico"><use href="#i-arrow"/></svg></a><a href="https://github.com/Harigovind777/sutram" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </article>
-
-  </div>
-
-  <h3 class="group">Web and apps</h3>
-  <div class="grid">
-
-    <article class="proj" id="work-glasslock">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-glass"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">GlassLock</button></h4>
-        <p class="proj__desc">Locks a Mac from an iPhone, from anywhere, without stopping anything that is running.</p>
-      </div>
-      <p class="proj__links"><a class="ico-link" href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener" aria-label="GlassLock code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
-      <div class="proj__more">
-        <p class="proj__meta">macOS · lock your Mac from your iPhone</p>
-        <p>Lock a Mac from an iPhone, from anywhere, without stopping anything that is running. The screen turns to frosted glass: you can see it is alive, but nothing is readable and no keys or clicks get through. Only Touch ID or the Mac’s password unlocks it.</p>
-        <p class="note">A Swift menu-bar app that starts at login, driven by an iPhone Shortcut that works over mobile data.</p>
-        <p class="tags"><span>Swift</span><span>macOS</span><span>Shortcuts</span></p>
-        <p class="links"><a href="https://github.com/Harigovind777/glasslock" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </article>
-
-    <article class="proj" id="work-agentapi">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-agent"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Agent-ready task API</button></h4>
-        <p class="proj__desc">A task API that AI agents can discover and drive, with plain REST alongside for people.</p>
-      </div>
-      <p class="proj__links"><a class="ico-link" href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener" aria-label="Agent-ready task API code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
-      <div class="proj__more">
-        <p class="proj__meta">Node.js · for humans and AI agents</p>
-        <p>An Express task API built to be driven by AI agents as well as people. It exposes a manifest endpoint for tool discovery and an instruction endpoint that can plan or carry out a task, alongside normal REST CRUD, filtering, comments and stats.</p>
-        <p class="tags"><span>Node.js</span><span>Express</span><span>JavaScript</span></p>
-        <p class="links"><a href="https://github.com/Harigovind777/Agent-Api-Task" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-      </div>
-    </article>
-
-    <article class="proj" id="work-medlab">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-med"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Medlab Enterprises</button></h4>
-        <p class="proj__desc">The distributor website I built and shipped during my internship, with no framework.</p>
-      </div>
-      <p class="proj__links"><a class="ico-link" href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener" aria-label="Medlab Enterprises live site"><svg class="ico"><use href="#i-globe"/></svg></a><a class="ico-link" href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener" aria-label="Medlab Enterprises code on GitHub"><svg class="ico"><use href="#i-github"/></svg></a></p>
-      <div class="proj__more">
-        <p class="proj__meta">Shipped · internship</p>
-        <p>The distributor website I built during my internship: product pages for the AOSYS line, built without a framework so it stays fast on the phones their customers use and easy for the business to keep running.</p>
-        <p class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></p>
-        <p class="links"><a href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener">Live site<svg class="ico"><use href="#i-arrow"/></svg></a><a href="https://github.com/Harigovind777/medlab" target="_blank" rel="noopener">Code on GitHub<svg class="ico"><use href="#i-arrow"/></svg></a></p>
-        <figure class="shot"><img src="assets/shots/medlab.jpg" alt="The Medlab Enterprises website" width="1200" height="750" loading="lazy" decoding="async"></figure>
-      </div>
-    </article>
-
-    <article class="proj" id="work-voter">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-ballot"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">Panchayath voter lookup</button></h4>
-        <p class="proj__desc">Fast search over residents and booth-level voter counts for Pallichal Panchayat.</p>
-      </div>
-      <p class="proj__links"></p>
-      <div class="proj__more">
-        <p class="proj__meta">TypeScript · real administrative data</p>
-        <p>A TypeScript web app for looking up residents and booth-level voter counts for Pallichal Panchayat, built around fast search over real administrative data.</p>
-        <p class="tags"><span>TypeScript</span><span>Next.js</span><span>CSS</span></p>
-      </div>
-    </article>
-
-    <article class="proj" id="work-resume">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-doc"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">AI resume analyzer</button></h4>
-        <p class="proj__desc">Reads a CV in the browser and scores it against a job, with concrete suggestions.</p>
-      </div>
-      <p class="proj__links"></p>
-      <div class="proj__more">
-        <p class="proj__meta">Browser only · no backend</p>
-        <p>Reads a CV in the browser and returns structured feedback for a job: a score and concrete suggestions rather than a keyword count. Plain HTML, CSS and JavaScript.</p>
-        <p class="tags"><span>JavaScript</span><span>HTML</span><span>CSS</span></p>
-      </div>
-    </article>
-
-    <article class="proj" id="work-zsi">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#p-leaf"/></svg></span>
-      <div class="proj__main">
-        <h4 class="proj__title"><button class="proj__open" type="button" aria-haspopup="dialog">ZSI field app</button></h4>
-        <p class="proj__desc">Field data collection on mobile for the Zoological Survey of India’s zoology department.</p>
-      </div>
-      <p class="proj__links"><span class="ico-link is-off" title="Private"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="sr-only">Private</span></span></p>
-      <div class="proj__more">
-        <p class="proj__meta">Flutter · private</p>
-        <p>A Flutter app for the Zoological Survey of India’s zoology department: structured field data collection and management on mobile.</p>
-        <p class="tags"><span>Flutter</span><span>Dart</span></p>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────── github -->
-<section class="sec" id="github" aria-labelledby="h-github">
-  <div class="sec__head">
-    <h2 class="sec__title" id="h-github">On GitHub</h2>
-    <a class="more more--mono" href="https://github.com/Harigovind777" target="_blank" rel="noopener">@Harigovind777<svg class="ico"><use href="#i-arrow"/></svg></a>
-  </div>
-  <!-- contributions:start (generated by assets/build_contributions.py) -->
-  <p class="cal__total"><b>308</b> contributions in the last year</p>
-  <div class="cal" role="img" aria-label="Contribution calendar: 308 contributions from 21 Dec 2025 to 26 Dec 2026">
-    <div class="cal__scroll">
-      <div class="cal__grid" style="--weeks:53">
-        <div class="cal__months" aria-hidden="true"><span style="grid-column:1">Dec</span><span style="grid-column:7">Feb</span><span style="grid-column:11">Mar</span><span style="grid-column:16">Apr</span><span style="grid-column:20">May</span><span style="grid-column:25">Jun</span><span style="grid-column:29">Jul</span><span style="grid-column:33">Aug</span><span style="grid-column:38">Sep</span><span style="grid-column:42">Oct</span><span style="grid-column:46">Nov</span><span style="grid-column:51">Dec</span></div>
-        <div class="cal__days" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
-        <div class="cal__cells"><i class="c c0" title="No contributions on Sun 21 Dec 2025"></i><i class="c c0" title="No contributions on Mon 22 Dec 2025"></i><i class="c c0" title="No contributions on Tue 23 Dec 2025"></i><i class="c c0" title="No contributions on Wed 24 Dec 2025"></i><i class="c c0" title="No contributions on Thu 25 Dec 2025"></i><i class="c c0" title="No contributions on Fri 26 Dec 2025"></i><i class="c c0" title="No contributions on Sat 27 Dec 2025"></i><i class="c c0" title="No contributions on Sun 28 Dec 2025"></i><i class="c c0" title="No contributions on Mon 29 Dec 2025"></i><i class="c c0" title="No contributions on Tue 30 Dec 2025"></i><i class="c c0" title="No contributions on Wed 31 Dec 2025"></i><i class="c c0" title="No contributions on Thu 1 Jan 2026"></i><i class="c c0" title="No contributions on Fri 2 Jan 2026"></i><i class="c c0" title="No contributions on Sat 3 Jan 2026"></i><i class="c c0" title="No contributions on Sun 4 Jan 2026"></i><i class="c c0" title="No contributions on Mon 5 Jan 2026"></i><i class="c c0" title="No contributions on Tue 6 Jan 2026"></i><i class="c c0" title="No contributions on Wed 7 Jan 2026"></i><i class="c c0" title="No contributions on Thu 8 Jan 2026"></i><i class="c c0" title="No contributions on Fri 9 Jan 2026"></i><i class="c c0" title="No contributions on Sat 10 Jan 2026"></i><i class="c c0" title="No contributions on Sun 11 Jan 2026"></i><i class="c c0" title="No contributions on Mon 12 Jan 2026"></i><i class="c c0" title="No contributions on Tue 13 Jan 2026"></i><i class="c c0" title="No contributions on Wed 14 Jan 2026"></i><i class="c c0" title="No contributions on Thu 15 Jan 2026"></i><i class="c c0" title="No contributions on Fri 16 Jan 2026"></i><i class="c c0" title="No contributions on Sat 17 Jan 2026"></i><i class="c c0" title="No contributions on Sun 18 Jan 2026"></i><i class="c c0" title="No contributions on Mon 19 Jan 2026"></i><i class="c c0" title="No contributions on Tue 20 Jan 2026"></i><i class="c c0" title="No contributions on Wed 21 Jan 2026"></i><i class="c c0" title="No contributions on Thu 22 Jan 2026"></i><i class="c c0" title="No contributions on Fri 23 Jan 2026"></i><i class="c c0" title="No contributions on Sat 24 Jan 2026"></i><i class="c c0" title="No contributions on Sun 25 Jan 2026"></i><i class="c c0" title="No contributions on Mon 26 Jan 2026"></i><i class="c c0" title="No contributions on Tue 27 Jan 2026"></i><i class="c c0" title="No contributions on Wed 28 Jan 2026"></i><i class="c c0" title="No contributions on Thu 29 Jan 2026"></i><i class="c c0" title="No contributions on Fri 30 Jan 2026"></i><i class="c c0" title="No contributions on Sat 31 Jan 2026"></i><i class="c c0" title="No contributions on Sun 1 Feb 2026"></i><i class="c c0" title="No contributions on Mon 2 Feb 2026"></i><i class="c c0" title="No contributions on Tue 3 Feb 2026"></i><i class="c c0" title="No contributions on Wed 4 Feb 2026"></i><i class="c c0" title="No contributions on Thu 5 Feb 2026"></i><i class="c c0" title="No contributions on Fri 6 Feb 2026"></i><i class="c c0" title="No contributions on Sat 7 Feb 2026"></i><i class="c c0" title="No contributions on Sun 8 Feb 2026"></i><i class="c c0" title="No contributions on Mon 9 Feb 2026"></i><i class="c c0" title="No contributions on Tue 10 Feb 2026"></i><i class="c c0" title="No contributions on Wed 11 Feb 2026"></i><i class="c c0" title="No contributions on Thu 12 Feb 2026"></i><i class="c c0" title="No contributions on Fri 13 Feb 2026"></i><i class="c c0" title="No contributions on Sat 14 Feb 2026"></i><i class="c c0" title="No contributions on Sun 15 Feb 2026"></i><i class="c c0" title="No contributions on Mon 16 Feb 2026"></i><i class="c c0" title="No contributions on Tue 17 Feb 2026"></i><i class="c c0" title="No contributions on Wed 18 Feb 2026"></i><i class="c c0" title="No contributions on Thu 19 Feb 2026"></i><i class="c c0" title="No contributions on Fri 20 Feb 2026"></i><i class="c c0" title="No contributions on Sat 21 Feb 2026"></i><i class="c c0" title="No contributions on Sun 22 Feb 2026"></i><i class="c c0" title="No contributions on Mon 23 Feb 2026"></i><i class="c c0" title="No contributions on Tue 24 Feb 2026"></i><i class="c c0" title="No contributions on Wed 25 Feb 2026"></i><i class="c c0" title="No contributions on Thu 26 Feb 2026"></i><i class="c c0" title="No contributions on Fri 27 Feb 2026"></i><i class="c c0" title="No contributions on Sat 28 Feb 2026"></i><i class="c c0" title="No contributions on Sun 1 Mar 2026"></i><i class="c c0" title="No contributions on Mon 2 Mar 2026"></i><i class="c c0" title="No contributions on Tue 3 Mar 2026"></i><i class="c c0" title="No contributions on Wed 4 Mar 2026"></i><i class="c c0" title="No contributions on Thu 5 Mar 2026"></i><i class="c c0" title="No contributions on Fri 6 Mar 2026"></i><i class="c c0" title="No contributions on Sat 7 Mar 2026"></i><i class="c c0" title="No contributions on Sun 8 Mar 2026"></i><i class="c c0" title="No contributions on Mon 9 Mar 2026"></i><i class="c c0" title="No contributions on Tue 10 Mar 2026"></i><i class="c c0" title="No contributions on Wed 11 Mar 2026"></i><i class="c c0" title="No contributions on Thu 12 Mar 2026"></i><i class="c c0" title="No contributions on Fri 13 Mar 2026"></i><i class="c c0" title="No contributions on Sat 14 Mar 2026"></i><i class="c c0" title="No contributions on Sun 15 Mar 2026"></i><i class="c c0" title="No contributions on Mon 16 Mar 2026"></i><i class="c c0" title="No contributions on Tue 17 Mar 2026"></i><i class="c c0" title="No contributions on Wed 18 Mar 2026"></i><i class="c c0" title="No contributions on Thu 19 Mar 2026"></i><i class="c c0" title="No contributions on Fri 20 Mar 2026"></i><i class="c c0" title="No contributions on Sat 21 Mar 2026"></i><i class="c c0" title="No contributions on Sun 22 Mar 2026"></i><i class="c c0" title="No contributions on Mon 23 Mar 2026"></i><i class="c c0" title="No contributions on Tue 24 Mar 2026"></i><i class="c c1" title="1 contribution on Wed 25 Mar 2026"></i><i class="c c0" title="No contributions on Thu 26 Mar 2026"></i><i class="c c0" title="No contributions on Fri 27 Mar 2026"></i><i class="c c0" title="No contributions on Sat 28 Mar 2026"></i><i class="c c2" title="9 contributions on Sun 29 Mar 2026"></i><i class="c c0" title="No contributions on Mon 30 Mar 2026"></i><i class="c c0" title="No contributions on Tue 31 Mar 2026"></i><i class="c c0" title="No contributions on Wed 1 Apr 2026"></i><i class="c c0" title="No contributions on Thu 2 Apr 2026"></i><i class="c c0" title="No contributions on Fri 3 Apr 2026"></i><i class="c c0" title="No contributions on Sat 4 Apr 2026"></i><i class="c c0" title="No contributions on Sun 5 Apr 2026"></i><i class="c c0" title="No contributions on Mon 6 Apr 2026"></i><i class="c c0" title="No contributions on Tue 7 Apr 2026"></i><i class="c c0" title="No contributions on Wed 8 Apr 2026"></i><i class="c c0" title="No contributions on Thu 9 Apr 2026"></i><i class="c c0" title="No contributions on Fri 10 Apr 2026"></i><i class="c c0" title="No contributions on Sat 11 Apr 2026"></i><i class="c c0" title="No contributions on Sun 12 Apr 2026"></i><i class="c c0" title="No contributions on Mon 13 Apr 2026"></i><i class="c c0" title="No contributions on Tue 14 Apr 2026"></i><i class="c c0" title="No contributions on Wed 15 Apr 2026"></i><i class="c c0" title="No contributions on Thu 16 Apr 2026"></i><i class="c c0" title="No contributions on Fri 17 Apr 2026"></i><i class="c c0" title="No contributions on Sat 18 Apr 2026"></i><i class="c c0" title="No contributions on Sun 19 Apr 2026"></i><i class="c c0" title="No contributions on Mon 20 Apr 2026"></i><i class="c c0" title="No contributions on Tue 21 Apr 2026"></i><i class="c c0" title="No contributions on Wed 22 Apr 2026"></i><i class="c c0" title="No contributions on Thu 23 Apr 2026"></i><i class="c c0" title="No contributions on Fri 24 Apr 2026"></i><i class="c c0" title="No contributions on Sat 25 Apr 2026"></i><i class="c c0" title="No contributions on Sun 26 Apr 2026"></i><i class="c c0" title="No contributions on Mon 27 Apr 2026"></i><i class="c c0" title="No contributions on Tue 28 Apr 2026"></i><i class="c c0" title="No contributions on Wed 29 Apr 2026"></i><i class="c c0" title="No contributions on Thu 30 Apr 2026"></i><i class="c c0" title="No contributions on Fri 1 May 2026"></i><i class="c c0" title="No contributions on Sat 2 May 2026"></i><i class="c c0" title="No contributions on Sun 3 May 2026"></i><i class="c c0" title="No contributions on Mon 4 May 2026"></i><i class="c c0" title="No contributions on Tue 5 May 2026"></i><i class="c c0" title="No contributions on Wed 6 May 2026"></i><i class="c c0" title="No contributions on Thu 7 May 2026"></i><i class="c c0" title="No contributions on Fri 8 May 2026"></i><i class="c c0" title="No contributions on Sat 9 May 2026"></i><i class="c c0" title="No contributions on Sun 10 May 2026"></i><i class="c c0" title="No contributions on Mon 11 May 2026"></i><i class="c c0" title="No contributions on Tue 12 May 2026"></i><i class="c c0" title="No contributions on Wed 13 May 2026"></i><i class="c c0" title="No contributions on Thu 14 May 2026"></i><i class="c c0" title="No contributions on Fri 15 May 2026"></i><i class="c c0" title="No contributions on Sat 16 May 2026"></i><i class="c c0" title="No contributions on Sun 17 May 2026"></i><i class="c c0" title="No contributions on Mon 18 May 2026"></i><i class="c c0" title="No contributions on Tue 19 May 2026"></i><i class="c c0" title="No contributions on Wed 20 May 2026"></i><i class="c c0" title="No contributions on Thu 21 May 2026"></i><i class="c c0" title="No contributions on Fri 22 May 2026"></i><i class="c c0" title="No contributions on Sat 23 May 2026"></i><i class="c c0" title="No contributions on Sun 24 May 2026"></i><i class="c c0" title="No contributions on Mon 25 May 2026"></i><i class="c c0" title="No contributions on Tue 26 May 2026"></i><i class="c c0" title="No contributions on Wed 27 May 2026"></i><i class="c c0" title="No contributions on Thu 28 May 2026"></i><i class="c c0" title="No contributions on Fri 29 May 2026"></i><i class="c c0" title="No contributions on Sat 30 May 2026"></i><i class="c c0" title="No contributions on Sun 31 May 2026"></i><i class="c c0" title="No contributions on Mon 1 Jun 2026"></i><i class="c c0" title="No contributions on Tue 2 Jun 2026"></i><i class="c c0" title="No contributions on Wed 3 Jun 2026"></i><i class="c c1" title="2 contributions on Thu 4 Jun 2026"></i><i class="c c0" title="No contributions on Fri 5 Jun 2026"></i><i class="c c0" title="No contributions on Sat 6 Jun 2026"></i><i class="c c0" title="No contributions on Sun 7 Jun 2026"></i><i class="c c0" title="No contributions on Mon 8 Jun 2026"></i><i class="c c0" title="No contributions on Tue 9 Jun 2026"></i><i class="c c0" title="No contributions on Wed 10 Jun 2026"></i><i class="c c0" title="No contributions on Thu 11 Jun 2026"></i><i class="c c0" title="No contributions on Fri 12 Jun 2026"></i><i class="c c0" title="No contributions on Sat 13 Jun 2026"></i><i class="c c0" title="No contributions on Sun 14 Jun 2026"></i><i class="c c0" title="No contributions on Mon 15 Jun 2026"></i><i class="c c0" title="No contributions on Tue 16 Jun 2026"></i><i class="c c0" title="No contributions on Wed 17 Jun 2026"></i><i class="c c0" title="No contributions on Thu 18 Jun 2026"></i><i class="c c0" title="No contributions on Fri 19 Jun 2026"></i><i class="c c0" title="No contributions on Sat 20 Jun 2026"></i><i class="c c0" title="No contributions on Sun 21 Jun 2026"></i><i class="c c0" title="No contributions on Mon 22 Jun 2026"></i><i class="c c0" title="No contributions on Tue 23 Jun 2026"></i><i class="c c0" title="No contributions on Wed 24 Jun 2026"></i><i class="c c0" title="No contributions on Thu 25 Jun 2026"></i><i class="c c0" title="No contributions on Fri 26 Jun 2026"></i><i class="c c0" title="No contributions on Sat 27 Jun 2026"></i><i class="c c0" title="No contributions on Sun 28 Jun 2026"></i><i class="c c0" title="No contributions on Mon 29 Jun 2026"></i><i class="c c0" title="No contributions on Tue 30 Jun 2026"></i><i class="c c0" title="No contributions on Wed 1 Jul 2026"></i><i class="c c0" title="No contributions on Thu 2 Jul 2026"></i><i class="c c0" title="No contributions on Fri 3 Jul 2026"></i><i class="c c0" title="No contributions on Sat 4 Jul 2026"></i><i class="c c0" title="No contributions on Sun 5 Jul 2026"></i><i class="c c0" title="No contributions on Mon 6 Jul 2026"></i><i class="c c0" title="No contributions on Tue 7 Jul 2026"></i><i class="c c0" title="No contributions on Wed 8 Jul 2026"></i><i class="c c0" title="No contributions on Thu 9 Jul 2026"></i><i class="c c0" title="No contributions on Fri 10 Jul 2026"></i><i class="c c0" title="No contributions on Sat 11 Jul 2026"></i><i class="c c0" title="No contributions on Sun 12 Jul 2026"></i><i class="c c0" title="No contributions on Mon 13 Jul 2026"></i><i class="c c0" title="No contributions on Tue 14 Jul 2026"></i><i class="c c0" title="No contributions on Wed 15 Jul 2026"></i><i class="c c0" title="No contributions on Thu 16 Jul 2026"></i><i class="c c0" title="No contributions on Fri 17 Jul 2026"></i><i class="c c0" title="No contributions on Sat 18 Jul 2026"></i><i class="c c0" title="No contributions on Sun 19 Jul 2026"></i><i class="c c0" title="No contributions on Mon 20 Jul 2026"></i><i class="c c0" title="No contributions on Tue 21 Jul 2026"></i><i class="c c0" title="No contributions on Wed 22 Jul 2026"></i><i class="c c0" title="No contributions on Thu 23 Jul 2026"></i><i class="c c0" title="No contributions on Fri 24 Jul 2026"></i><i class="c c0" title="No contributions on Sat 25 Jul 2026"></i><i class="c c0" title="No contributions on Sun 26 Jul 2026"></i><i class="c c0" title="No contributions on Mon 27 Jul 2026"></i><i class="c c0" title="No contributions on Tue 28 Jul 2026"></i><i class="c c0" title="No contributions on Wed 29 Jul 2026"></i><i class="c c0" title="No contributions on Thu 30 Jul 2026"></i><i class="c c1" title="2 contributions on Fri 31 Jul 2026"></i><i class="c c0" title="No contributions on Sat 1 Aug 2026"></i><i class="c c0" title="No contributions on Sun 2 Aug 2026"></i><i class="c c0" title="No contributions on Mon 3 Aug 2026"></i><i class="c c0" title="No contributions on Tue 4 Aug 2026"></i><i class="c c0" title="No contributions on Wed 5 Aug 2026"></i><i class="c c0" title="No contributions on Thu 6 Aug 2026"></i><i class="c c0" title="No contributions on Fri 7 Aug 2026"></i><i class="c c0" title="No contributions on Sat 8 Aug 2026"></i><i class="c c0" title="No contributions on Sun 9 Aug 2026"></i><i class="c c0" title="No contributions on Mon 10 Aug 2026"></i><i class="c c0" title="No contributions on Tue 11 Aug 2026"></i><i class="c c0" title="No contributions on Wed 12 Aug 2026"></i><i class="c c0" title="No contributions on Thu 13 Aug 2026"></i><i class="c c0" title="No contributions on Fri 14 Aug 2026"></i><i class="c c1" title="1 contribution on Sat 15 Aug 2026"></i><i class="c c1" title="2 contributions on Sun 16 Aug 2026"></i><i class="c c0" title="No contributions on Mon 17 Aug 2026"></i><i class="c c0" title="No contributions on Tue 18 Aug 2026"></i><i class="c c0" title="No contributions on Wed 19 Aug 2026"></i><i class="c c0" title="No contributions on Thu 20 Aug 2026"></i><i class="c c0" title="No contributions on Fri 21 Aug 2026"></i><i class="c c0" title="No contributions on Sat 22 Aug 2026"></i><i class="c c0" title="No contributions on Sun 23 Aug 2026"></i><i class="c c3" title="12 contributions on Mon 24 Aug 2026"></i><i class="c c0" title="No contributions on Tue 25 Aug 2026"></i><i class="c c0" title="No contributions on Wed 26 Aug 2026"></i><i class="c c1" title="1 contribution on Thu 27 Aug 2026"></i><i class="c c0" title="No contributions on Fri 28 Aug 2026"></i><i class="c c0" title="No contributions on Sat 29 Aug 2026"></i><i class="c c0" title="No contributions on Sun 30 Aug 2026"></i><i class="c c0" title="No contributions on Mon 31 Aug 2026"></i><i class="c c3" title="12 contributions on Tue 1 Sep 2026"></i><i class="c c0" title="No contributions on Wed 2 Sep 2026"></i><i class="c c0" title="No contributions on Thu 3 Sep 2026"></i><i class="c c0" title="No contributions on Fri 4 Sep 2026"></i><i class="c c0" title="No contributions on Sat 5 Sep 2026"></i><i class="c c0" title="No contributions on Sun 6 Sep 2026"></i><i class="c c0" title="No contributions on Mon 7 Sep 2026"></i><i class="c c0" title="No contributions on Tue 8 Sep 2026"></i><i class="c c0" title="No contributions on Wed 9 Sep 2026"></i><i class="c c0" title="No contributions on Thu 10 Sep 2026"></i><i class="c c0" title="No contributions on Fri 11 Sep 2026"></i><i class="c c0" title="No contributions on Sat 12 Sep 2026"></i><i class="c c2" title="7 contributions on Sun 13 Sep 2026"></i><i class="c c0" title="No contributions on Mon 14 Sep 2026"></i><i class="c c1" title="3 contributions on Tue 15 Sep 2026"></i><i class="c c0" title="No contributions on Wed 16 Sep 2026"></i><i class="c c0" title="No contributions on Thu 17 Sep 2026"></i><i class="c c0" title="No contributions on Fri 18 Sep 2026"></i><i class="c c0" title="No contributions on Sat 19 Sep 2026"></i><i class="c c0" title="No contributions on Sun 20 Sep 2026"></i><i class="c c0" title="No contributions on Mon 21 Sep 2026"></i><i class="c c3" title="13 contributions on Tue 22 Sep 2026"></i><i class="c c1" title="1 contribution on Wed 23 Sep 2026"></i><i class="c c0" title="No contributions on Thu 24 Sep 2026"></i><i class="c c0" title="No contributions on Fri 25 Sep 2026"></i><i class="c c1" title="5 contributions on Sat 26 Sep 2026"></i><i class="c c1" title="2 contributions on Sun 27 Sep 2026"></i><i class="c c1" title="2 contributions on Mon 28 Sep 2026"></i><i class="c c0" title="No contributions on Tue 29 Sep 2026"></i><i class="c c0" title="No contributions on Wed 30 Sep 2026"></i><i class="c c0" title="No contributions on Thu 1 Oct 2026"></i><i class="c c0" title="No contributions on Fri 2 Oct 2026"></i><i class="c c0" title="No contributions on Sat 3 Oct 2026"></i><i class="c c0" title="No contributions on Sun 4 Oct 2026"></i><i class="c c4" title="37 contributions on Mon 5 Oct 2026"></i><i class="c c3" title="14 contributions on Tue 6 Oct 2026"></i><i class="c c0" title="No contributions on Wed 7 Oct 2026"></i><i class="c c0" title="No contributions on Thu 8 Oct 2026"></i><i class="c c0" title="No contributions on Fri 9 Oct 2026"></i><i class="c c0" title="No contributions on Sat 10 Oct 2026"></i><i class="c c0" title="No contributions on Sun 11 Oct 2026"></i><i class="c c0" title="No contributions on Mon 12 Oct 2026"></i><i class="c c0" title="No contributions on Tue 13 Oct 2026"></i><i class="c c1" title="2 contributions on Wed 14 Oct 2026"></i><i class="c c3" title="13 contributions on Thu 15 Oct 2026"></i><i class="c c0" title="No contributions on Fri 16 Oct 2026"></i><i class="c c4" title="23 contributions on Sat 17 Oct 2026"></i><i class="c c2" title="6 contributions on Sun 18 Oct 2026"></i><i class="c c3" title="15 contributions on Mon 19 Oct 2026"></i><i class="c c0" title="No contributions on Tue 20 Oct 2026"></i><i class="c c0" title="No contributions on Wed 21 Oct 2026"></i><i class="c c0" title="No contributions on Thu 22 Oct 2026"></i><i class="c c0" title="No contributions on Fri 23 Oct 2026"></i><i class="c c0" title="No contributions on Sat 24 Oct 2026"></i><i class="c c0" title="No contributions on Sun 25 Oct 2026"></i><i class="c c0" title="No contributions on Mon 26 Oct 2026"></i><i class="c c0" title="No contributions on Tue 27 Oct 2026"></i><i class="c c2" title="6 contributions on Wed 28 Oct 2026"></i><i class="c c0" title="No contributions on Thu 29 Oct 2026"></i><i class="c c0" title="No contributions on Fri 30 Oct 2026"></i><i class="c c0" title="No contributions on Sat 31 Oct 2026"></i><i class="c c0" title="No contributions on Sun 1 Nov 2026"></i><i class="c c0" title="No contributions on Mon 2 Nov 2026"></i><i class="c c0" title="No contributions on Tue 3 Nov 2026"></i><i class="c c1" title="3 contributions on Wed 4 Nov 2026"></i><i class="c c0" title="No contributions on Thu 5 Nov 2026"></i><i class="c c0" title="No contributions on Fri 6 Nov 2026"></i><i class="c c0" title="No contributions on Sat 7 Nov 2026"></i><i class="c c0" title="No contributions on Sun 8 Nov 2026"></i><i class="c c0" title="No contributions on Mon 9 Nov 2026"></i><i class="c c0" title="No contributions on Tue 10 Nov 2026"></i><i class="c c0" title="No contributions on Wed 11 Nov 2026"></i><i class="c c0" title="No contributions on Thu 12 Nov 2026"></i><i class="c c0" title="No contributions on Fri 13 Nov 2026"></i><i class="c c0" title="No contributions on Sat 14 Nov 2026"></i><i class="c c0" title="No contributions on Sun 15 Nov 2026"></i><i class="c c0" title="No contributions on Mon 16 Nov 2026"></i><i class="c c0" title="No contributions on Tue 17 Nov 2026"></i><i class="c c0" title="No contributions on Wed 18 Nov 2026"></i><i class="c c0" title="No contributions on Thu 19 Nov 2026"></i><i class="c c0" title="No contributions on Fri 20 Nov 2026"></i><i class="c c0" title="No contributions on Sat 21 Nov 2026"></i><i class="c c0" title="No contributions on Sun 22 Nov 2026"></i><i class="c c0" title="No contributions on Mon 23 Nov 2026"></i><i class="c c0" title="No contributions on Tue 24 Nov 2026"></i><i class="c c0" title="No contributions on Wed 25 Nov 2026"></i><i class="c c0" title="No contributions on Thu 26 Nov 2026"></i><i class="c c3" title="12 contributions on Fri 27 Nov 2026"></i><i class="c c0" title="No contributions on Sat 28 Nov 2026"></i><i class="c c0" title="No contributions on Sun 29 Nov 2026"></i><i class="c c1" title="2 contributions on Mon 30 Nov 2026"></i><i class="c c1" title="1 contribution on Tue 1 Dec 2026"></i><i class="c c4" title="22 contributions on Wed 2 Dec 2026"></i><i class="c c0" title="No contributions on Thu 3 Dec 2026"></i><i class="c c0" title="No contributions on Fri 4 Dec 2026"></i><i class="c c1" title="5 contributions on Sat 5 Dec 2026"></i><i class="c c0" title="No contributions on Sun 6 Dec 2026"></i><i class="c c4" title="17 contributions on Mon 7 Dec 2026"></i><i class="c c1" title="2 contributions on Tue 8 Dec 2026"></i><i class="c c0" title="No contributions on Wed 9 Dec 2026"></i><i class="c c1" title="2 contributions on Thu 10 Dec 2026"></i><i class="c c1" title="4 contributions on Fri 11 Dec 2026"></i><i class="c c0" title="No contributions on Sat 12 Dec 2026"></i><i class="c c4" title="19 contributions on Sun 13 Dec 2026"></i><i class="c c1" title="1 contribution on Mon 14 Dec 2026"></i><i class="c c1" title="2 contributions on Tue 15 Dec 2026"></i><i class="c c0" title="No contributions on Wed 16 Dec 2026"></i><i class="c c1" title="5 contributions on Thu 17 Dec 2026"></i><i class="c c0" title="No contributions on Fri 18 Dec 2026"></i><i class="c c0" title="No contributions on Sat 19 Dec 2026"></i><i class="c c0" title="No contributions on Sun 20 Dec 2026"></i><i class="c c0" title="No contributions on Mon 21 Dec 2026"></i><i class="c c1" title="5 contributions on Tue 22 Dec 2026"></i><i class="c c2" title="10 contributions on Wed 23 Dec 2026"></i><i class="c c1" title="1 contribution on Thu 24 Dec 2026"></i><i class="c c1" title="4 contributions on Fri 25 Dec 2026"></i><i class="c c0" title="No contributions on Sat 26 Dec 2026"></i></div>
-      </div>
+<a class="skip" href="#human">Skip to content</a>
+<button type="button" class="lantern" id="lantern" aria-label="Pull the lantern to switch the lights"><span class="chain"></span><canvas width="16" height="20"></canvas></button>
+<main class="page">
+  <section class="banner" id="banner" aria-label="Trivandrum and Kerala skyline">
+    <canvas id="sky" role="img" aria-label="Pixel drawing of Trivandrum and Kerala: Padmanabhaswamy Temple gopuram, Kovalam lighthouse, Chinese fishing net, coconut palms and a drifting houseboat, with kites in the sky"></canvas>
+    <div class="seg" role="group" aria-label="Who is reading">
+      <button type="button" data-view="human" aria-pressed="true">Human</button>
+      <button type="button" data-view="agent" aria-pressed="false">Agent</button>
     </div>
-    <p class="cal__key" aria-hidden="true">Less <i class="c c0"></i><i class="c c1"></i><i class="c c2"></i><i class="c c3"></i><i class="c c4"></i> More</p>
+    <div class="tools">
+      <button type="button" id="sound"></button>
+      <button type="button" id="theme"></button>
+    </div>
+    <div class="dots" role="group" aria-label="Time of day"></div>
+    <div class="games">
+      <button type="button" class="play" id="play"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l8 5-8 5z"/></svg>My Journey</button>
+    </div>
+    <div class="hud" id="hud" hidden>
+      <p class="score" id="score">00000  HI 00000</p>
+      <p id="place" aria-live="polite" hidden><b></b><span></span></p>
+      <div id="card"><b></b><span id="tip"></span><span id="start"></span></div>
+      <div class="pads" aria-hidden="true"><div id="steer"><i></i><i></i></div><div id="hop"><i></i></div></div>
+      <button type="button" id="quit" aria-label="Close the game">×</button>
+    </div>
+  </section>
+
+  <section class="profile">
+    <img class="me" src="assets/img/hari.jpg" width="96" height="96" alt="Hari Govind R">
+    <div><h1>Hari Govind R</h1><p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 0-8 8c0 5.7 8 14 8 14s8-8.3 8-14a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>Trivandrum, Kerala, India</p></div>
+    <button type="button" class="tape" id="tape" aria-label="Play a tune" aria-pressed="false"><canvas width="22" height="15"></canvas></button>
+  </section>
+
+  <div id="player" hidden><p>Pavizha Mazha, K. S. Harisankar</p><button type="button" aria-label="Close the player">×</button></div>
+
+  <div id="human">
+    <p class="bio" id="bio">I study AI &amp; Machine Learning at Chinmaya Vishwa Vidyapeeth and build web systems, fine-tuned language models, and field-ready ML tools — from Sutram-4B for Kerala Manglish and WildID with the Zoological Survey of India to fast, zero-dependency websites.</p>
+    <ul class="social">
+      <li><a href="https://github.com/Harigovind777" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+      <li><a href="https://huggingface.co/HariGovind777" target="_blank" rel="noopener" aria-label="Hugging Face" title="Hugging Face"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a9.6 9.6 0 0 0-9.6 9.6c0 2.26.78 4.33 2.1 5.96-.1.4-.15.82-.15 1.24 0 1.88 1.52 3.2 3.4 3.2 1.14 0 2.17-.5 2.86-1.35.46.09.92.15 1.39.15s.93-.06 1.39-.15c.69.85 1.72 1.35 2.86 1.35 1.88 0 3.4-1.32 3.4-3.2 0-.42-.05-.84-.15-1.24a9.56 9.56 0 0 0 2.1-5.96A9.6 9.6 0 0 0 12 2Zm-3.3 7.5a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7Zm6.6 0a1.35 1.35 0 1 1 0 2.7 1.35 1.35 0 0 1 0-2.7ZM12 16.9c-2.06 0-3.7-1.15-4.18-2.8a.75.75 0 1 1 1.44-.42c.3.98 1.35 1.72 2.74 1.72s2.44-.74 2.74-1.72a.75.75 0 0 1 1.44.42c-.48 1.65-2.12 2.8-4.18 2.8Z"/></svg></a></li>
+      <li><a href="assets/Harigovind-R-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume" title="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 1h8l6 6v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm7 1.8V8h5.2L13 2.8ZM8 12v1.8h8V12H8Zm0 4.2V18h5.5v-1.8H8Z"/></svg></a></li>
+    </ul>
+
+    <section aria-labelledby="work">
+      <h2 id="work">Work</h2>
+      <ul class="jobs">
+        <li><a class="job" href="https://harigovind777.github.io/medlab/" target="_blank" rel="noopener"><span class="mono" aria-hidden="true">M</span><div><h3>Medlab Enterprises</h3><p>Web Developer Intern</p></div></a></li>
+        <li><div class="job"><span class="mono nielit" aria-hidden="true">N</span><div><h3>NIELIT Kozhikode</h3><p>Django Developer Intern</p></div></div></li>
+        <li><a class="job" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener"><span class="mono zsi" aria-hidden="true">Z</span><div><h3>Zoological Survey</h3><p>WildID ML Collaborator</p></div></a></li>
+      </ul>
+    </section>
+
+    <section class="box graph" aria-labelledby="total">
+      <header>
+        <div><h3 id="total"><span id="count">324</span> contributions</h3><p id="range">in the last year</p></div>
+        <a href="https://github.com/Harigovind777" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub ↗</a>
+      </header>
+      <div class="scroll" tabindex="0" role="group" aria-label="Contribution graph"><div id="months"></div><div id="days" role="img"></div></div>
+      <a class="merged" href="https://github.com/search?q=is%3Apr+is%3Amerged+author%3AHarigovind777+-user%3AHarigovind777&amp;type=pullrequests" target="_blank" rel="noopener"><b><span id="pr-count">4</span> pull requests merged</b> into WildID (Zoological Survey of India) &amp; open-source repos ↗</a>
+    </section>
+
+    <section class="work" aria-label="Projects">
+      <article class="box wide">
+        <div class="text">
+          <h2>Bone Scaffold Lab</h2>
+          <p>Predicts how 3D-printed bone scaffolds hold up,<br>then designs new ones backwards from a target.</p>
+          <p class="go"><button type="button" class="btn" id="open-thesis">Read case study</button><a href="projects.html">All builds ↗</a></p>
+        </div>
+        <button type="button" class="shot" id="open-thesis-shot" aria-label="Open Bone Scaffold Lab case study"><img src="assets/shots/scaffold.jpg" width="1200" height="750" alt="Bone Scaffold Lab 3D gyroid scaffold interface"></button>
+      </article>
+      <article class="box">
+        <a class="shot" href="https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="day">
+            <span class="top"><b>Sutram-4B · Manglish</b><i>0.00% loops</i></span>
+            <span class="row"><time>IN</time><b>Entha machane scene?</b><i class="ok">ml-Latn</i></span>
+            <span class="row"><time>IN</time><b>Mazha peythittu aake kulam aayi</b><i class="ok">slang</i></span>
+            <span class="row"><time>IN</time><b>Ithu polichu ketto!</b><i class="ok">idiom</i></span>
+            <span class="row"><time>OUT</time><b>37.33 chrF++ · 5.8× BLEU</b><i class="warm">125 MB QLoRA</i></span>
+          </span>
+        </a>
+        <div class="text">
+          <h2>Sutram-4B</h2>
+          <p>Translates Kerala Manglish to English with a<br>125 MB QLoRA adapter and anti-loop decoding.</p>
+          <p class="go"><a class="btn" href="https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo" target="_blank" rel="noopener">Try the demo</a><a href="https://github.com/Harigovind777/sutram" target="_blank" rel="noopener">GitHub ↗</a></p>
+        </div>
+      </article>
+      <article class="box">
+        <a class="shot" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <svg class="chart" viewBox="0 0 368 184">
+            <text class="big" x="20" y="28">98.47% accuracy · 66 species</text>
+            <path class="tick" d="M108 42V158"/><text x="108" y="174" text-anchor="middle">10 ep</text>
+            <path class="tick" d="M204 42V158"/><text x="204" y="174" text-anchor="middle">25 ep</text>
+            <path class="tick" d="M300 42V158"/><text x="300" y="174" text-anchor="middle">40 ep</text>
+            <path class="gap" d="M24 140 50 118 78 100 108 86 140 77 172 71 204 67 236 64 268 62 300 60 300 76 268 78 236 81 204 85 172 90 140 97 108 108 78 122 50 136 24 148z"/>
+            <path class="line old" d="M24 148 50 136 78 122 108 108 140 97 172 90 204 85 236 81 268 78 300 76"/>
+            <path class="line new" d="M24 140 50 118 78 100 108 86 140 77 172 71 204 67 236 64 268 62 300 60"/>
+            <circle class="dot old" cx="300" cy="76" r="3.5"/>
+            <circle class="dot new" cx="300" cy="60" r="4"/>
+            <text class="name" x="308" y="80">Single</text>
+            <text class="name new" x="308" y="64">WildID</text>
+          </svg>
+        </a>
+        <div class="text">
+          <h2>WildID</h2>
+          <p>Names 66 CITES-protected marine species from<br>a photo and keeps working offline in the field.</p>
+          <p class="go"><a class="btn" href="https://github.com/Sym-jay/WildID" target="_blank" rel="noopener">View on GitHub</a></p>
+        </div>
+      </article>
+      <a class="all" href="projects.html">All projects →</a>
+    </section>
+
+    <section class="about" aria-label="Education, achievements and skills">
+      <div class="box">
+        <h2>Education</h2>
+        <h3>Chinmaya Vishwa Vidyapeeth</h3>
+        <p>B.Tech in Computer Science (AI &amp; Machine Learning)<br>2023 to 2027, CGPA 7.9 / 10</p>
+        <h3>Chinmaya Vidyalaya, Naruvamoodu</h3>
+        <p>Class XII (HSC) 81%, 2023<br>Class X (SSLC) 89%, 2021</p>
+      </div>
+      <div class="box">
+        <h2>Achievements &amp; beyond</h2>
+        <h3>Kerala State Handball (Under-17)</h3>
+        <p>First Prize; represented Kerala at Handball Nationals and State Throwball</p>
+        <h3>Sahodaya All India Nationals</h3>
+        <p>Represented Chinmaya Vidyalaya in Yogasana</p>
+        <h3>Spoken languages</h3>
+        <p>English, Malayalam, Hindi, Sanskrit (read/write), Tamil (speak)</p>
+      </div>
+      <div class="box skills">
+        <header><h2>Skills</h2><a class="btn" href="assets/Harigovind-R-Resume.pdf" target="_blank" rel="noopener">Open my resume</a></header>
+        <dl>
+          <div><dt>Languages</dt><dd>Python, JavaScript, TypeScript, Java, Dart, SQL, Swift, HTML, CSS</dd></div>
+          <div><dt>AI &amp; ML</dt><dd>PyTorch, Hugging Face Transformers, PEFT (QLoRA/LoRA), TRL, scikit-learn, NumPy, pandas, SciPy, CNNs, Gaussian processes</dd></div>
+          <div><dt>Web &amp; mobile</dt><dd>FastAPI, Django, Flask, Node.js, Express, React, Next.js, Tailwind CSS, Flutter, Gradio</dd></div>
+          <div><dt>Databases &amp; tools</dt><dd>MySQL, SQLite, Firebase, Git, GitHub, Hugging Face Hub, pytest, Playwright, VS Code, Xcode, Android Studio</dd></div>
+          <div><dt>Methods</dt><dd>Finite element methods, multi-fidelity co-kriging, leakage-aware validation, REST API design</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="orchard" role="img" aria-label="Pixel drawing of the Kerala backwaters at sunset with coconut palms and a houseboat, with the words Made in Kerala">
+      <canvas id="orchard"></canvas>
+      <svg viewBox="0 0 830 240" aria-hidden="true"><path id="arc" d="M150 168Q415 92 680 168" fill="none"/><text text-anchor="middle"><textPath href="#arc" startOffset="50%">Made in Kerala</textPath></text></svg>
+    </div>
   </div>
-  <!-- contributions:end -->
-</section>
 
-<!-- ───────────────────────────────────────── stack -->
-<section class="sec" id="stack" aria-labelledby="h-stack">
-  <h2 class="sec__title" id="h-stack">Stack</h2>
-  <p class="sec__sub">The number is how many of my projects use a skill. Tap one to list them; the skills I used alongside it stay lit.</p>
-  <!-- skills:start (generated by assets/build_constellation.py) -->
-  <dl class="stack" id="skills">
-    <div class="stack__row"><dt id="stack-languages">Languages</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-languages">
-      <li class="skill" data-skill="python" data-work="wildid thesis nielit sutram" style="--al:#3776ab;--ad:#3776ab"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span class="skill__label">Python</span><span class="skill__n">4<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-python"><a href="#work-wildid">WildID<span>team project</span></a><a href="#work-scaffold">Bone scaffold lab<span>thesis</span></a><a href="#job-nielit">NIELIT<span>internship</span></a><a href="#work-sutram">Sutram<span>project</span></a></p></li>
-      <li class="skill" data-skill="javascript" data-work="agentapi medlab portfolio resume" style="--al:#9a8a05;--ad:#f7df1e"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg><span class="skill__label">JavaScript</span><span class="skill__n">4<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-javascript"><a href="#work-agentapi">Agent-ready task API<span>project</span></a><a href="#work-medlab">Medlab Enterprises<span>internship</span></a><a href="https://github.com/Harigovind777/harigovind777.github.io" target="_blank" rel="noopener">This site<span>project</span></a><a href="#work-resume">AI resume analyzer<span>project</span></a></p></li>
-      <li class="skill" data-skill="typescript" data-work="voter" style="--al:#3178c6;--ad:#3178c6"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg><span class="skill__label">TypeScript</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-typescript"><a href="#work-voter">Panchayath voter lookup<span>project</span></a></p></li>
-      <li class="skill skill--plain" data-skill="java" style="--al:#dd6a00;--ad:#e76f00"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></svg><span class="skill__label">Java</span></span></li>
-      <li class="skill" data-skill="dart" data-work="wildid zsi" style="--al:#0175c2;--ad:#0175c2"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"/></svg><span class="skill__label">Dart</span><span class="skill__n">2<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-dart"><a href="#work-wildid">WildID<span>team project</span></a><a href="#work-zsi">ZSI field app<span>project</span></a></p></li>
-      <li class="skill" data-skill="swift" data-work="glasslock" style="--al:#f05138;--ad:#f05138"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></svg><span class="skill__label">Swift</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-swift"><a href="#work-glasslock">GlassLock<span>project</span></a></p></li>
-      <li class="skill" data-skill="htmlcss" data-work="medlab portfolio voter resume" style="--al:#e34f26;--ad:#e34f26"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg><span class="skill__label">HTML/CSS</span><span class="skill__n">4<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-htmlcss"><a href="#work-medlab">Medlab Enterprises<span>internship</span></a><a href="https://github.com/Harigovind777/harigovind777.github.io" target="_blank" rel="noopener">This site<span>project</span></a><a href="#work-voter">Panchayath voter lookup<span>project</span></a><a href="#work-resume">AI resume analyzer<span>project</span></a></p></li>
-      </ul></dd></div>
-    <div class="stack__row"><dt id="stack-frameworks">Frameworks</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-frameworks">
-      <li class="skill" data-skill="django" data-work="nielit" style="--al:#092e20;--ad:#44b78b"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.146 0h3.924v18.166c-2.013.382-3.491.535-5.096.535-4.791 0-7.288-2.166-7.288-6.32 0-4.002 2.65-6.6 6.753-6.6.637 0 1.121.05 1.707.203zm0 9.143a3.894 3.894 0 00-1.325-.204c-1.988 0-3.134 1.223-3.134 3.365 0 2.09 1.096 3.236 3.109 3.236.433 0 .79-.025 1.35-.102V9.142zM21.314 6.06v9.098c0 3.134-.229 4.638-.917 5.937-.637 1.249-1.478 2.039-3.211 2.905l-3.644-1.733c1.733-.815 2.574-1.53 3.109-2.625.561-1.121.739-2.421.739-5.835V6.059h3.924zM17.39.021h3.924v4.026H17.39z"/></svg><span class="skill__label">Django</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-django"><a href="#job-nielit">NIELIT<span>internship</span></a></p></li>
-      <li class="skill" data-skill="flask" data-work="wildid" style="--al:#111111;--ad:#ffffff"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004.106.062.127.128.13.327Zm.68 7c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.35 19.35 0 0 1-1.81-2.83l8.24-3.689Zm12.432 8.786h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178 2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.302.302 0 0 1 .342.086l.748-.288a.306.306 0 0 1 .341.086l.583.89Z"/></svg><span class="skill__label">Flask</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-flask"><a href="#work-wildid">WildID<span>team project</span></a></p></li>
-      <li class="skill skill--plain" data-skill="fastapi" style="--al:#009688;--ad:#009688"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></svg><span class="skill__label">FastAPI</span></span></li>
-      <li class="skill" data-skill="express" data-work="agentapi" style="--al:#111111;--ad:#ffffff"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"/></svg><span class="skill__label">Express</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-express"><a href="#work-agentapi">Agent-ready task API<span>project</span></a></p></li>
-      <li class="skill" data-skill="nodejs" data-work="agentapi" style="--al:#5b994b;--ad:#5fa04e"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></svg><span class="skill__label">Node.js</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-nodejs"><a href="#work-agentapi">Agent-ready task API<span>project</span></a></p></li>
-      <li class="skill skill--plain" data-skill="react" style="--al:#0596be;--ad:#61dafb"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></svg><span class="skill__label">React</span></span></li>
-      <li class="skill skill--plain" data-skill="tailwind" style="--al:#0598b1;--ad:#06b6d4"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></svg><span class="skill__label">Tailwind CSS</span></span></li>
-      <li class="skill" data-skill="flutter" data-work="wildid zsi" style="--al:#02569b;--ad:#036cc3"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></svg><span class="skill__label">Flutter</span><span class="skill__n">2<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-flutter"><a href="#work-wildid">WildID<span>team project</span></a><a href="#work-zsi">ZSI field app<span>project</span></a></p></li>
-      </ul></dd></div>
-    <div class="stack__row"><dt id="stack-data-and-ml">Data and ML</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-data-and-ml">
-      <li class="skill" data-skill="pytorch" data-work="wildid sutram" style="--al:#ee4c2c;--ad:#ee4c2c"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.005 0L4.952 7.053a9.865 9.865 0 000 14.022 9.866 9.866 0 0014.022 0c3.984-3.9 3.986-10.205.085-14.023l-1.744 1.743c2.904 2.905 2.904 7.634 0 10.538s-7.634 2.904-10.538 0-2.904-7.634 0-10.538l4.647-4.646.582-.665zm3.568 3.899a1.327 1.327 0 00-1.327 1.327 1.327 1.327 0 001.327 1.328A1.327 1.327 0 0016.9 5.226 1.327 1.327 0 0015.573 3.9z"/></svg><span class="skill__label">PyTorch</span><span class="skill__n">2<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-pytorch"><a href="#work-wildid">WildID<span>team project</span></a><a href="#work-sutram">Sutram<span>project</span></a></p></li>
-      <li class="skill" data-skill="sklearn" data-work="thesis nielit" style="--al:#cb7107;--ad:#f7931e"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.601 5.53c-1.91.035-3.981.91-5.63 2.56-2.93 2.93-2.083 8.53-1.088 9.525.805.804 6.595 1.843 9.526-1.088a9.74 9.74 0 0 0 .584-.643c.043-.292.205-.66.489-1.106a1.848 1.848 0 0 1-.537.176c-.144.265-.37.55-.676.855-.354.335-.607.554-.76.656a.795.795 0 0 1-.437.152c-.35 0-.514-.308-.494-.924-.22.316-.425.549-.612.7a.914.914 0 0 1-.578.224c-.194 0-.36-.09-.496-.273a1.03 1.03 0 0 1-.193-.507 4.016 4.016 0 0 1-.726.583c-.224.132-.47.197-.74.197-.3 0-.543-.096-.727-.288a.978.978 0 0 1-.257-.524v.004c-.3.276-.564.48-.79.611a1.295 1.295 0 0 1-.649.197.693.693 0 0 1-.571-.275c-.145-.183-.218-.43-.218-.739 0-.464.101-1.02.302-1.67.201-.65.445-1.25.733-1.797l.842-.312a.21.21 0 0 1 .06-.013c.063 0 .116.047.157.14.04.095.061.221.061.38 0 .451-.104.888-.312 1.31-.207.422-.532.873-.974 1.352-.018.23-.027.388-.027.474 0 .193.036.345.106.458.071.113.165.169.282.169a.71.71 0 0 0 .382-.13c.132-.084.333-.26.602-.523.028-.418.187-.798.482-1.142.324-.38.685-.569 1.08-.569.206 0 .37.054.494.16a.524.524 0 0 1 .186.417c0 .458-.486.829-1.459 1.114.088.43.32.646.693.646a.807.807 0 0 0 .417-.117c.129-.076.321-.243.575-.497.032-.252.118-.495.259-.728.182-.3.416-.544.701-.73.285-.185.537-.278.756-.278.276 0 .47.127.58.381l.677-.374h.186l-.292.971c-.15.488-.226.823-.226 1.004 0 .19.067.285.202.285.086 0 .181-.045.285-.137.104-.092.25-.232.437-.42v.001c.143-.155.274-.32.392-.494-.19-.084-.285-.21-.285-.375 0-.17.058-.352.174-.545.116-.194.275-.29.479-.29.172 0 .258.088.258.265 0 .139-.05.338-.149.596.367-.04.687-.32.961-.842l.228-.01c1.059-2.438.828-5.075-.83-6.732-1.019-1.02-2.408-1.5-3.895-1.471zm4.725 8.203a8.938 8.938 0 0 1-1.333 2.151 1.09 1.09 0 0 0-.012.147c0 .168.047.309.14.423.092.113.206.17.34.17.296 0 .714-.264 1.254-.787-.001.04-.003.08-.003.121 0 .146.012.368.036.666l.733-.172c0-.2.003-.357.01-.474.01-.157.033-.33.066-.517.02-.11.07-.216.152-.315l.186-.216a5.276 5.276 0 0 1 .378-.397c.062-.055.116-.099.162-.13a.26.26 0 0 1 .123-.046c.055 0 .083.035.083.106 0 .07-.052.236-.156.497-.194.486-.292.848-.292 1.084 0 .175.046.314.136.418a.45.45 0 0 0 .358.155c.365 0 .803-.269 1.313-.808v-.381c-.361.426-.623.64-.784.64-.109 0-.163-.067-.163-.2 0-.1.065-.316.195-.65.19-.486.285-.836.285-1.048a.464.464 0 0 0-.112-.319.36.36 0 0 0-.282-.127c-.165 0-.354.077-.567.233-.213.156-.5.436-.863.84.053-.262.165-.622.335-1.08l-.809.156a6.54 6.54 0 0 0-.399 1.074c-.04.156-.07.316-.092.48a7.447 7.447 0 0 1-.49.45.38.38 0 0 1-.229.08.208.208 0 0 1-.174-.082.352.352 0 0 1-.064-.222c0-.1.019-.214.056-.343.038-.13.12-.373.249-.731l.308-.849zm-17.21-2.927c-.863-.016-1.67.263-2.261.854-1.352 1.352-1.07 3.827.631 5.527 1.7 1.701 4.95 1.21 5.527.632.467-.466 1.07-3.827-.631-5.527-.957-.957-2.158-1.465-3.267-1.486zm12.285.358h.166v.21H15.4zm.427 0h.166v.865l.46-.455h.195l-.364.362.428.684h-.198l-.357-.575-.164.166v.41h-.166zm1.016 0h.166v.21h-.166zm.481.122h.166v.288h.172v.135h-.172v.717c0 .037.006.062.02.075.012.013.037.02.074.02a.23.23 0 0 0 .078-.01v.141a.802.802 0 0 1-.136.014.23.23 0 0 1-.15-.043.15.15 0 0 1-.052-.123v-.79h-.141v-.136h.141zm-3.562.258c.081 0 .15.012.207.038.057.024.1.061.13.11s.045.106.045.173h-.176c-.006-.111-.075-.167-.208-.167a.285.285 0 0 0-.164.041.134.134 0 0 0-.06.117c0 .035.015.065.045.088.03.024.08.044.15.06l.16.039a.47.47 0 0 1 .224.105c.047.046.07.108.07.186a.3.3 0 0 1-.052.175.327.327 0 0 1-.152.116.585.585 0 0 1-.226.041c-.136 0-.24-.03-.309-.088-.069-.059-.105-.149-.109-.269h.176c.004.037.01.065.017.084a.166.166 0 0 0 .034.054c.044.043.112.065.204.065a.31.31 0 0 0 .177-.045.139.139 0 0 0 .067-.119.116.116 0 0 0-.038-.09.287.287 0 0 0-.124-.055l-.156-.038a1.248 1.248 0 0 1-.159-.05.359.359 0 0 1-.098-.061.22.22 0 0 1-.058-.083.32.32 0 0 1-.016-.108c0-.096.036-.174.109-.232a.45.45 0 0 1 .29-.087zm1.035 0a.46.46 0 0 1 .202.043.351.351 0 0 1 .187.212.577.577 0 0 1 .023.126h-.168a.256.256 0 0 0-.078-.168.242.242 0 0 0-.17-.06.248.248 0 0 0-.155.05.306.306 0 0 0-.1.144.662.662 0 0 0-.034.224.58.58 0 0 0 .035.214.299.299 0 0 0 .101.135.261.261 0 0 0 .157.048c.142 0 .227-.084.256-.252h.167a.519.519 0 0 1-.065.22.35.35 0 0 1-.146.138.464.464 0 0 1-.216.048.448.448 0 0 1-.246-.066.441.441 0 0 1-.161-.192.703.703 0 0 1-.057-.293c0-.085.01-.163.032-.233a.522.522 0 0 1 .095-.182.403.403 0 0 1 .15-.117.453.453 0 0 1 .191-.04zm.603.03h.166v1.046H15.4zm1.443 0h.166v1.046h-.166zm-5.05.618c-.08 0-.2.204-.356.611-.155.407-.308.977-.459 1.71.281-.312.509-.662.683-1.05.175-.387.262-.72.262-.999a.455.455 0 0 0-.036-.197c-.025-.05-.056-.075-.093-.075zm4.662 1.797c-.221 0-.431.188-.629.563-.197.376-.296.722-.296 1.038 0 .12.029.216.088.29a.273.273 0 0 0 .223.111c.221 0 .43-.188.625-.565.196-.377.294-.725.294-1.043a.457.457 0 0 0-.083-.29.269.269 0 0 0-.222-.104zm-2.848.007c-.146 0-.285.11-.417.333-.133.222-.2.51-.2.866.566-.159.849-.452.849-.881 0-.212-.077-.318-.232-.318Z"/></svg><span class="skill__label">scikit-learn</span><span class="skill__n">2<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-sklearn"><a href="#work-scaffold">Bone scaffold lab<span>thesis</span></a><a href="#job-nielit">NIELIT<span>internship</span></a></p></li>
-      <li class="skill" data-skill="pandas" data-work="thesis nielit" style="--al:#150458;--ad:#818cf8"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg><span class="skill__label">pandas</span><span class="skill__n">2<span class="sr-only"> projects</span></span></button>
-        <p class="skill__work" id="skill-pandas"><a href="#work-scaffold">Bone scaffold lab<span>thesis</span></a><a href="#job-nielit">NIELIT<span>internship</span></a></p></li>
-      <li class="skill" data-skill="numpy" data-work="thesis" style="--al:#013243;--ad:#027298"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z"/></svg><span class="skill__label">NumPy</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-numpy"><a href="#work-scaffold">Bone scaffold lab<span>thesis</span></a></p></li>
-      <li class="skill" data-skill="scipy" data-work="thesis" style="--al:#5e88dc;--ad:#8caae6"><button class="skill__name" type="button" aria-pressed="false"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.697 13.496c-.784-1.072-1.982-1.519-3.694-1.88l-1.592-.375-1.201-.515c-.631-.446-1.17-1.634-1.017-2.681a3 3 0 0 1 3.386-2.526 2.962 2.962 0 0 1 1.962 1.155L15.35 9.05c1.033 1.33 2.195 1.727 3.459 1.098l.637-.27a.22.22 0 0 1 .278.087l.127.19a.311.311 0 0 0 .156.131.326.326 0 0 0 .33-.058l1.467-1.384c.257-.22.182-.422.182-.422l-.354-.806s-.097-.193-.431-.149l-1.968.181a.327.327 0 0 0-.27.411l.071.227c.014.047.014.1-.005.148a.219.219 0 0 1-.124.125l-.556.235c-.582.341-1.244.123-1.686-.417l-.505-.67-1.438-1.91a4.421 4.421 0 0 0-2.929-1.72C9.355 3.733 7.095 5.42 6.741 7.84c-.179 1.22.187 2.375.855 3.302.485.674 1.373 1.06 1.854 1.18l1.262.36 1.208.277c.166.04.634.155.91.255.256.092.845.31 1.324.701.572.582.875 1.413.746 2.284a2.744 2.744 0 0 1-4.897 1.255l-1.726-2.292a2.294 2.294 0 0 0-1.514-.89 2.31 2.31 0 0 0-1.708.439l-3.632 2.71A11.002 11.002 0 0 1 0 12C0 5.798 5.133.768 11.465.768c4.715 0 8.761 2.788 10.523 6.77l.581-.27.393-1.072.411.144-.353.96.98.337-.148.402-1.095-.382-.603.277c.5 1.262.778 2.632.778 4.066 0 6.203-5.135 11.232-11.467 11.232a11.526 11.526 0 0 1-9.26-4.61l3.721-2.788a.855.855 0 0 1 1.163.19l1.826 2.455a4.186 4.186 0 0 0 2.673 1.502c2.302.322 4.439-1.273 4.773-3.563a4.14 4.14 0 0 0-.664-2.922"/></svg><span class="skill__label">SciPy</span><span class="skill__n">1<span class="sr-only"> project</span></span></button>
-        <p class="skill__work" id="skill-scipy"><a href="#work-scaffold">Bone scaffold lab<span>thesis</span></a></p></li>
-      <li class="skill skill--plain" data-skill="detection"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5V2.75A.75.75 0 0 1 2.75 2H5M11 2h2.25a.75.75 0 0 1 .75.75V5M14 11v2.25a.75.75 0 0 1-.75.75H11M5 14H2.75A.75.75 0 0 1 2 13.25V11"/><circle cx="8" cy="8" r="2.25"/></svg><span class="skill__label">object detection</span></span></li>
-      </ul></dd></div>
-    <div class="stack__row"><dt id="stack-databases">Databases</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-databases">
-      <li class="skill skill--plain" data-skill="mysql" style="--al:#4479a1;--ad:#4479a1"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></svg><span class="skill__label">MySQL</span></span></li>
-      <li class="skill skill--plain" data-skill="sqlite" style="--al:#003b57;--ad:#0072a9"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"/></svg><span class="skill__label">SQLite</span></span></li>
-      <li class="skill skill--plain" data-skill="firebase" style="--al:#dd2c00;--ad:#dd2c00"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z"/></svg><span class="skill__label">Firebase</span></span></li>
-      </ul></dd></div>
-    <div class="stack__row"><dt id="stack-tools">Tools</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-tools">
-      <li class="skill skill--plain" data-skill="git" style="--al:#f03c2e;--ad:#f03c2e"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg><span class="skill__label">Git</span></span></li>
-      <li class="skill skill--plain" data-skill="github" style="--al:#111111;--ad:#ffffff"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="skill__label">GitHub</span></span></li>
-      <li class="skill skill--plain" data-skill="vscode" style="--al:#007acc;--ad:#007acc"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75"/><path d="M6.5 6.25 4.75 8l1.75 1.75M9.5 6.25 11.25 8 9.5 9.75"/></svg><span class="skill__label">VS Code</span></span></li>
-      <li class="skill skill--plain" data-skill="xcode" style="--al:#147efb;--ad:#147efb"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.06 5.3327c.4517-.1936.7744-.2581 1.097-.1936.5163.1291.7744.5163.968.7098.1936.3872.9034.7744 1.2261.8389.2581.0645.7098-.6453 1.0325-1.2906.3227-.5808.5163-1.3552.4517-1.5488-.0645-.1936-.968-.5808-1.1616-.5808-.1291 0-.3872.1291-.8389.0645-.4517-.0645-.9034-.5808-1.1616-.968-.4517-.6453-1.097-1.0325-1.6778-1.3552-.6453-.3227-1.3552-.5163-2.065-.6453-1.0325-.2581-2.065-.4517-3.0975-.3227-.5808.0645-1.2906.1291-1.8069.3227-.0645 0-.1936.1936-.0645.1936s.5808.0645.5808.0645-.5807.1292-.5807.2583c0 .1291.0645.1291.1291.1291.0645 0 1.4842-.0645 2.065 0 .6453.1291 1.3552.4517 1.8069 1.2261.7744 1.4197.4517 2.7749.2581 3.2266-.968 2.1295-8.6472 15.2294-9.0344 16.1328-.3873.9034-.5163 1.4842.5807 2.065s1.6778.3227 2.0005-.0645c.3872-.5163 7.0339-17.1654 9.2925-18.2624zm-3.6138 8.7117h1.5488c1.0325 0 1.2261.5163 1.2261.7098.0645.5163-.1936 1.1616-1.2261 1.1616h-.968l.7744 1.2906c.4517.7744.2581 1.1616 0 1.4197-.3872.3872-1.2261.3872-1.6778-.4517l-.9034-1.5488c-.6453 1.4197-1.2906 2.9684-2.065 4.7753h4.0009c1.9359 0 3.5492-1.6133 3.5492-3.5492V6.5588c-.0645-.1291-.1936-.0645-.2581 0-.3872.4517-1.4842 2.0004-4.001 7.4856zm-9.8087 8.0019h-.3227c-2.3231 0-4.1945-1.8714-4.1945-4.1945V7.0105c0-2.3231 1.8714-4.1945 4.1945-4.1945h9.3571c-.1936-.1936-.968-.5163-1.7423-.4517-.3227 0-.968.1291-1.3552-.1291-.3872-.3227-.3227-.5163-.9034-.5163H4.9277c-2.6458 0-4.7753 2.1295-4.7753 4.7753v11.7447c0 2.6458 2.1295 4.7753 4.4527 4.7108.6452 0 .8388-.5162 1.0324-.9034zM20.4152 6.9459v10.9058c0 2.3231-1.8714 4.1945-4.1945 4.1945H11.897s-.3872 1.0325.8389 1.0325h3.8719c2.6458 0 4.7753-2.1295 4.7753-4.7753V8.8173c.0646-.9034-.7098-1.4842-.9679-1.8714zm-18.5851.0646v10.8413c0 1.9359 1.6133 3.5492 3.5492 3.5492h.5808c0-.0645.7744-1.4197 2.4522-4.2591.1936-.3872.4517-.7744.7098-1.2261H4.4114c-.5808 0-.9034-.3872-.968-.7098-.1291-.5163.1936-1.1616.9034-1.1616h2.3877l3.033-5.2916s-.7098-1.2906-.9034-1.6133c-.2582-.4517-.1291-.9034.129-1.1615.3872-.3872 1.0325-.5808 1.6778.4517l.2581.3872.2581-.3872c.5808-.8389.968-.7744 1.2906-.7098.5163.1291.8389.7098.3872 1.6133L8.864 14.0444h1.3552c.4517-.7744.9034-1.5488 1.3552-2.3877-.0645-.3227-.1291-.7098-.0645-1.0325.0645-.5163.3227-.968.6453-1.3552l.3872.6453c1.2261-2.1295 2.1295-3.9364 2.3877-4.6463.1291-.3872.3227-1.1616.1291-1.8069H5.3794c-2.0005.0001-3.5493 1.6134-3.5493 3.5494zM4.605 17.7872c0-.0645.7744-1.4197.7744-1.4197 1.2261-.3227 1.8069.4517 1.8714.5163 0 0-.8389 1.4842-1.097 1.7423s-.5808.3227-.9034.2581c-.5164-.129-.839-.6453-.6454-1.097z"/></svg><span class="skill__label">Xcode</span></span></li>
-      <li class="skill skill--plain" data-skill="androidstudio" style="--al:#1c9c55;--ad:#3ddc84"><span class="skill__name"><svg class="skill__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0305a.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z"/></svg><span class="skill__label">Android Studio</span></span></li>
-      <li class="skill skill--plain" data-skill="playwright" style="--al:#2a9d2e;--ad:#2ead33"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75"/><path d="M1.75 5.75h12.5M5.5 9.5l1.75 1.5 3.25-3.25"/></svg><span class="skill__label">Playwright</span></span></li>
-      </ul></dd></div>
-    <div class="stack__row"><dt id="stack-methods">Methods</dt><dd>
-      <ul class="stack__list" aria-labelledby="stack-methods">
-      <li class="skill skill--plain" data-skill="fem"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13.5 8 2.5l6 11zM5 8h6M5 8l3 5.5L11 8"/></svg><span class="skill__label">Finite element methods</span></span></li>
-      <li class="skill skill--plain" data-skill="gp"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path opacity=".42" d="M2 10C3.5 5.5 6.5 4 8 7c1.5-3.5 4.5-3 6 1M2 10c1.5 3 4.5 1.5 6-3 1.5 4 4.5 5 6 1"/><path d="M2 10c2-1.4 4-3 6-3s4 .4 6 1"/><g fill="currentColor" stroke="none"><circle cx="2" cy="10" r="1.1"/><circle cx="8" cy="7" r="1.1"/><circle cx="14" cy="8" r="1.1"/></g></svg><span class="skill__label">Gaussian processes</span></span></li>
-      <li class="skill skill--plain" data-skill="fusion"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 4.5c1.4-1.6 2.8-1.6 4.2 0S8.6 8 10.5 8h4M1.5 11.5c1.4 1.6 2.8 1.6 4.2 0S8.6 8 10.5 8"/></svg><span class="skill__label">multi-fidelity fusion</span></span></li>
-      <li class="skill skill--plain" data-skill="leakage"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1.75" y="4.25" width="7.5" height="7.5" rx="1.25"/><rect x="11" y="4.25" width="3.25" height="7.5" rx="1.25"/></svg><span class="skill__label">leakage-aware validation</span></span></li>
-      <li class="skill skill--plain" data-skill="rest"><span class="skill__name"><svg class="skill__icon skill__icon--line" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.25h9.5M10.5 3.25l2 2-2 2M13 10.75H3.5M5.5 8.75l-2 2 2 2"/></svg><span class="skill__label">REST API design</span></span></li>
-      </ul></dd></div>
-  </dl>
-  <!-- skills:end -->
-</section>
+  <div id="agent" class="box" hidden>
+    <header><h2>Plain-text profile</h2><button type="button" class="btn" id="copy">Copy text</button></header>
+    <pre id="llms" tabindex="0">Loading…</pre>
+    <p>Also at <a href="llms.txt">/llms.txt</a></p>
+  </div>
 
-<!-- ───────────────────────────────────────── education -->
-<section class="sec" id="education" aria-labelledby="h-education">
-  <h2 class="sec__title" id="h-education">Education</h2>
-  <ol class="list">
-    <li class="item item--static">
-      <span class="tile" aria-hidden="true"><svg class="ico"><use href="#i-cap"/></svg></span>
-      <span class="item__what"><span class="item__title">B.Tech, Artificial Intelligence &amp; Machine Learning</span><span class="item__sub">Chinmaya Vishwa Vidyapeeth, Ernakulam · CGPA 7.9 / 10</span></span>
-      <span class="item__when">Sept 2023 – present</span>
-    </li>
-    <li class="item item--static">
-      <span class="tile tile--mono" aria-hidden="true">12</span>
-      <span class="item__what"><span class="item__title">HSC</span><span class="item__sub">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram · 81%</span></span>
-      <span class="item__when">June 2023</span>
-    </li>
-    <li class="item item--static">
-      <span class="tile tile--mono" aria-hidden="true">10</span>
-      <span class="item__what"><span class="item__title">SSLC</span><span class="item__sub">Chinmaya Vidyalaya, Naruvamoodu, Thiruvananthapuram · 89%</span></span>
-      <span class="item__when">June 2021</span>
-    </li>
-  </ol>
+  <dialog id="thesis-dialog" aria-label="Bone Scaffold Lab">
+    <h2>Bone Scaffold Lab</h2>
+    <p>My B.Tech thesis: predicts how 3D-printed biopolymer bone scaffolds hold up and degrade in the body, then runs the model backwards to propose printable scaffolds from a target stiffness.</p>
+    <ul class="stats">
+      <li><b>1,896</b><span>voxel FEM simulations</span></li>
+      <li><b>18</b><span>scaffold architectures</span></li>
+      <li><b>R² 0.83</b><span>multi-fidelity fusion (4 hi-fi runs)</span></li>
+      <li><b>0.98 → 0.69</b><span>leakage caught on unseen lattices</span></li>
+    </ul>
+    <p>Random splits claimed R² 0.98 on simulated scaffolds, while holding out whole lattice architectures gave the honest 0.69 — and the Gibson–Ashby physics law (R² 0.80) beat plain ML on unseen geometries.</p>
+    <p class="tech">Python, NumPy, SciPy, scikit-learn, Voxel FEM, Co-kriging, WebGL</p>
+    <img class="shot-preview" src="assets/shots/scaffold.jpg" width="1200" height="750" alt="Bone Scaffold Lab 3D gyroid web app" loading="lazy">
+    <p class="go"><a class="btn" href="mailto:hmk94302@gmail.com?subject=Bone%20Scaffold%20Lab%20Thesis">Ask for a walkthrough</a></p>
+    <form method="dialog"><button aria-label="Close">×</button></form>
+  </dialog>
 
-  <h3 class="group">Languages</h3>
-  <ul class="pills">
-    <li>English<span>speak, read, write</span></li>
-    <li>Malayalam<span>speak, read, write</span></li>
-    <li>Hindi<span>speak, read, write</span></li>
-    <li>Sanskrit<span>read, write</span></li>
-    <li>Tamil<span>speak</span></li>
-  </ul>
-
-  <h3 class="group">Away from the screen</h3>
-  <ul class="pills">
-    <li>Handball</li><li>Football</li><li>Throwball</li><li>Swimming</li><li>Cycling</li><li>Reading</li>
-  </ul>
-</section>
-
+  <footer>
+    <div class="contact">
+      <p><a href="mailto:hmk94302@gmail.com">hmk94302@gmail.com</a> <button type="button" id="copy-email" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2V8a2 2 0 0 0-2-2H6V4a2 2 0 0 1 2-2ZM4 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z"/></svg></button></p>
+      <p>© 2027 Hari Govind R</p>
+    </div>
+    <canvas id="field" aria-hidden="true"></canvas>
+  </footer>
 </main>
-
-<!-- ───────────────────────────────────────── footer -->
-<footer class="foot" id="contact">
-  <p class="foot__note">That’s everything. If any of it is useful to you, write to me.</p>
-  <nav class="dock" aria-label="Contact and profiles">
-    <a href="https://github.com/Harigovind777" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico"><use href="#i-github"/></svg></a>
-    <a href="https://www.linkedin.com/in/hari-govind-436230294/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico"><use href="#i-linkedin"/></svg></a>
-    <a href="mailto:hmk94302@gmail.com" aria-label="Email hmk94302@gmail.com"><svg class="ico"><use href="#i-mail"/></svg></a>
-    <a class="dock__link" href="assets/Harigovind-R-Resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg class="ico"><use href="#i-file"/></svg></a>
-  </nav>
-  <p class="foot__line">© 2026 Hari Govind R · Trivandrum, Kerala</p>
-  <p class="foot__small">Hand-written HTML, CSS and JavaScript. The backwaters up top follow your clock.</p>
-</footer>
-
-</div>
-
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <div class="sheet__head">
-    <span class="tile" id="sheet-tile" aria-hidden="true"></span>
-    <div class="sheet__id"><h2 class="sheet__title" id="sheet-title"></h2><p class="sheet__meta" id="sheet-meta"></p></div>
-    <button class="sheet__close" type="button" aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
-  </div>
-  <div class="sheet__body" id="sheet-body"></div>
-</dialog>
-
-<script type="module" src="js/main.js"></script>
 </body>
 </html>

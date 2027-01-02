@@ -1,0 +1,43 @@
+# Hari Govind R
+
+> B.Tech AI & Machine Learning student at Chinmaya Vishwa Vidyapeeth (class of 2027), based in Trivandrum, Kerala, India. Builds web systems, fine-tuned language models, and field-ready ML tools — from Sutram-4B for Kerala Manglish and WildID with the Zoological Survey of India to fast, zero-dependency websites.
+
+## Work
+- Medlab Enterprises, Web Developer Intern (Jul 2026 to Sep 2026): built and shipped a 5-page distributor website for AOSYS orthopedic products covering 9 product lines across 4 Kerala districts in hand-coded HTML, CSS, and JavaScript. https://harigovind777.github.io/medlab/
+- NIELIT Kozhikode, Web Development Intern (Django) (May 2025): developed and deployed Django web apps, refactored backend queries to cut response times by 30%, and compared Adam and SGD optimisers for model convergence.
+- Zoological Survey of India (WildID collaboration, Aug 2025 to Aug 2026): trained an EfficientNet-B0 + ResNet-50 + MobileNet-V3 ensemble for 66 CITES-protected marine species (98.47% top-1 accuracy, 50-400 ms inference, offline on-device fallback).
+
+## Projects
+- Bone Scaffold Lab (B.Tech Thesis): predicts mechanical stiffness and degradation of 3D-printed biopolymer bone scaffolds and runs inverse design backwards from targets. Simulated 1,896 scaffolds across 18 architectures with a voxel FEM solver and fused cheap runs with high-fidelity ones via multi-fidelity co-kriging (R² 0.83). Caught data leakage where random splits claimed R² 0.98 while unseen architectures scored 0.69. Python, NumPy, SciPy, scikit-learn, Voxel FEM, WebGL.
+- Sutram-4B: open-source 125 MB 4-bit NF4 QLoRA adapter on sarvamai/sarvam-translate (4B, Gemma-3) for Kerala Manglish (ml-Latn) to English translation with a tokenizer-aware chunker and anti-loop decoding. Lifted gold chrF++ from 21.39 to 37.33 (+15.94), BLEU 5.8x (3.42 to 19.77), and cut long-stress loops from 20% to 0.00%. Python, PyTorch, PEFT, Transformers, Gradio. https://huggingface.co/spaces/HariGovind777/Sutram-4B-Demo https://github.com/Harigovind777/sutram
+- WildID: Flutter app and Flask inference backend built with the Zoological Survey of India to identify 66 CITES-protected marine species from a photo (98.47% top-1 accuracy) with automatic offline fallback. Flutter, Dart, PyTorch, Flask. https://github.com/Sym-jay/WildID
+- GlassLock: native Swift macOS menu-bar app that locks a Mac from an iPhone Shortcut over mobile data behind a frosted-glass screen without stopping background work. Swift, macOS, Shortcuts. https://github.com/Harigovind777/glasslock
+- Medlab Enterprises: fast, zero-framework distributor website for the AOSYS product line. HTML, CSS, JavaScript. https://harigovind777.github.io/medlab/ https://github.com/Harigovind777/medlab
+- Agent-Ready Task API: Express REST task API with a tool-discovery manifest and instruction endpoint so AI agents and humans can both drive it. Node.js, Express, JavaScript. https://github.com/Harigovind777/Agent-Api-Task
+- Panchayath Voter Lookup: TypeScript web app for fast resident and booth-level voter search for Pallichal Panchayat. TypeScript, Next.js, CSS. https://github.com/Harigovind777/Website
+- AI Resume Analyzer: browser-only CV analyzer that scores resumes against a target role with concrete suggestions. JavaScript, HTML, CSS.
+- ZSI Field App: private Flutter mobile app for structured field data collection for the Zoological Survey of India's zoology department. Flutter, Dart.
+
+## Education
+- Chinmaya Vishwa Vidyapeeth, Ernakulam: B.Tech in Computer Science (AI & Machine Learning), 2023 to 2027, CGPA 7.9 / 10
+- Chinmaya Vidyalaya, Naruvamoodu, Trivandrum: Class XII (HSC) 81% (2023), Class X (SSLC) 89% (2021)
+
+## Achievements & Extra-Curricular
+- First Prize, Kerala State Handball (Under-17); represented Kerala at Handball Nationals and State Throwball
+- Yogasana: represented Chinmaya Vidyalaya at the Sahodaya All India Nationals
+
+## Skills
+- Languages: Python, JavaScript, TypeScript, Java, Dart, SQL, Swift, HTML, CSS
+- AI & ML: PyTorch, Hugging Face Transformers, PEFT (QLoRA/LoRA), TRL, scikit-learn, NumPy, pandas, SciPy, CNNs, Gaussian processes
+- Web & mobile: FastAPI, Django, Flask, Node.js, Express, React, Next.js, Tailwind CSS, Flutter, Gradio
+- Databases & tools: MySQL, SQLite, Firebase, Git, GitHub, Hugging Face Hub, pytest, Playwright, VS Code, Xcode, Android Studio
+- Methods: Finite element methods, multi-fidelity co-kriging, leakage-aware validation, REST API design
+- Spoken languages: English, Malayalam, Hindi (read, write, speak), Sanskrit (read, write), Tamil (speak)
+
+## Links
+- Portfolio: https://harigovind777.github.io/
+- GitHub: https://github.com/Harigovind777
+- LinkedIn: https://www.linkedin.com/in/hari-govind-436230294/
+- Hugging Face: https://huggingface.co/HariGovind777
+- Resume: https://harigovind777.github.io/assets/Harigovind-R-Resume.pdf
+- Email: hmk94302@gmail.com
